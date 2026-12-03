@@ -1,0 +1,194 @@
+
+/* ==========================================
+   LOCALSETU ADMIN DASHBOARD
+========================================== */
+
+.ap-layout {
+  background: #f3f7f5;
+}
+
+.ap-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ap-stat-button {
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.ap-stat-button:hover {
+  transform: translateY(-3px);
+  border-color: #145c43;
+  box-shadow: 0 10px 25px #145c4315;
+}
+
+.ap-capitalize {
+  text-transform: capitalize;
+}
+
+
+/* ==========================================
+   BUSINESS REVIEW OVERLAY
+========================================== */
+
+.ap-review-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  background: #102c24a0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 25px;
+
+  backdrop-filter: blur(4px);
+}
+
+.ap-review-panel {
+  width: 850px;
+  max-width: 100%;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: white;
+  border-radius: 22px;
+  padding: 32px;
+
+  box-shadow: 0 25px 80px #00000030;
+}
+
+.ap-review-panel h2 {
+  color: #103e31;
+  margin: 0;
+}
+
+.ap-review-panel h3 {
+  color: #103e31;
+  font-size: 16px;
+}
+
+
+/* ==========================================
+   BUSINESS DETAILS
+========================================== */
+
+.ap-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  margin: 25px 0;
+}
+
+.ap-detail-grid > div {
+  padding: 16px;
+
+  background: #f5f8f6;
+  border: 1px solid #e1e8e4;
+  border-radius: 10px;
+}
+
+.ap-detail-grid small {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+
+  margin-bottom: 8px;
+}
+
+.ap-detail-grid strong {
+  display: block;
+  color: #103e31;
+  font-size: 14px;
+
+  overflow-wrap: anywhere;
+}
+
+.ap-description {
+  padding: 20px;
+
+  background: #f7faf8;
+  border: 1px solid #e1e8e4;
+  border-radius: 12px;
+
+  margin-bottom: 24px;
+}
+
+.ap-description p {
+  color: #52645b;
+  font-size: 14px;
+  line-height: 1.8;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   REVIEW ACTIONS
+========================================== */
+
+.ap-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e1e8e4;
+}
+
+.ap-review-panel button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ap-layout button:focus-visible,
+.ap-layout a:focus-visible {
+  outline: 3px solid #e4c477;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1200px) {
+
+  .ap-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .ap-review-overlay {
+    padding: 12px;
+  }
+
+  .ap-review-panel {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .ap-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-review-actions {
+    flex-direction: column;
+  }
+
+  .ap-review-actions button {
+    width: 100%;
+  }
+
+}

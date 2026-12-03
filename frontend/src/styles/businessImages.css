@@ -1,0 +1,689 @@
+
+/* ==========================================
+   LOCALSETU BUSINESS IMAGE MANAGEMENT
+========================================== */
+
+.bi-page {
+  width: min(1280px, 94%);
+  margin: 0 auto;
+  padding: 30px 0 60px;
+  color: #103e31;
+}
+
+.bi-page *,
+.bi-panel *,
+.bi-public-gallery *,
+.bi-public-cover * {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================
+   BACK BUTTON
+========================================== */
+
+.bi-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #145c43;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.bi-back-link:hover {
+  color: #927024;
+  transform: translateX(-3px);
+}
+
+
+/* ==========================================
+   PREMIUM HERO SECTION
+========================================== */
+
+.bi-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 45px;
+  margin-bottom: 30px;
+  border-radius: 24px;
+  background: linear-gradient(
+    120deg,
+    #103e31,
+    #145c43,
+    #227454
+  );
+  box-shadow: 0 15px 40px #103e3120;
+}
+
+.bi-hero::after {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -70px;
+  width: 300px;
+  height: 300px;
+  border: 50px solid #ffffff08;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bi-hero span {
+  color: #e4c477;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bi-hero h1 {
+  position: relative;
+  color: #ffffff;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.bi-hero p {
+  max-width: 700px;
+  color: #d5e7de;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   BUSINESS SELECTOR
+========================================== */
+
+.bi-business-select {
+  padding: 28px;
+  margin-bottom: 25px;
+  background: #ffffff;
+  border: 1px solid #dce7df;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #103e3106;
+}
+
+.bi-business-select label {
+  display: block;
+  color: #103e31;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.bi-business-select select {
+  width: 100%;
+  max-width: 650px;
+  padding: 15px;
+  color: #103e31;
+  background: #f5f8f6;
+  border: 1px solid #cbded1;
+  border-radius: 10px;
+  font: inherit;
+  outline: none;
+}
+
+.bi-business-select select:focus {
+  border-color: #145c43;
+  box-shadow: 0 0 0 3px #145c4315;
+}
+
+
+/* ==========================================
+   IMAGE MANAGEMENT PANEL
+========================================== */
+
+.bi-panel {
+  min-width: 0;
+  padding: 30px;
+  margin: 24px 0;
+  background: #ffffff;
+  border: 1px solid #dce7df;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #103e3107;
+}
+
+.bi-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.bi-heading h2 {
+  color: #103e31;
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.bi-heading p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.bi-status {
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: #f3f7f5;
+  border-radius: 10px;
+  color: #52645b;
+  font-size: 14px;
+}
+
+.bi-status strong {
+  color: #145c43;
+  text-transform: capitalize;
+}
+
+
+/* ==========================================
+   NOTICES AND MESSAGES
+========================================== */
+
+.bi-notice,
+.bi-success,
+.bi-error {
+  padding: 18px;
+  margin-bottom: 24px;
+  border-radius: 11px;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.bi-notice {
+  color: #92400e;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.bi-success {
+  color: #145c43;
+  background: #eaf5ef;
+  border: 1px solid #b9d8c5;
+}
+
+.bi-error {
+  color: #be123c;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+
+.bi-loading {
+  padding: 45px 20px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   BUSINESS IMAGE GRID
+========================================== */
+
+.bi-image-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.bi-image-card {
+  min-width: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dce7df;
+  border-radius: 18px;
+  transition: 0.25s ease;
+}
+
+.bi-image-card:hover {
+  transform: translateY(-4px);
+  border-color: #b9d8c5;
+  box-shadow: 0 12px 32px #103e3115;
+}
+
+
+/* ==========================================
+   IMAGE PREVIEW
+========================================== */
+
+.bi-preview {
+  position: relative;
+  height: 210px;
+  background: #f0f5f2;
+  overflow: hidden;
+}
+
+.bi-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.bi-placeholder {
+  width: 100%;
+  min-height: 110px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: #edf5ef;
+  color: #64748b;
+  text-align: center;
+}
+
+.bi-placeholder span {
+  font-size: 42px;
+}
+
+.bi-placeholder p {
+  font-size: 13px;
+  margin: 0;
+}
+
+
+/* ==========================================
+   IMAGE CARD CONTENT
+========================================== */
+
+.bi-card-content {
+  padding: 22px;
+}
+
+.bi-card-content h3 {
+  color: #103e31;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.bi-card-content p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.bi-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* ==========================================
+   UPLOAD AND ACTION BUTTONS
+========================================== */
+
+.bi-primary,
+.bi-secondary,
+.bi-upload,
+.bi-remove {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.bi-primary,
+.bi-upload {
+  color: #ffffff;
+  background: #145c43;
+  border: 1px solid #145c43;
+}
+
+.bi-primary:hover,
+.bi-upload:hover {
+  background: #103e31;
+  border-color: #103e31;
+}
+
+.bi-secondary {
+  color: #145c43;
+  background: #f5f8f6;
+  border: 1px solid #b8cbc3;
+}
+
+.bi-secondary:hover {
+  background: #eaf5ef;
+  border-color: #145c43;
+}
+
+.bi-remove {
+  color: #be123c;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+}
+
+.bi-remove:hover {
+  background: #ffe4e6;
+  border-color: #be123c;
+}
+
+
+/* ==========================================
+   CUSTOM FILE INPUT
+========================================== */
+
+.bi-upload {
+  position: relative;
+  overflow: hidden;
+}
+
+.bi-upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bi-upload:has(input:disabled),
+.bi-panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bi-upload input:disabled {
+  cursor: not-allowed;
+}
+
+.bi-upload:focus-within,
+.bi-panel button:focus-visible,
+.bi-page a:focus-visible,
+.bi-gallery-grid a:focus-visible {
+  outline: 3px solid #b68b35;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   PUBLIC BUSINESS COVER
+========================================== */
+
+.bi-public-cover {
+  position: relative;
+  min-height: 110px;
+  margin-bottom: 25px;
+}
+
+.bi-cover-photo {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 35vw, 420px);
+  object-fit: cover;
+  border-radius: 24px;
+  background: #edf5ef;
+  box-shadow: 0 12px 35px #103e3115;
+}
+
+.bi-public-cover .bi-placeholder.bi-cover-photo {
+  display: flex;
+  height: clamp(190px, 35vw, 420px);
+}
+
+
+/* ==========================================
+   PUBLIC BUSINESS LOGO
+========================================== */
+
+.bi-public-logo {
+  display: block;
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  border: 4px solid #ffffff;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px #103e3125;
+}
+
+.bi-public-logo.with-cover {
+  position: absolute;
+  left: 28px;
+  bottom: 22px;
+}
+
+.bi-public-cover .bi-placeholder.bi-public-logo {
+  display: flex;
+  min-height: 0;
+}
+
+
+/* ==========================================
+   PUBLIC BUSINESS GALLERY
+========================================== */
+
+.bi-public-gallery {
+  margin: 35px 0;
+  padding: 30px;
+  border: 1px solid #dce7df;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.bi-photo-count {
+  display: inline-flex;
+  padding: 9px 14px;
+  color: #145c43;
+  background: #edf5ef;
+  border: 1px solid #dce7df;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bi-gallery-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bi-gallery-grid a {
+  display: block;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #edf5ef;
+  border-radius: 13px;
+  border: 1px solid #dce7df;
+}
+
+.bi-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.bi-gallery-grid a:hover img {
+  transform: scale(1.06);
+}
+
+.bi-gallery-grid .bi-placeholder {
+  height: 100%;
+  min-height: 0;
+}
+
+
+/* ==========================================
+   EXPLORE DIRECTORY PHOTOGRAPHS
+========================================== */
+
+.bi-listing-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 13px;
+  margin-bottom: 20px;
+  background: #edf5ef;
+}
+
+
+/* ==========================================
+   ADMIN REVIEW PANEL
+========================================== */
+
+.ap-review-panel .bi-panel {
+  padding: 20px;
+  margin: 25px 0;
+  background: #f8faf9;
+}
+
+.ap-review-panel .bi-image-grid {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.ap-review-panel .bi-preview {
+  height: 170px;
+}
+
+.ap-review-panel .bi-card-content {
+  padding: 15px;
+}
+
+.ap-review-panel .bi-heading h2 {
+  font-size: 20px;
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1024px) {
+
+  .bi-image-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .bi-gallery-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .bi-hero {
+    padding: 35px;
+  }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+  .bi-page {
+    width: 94%;
+    padding-top: 20px;
+  }
+
+  .bi-hero {
+    padding: 25px;
+    border-radius: 17px;
+  }
+
+  .bi-panel,
+  .bi-business-select,
+  .bi-public-gallery {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .bi-image-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bi-preview {
+    height: 230px;
+  }
+
+  .bi-heading h2 {
+    font-size: 21px;
+  }
+
+  .bi-heading {
+    align-items: flex-start;
+  }
+
+  .bi-gallery-grid {
+    gap: 10px;
+  }
+
+  .bi-public-logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 14px;
+  }
+
+  .bi-public-logo.with-cover {
+    left: 15px;
+    bottom: 15px;
+  }
+
+  .bi-card-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .bi-card-actions > * {
+    width: 100%;
+  }
+
+  .ap-review-panel .bi-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bi-page *,
+  .bi-panel *,
+  .bi-public-gallery * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .bi-image-card:hover,
+  .bi-gallery-grid a:hover img {
+    transform: none;
+  }
+
+}

@@ -1,0 +1,141 @@
+
+/* LOCALSETU ACCOUNT MANAGEMENT */
+
+.am-container {
+  min-width: 0;
+}
+
+.am-container > .up-stats {
+  margin-top: 0;
+}
+
+.am-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #e1e8e4;
+}
+
+.am-tabs > .up-secondary {
+  margin-left: auto;
+}
+
+.am-tab {
+  padding: 12px 20px;
+  border: 1px solid #e1e8e4;
+  border-radius: 9px;
+  background: #f5f8f6;
+  color: #52645b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.am-tab.active {
+  background: #145c43;
+  border-color: #145c43;
+  color: white;
+}
+
+.am-table {
+  min-width: 850px;
+}
+
+.am-table td {
+  overflow-wrap: anywhere;
+}
+
+.am-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.am-action-label {
+  font-weight: 600;
+}
+
+.am-reason {
+  min-width: 180px;
+  max-width: 280px;
+  white-space: pre-wrap;
+}
+
+.am-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 24px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.am-pagination > div {
+  display: flex;
+  gap: 10px;
+}
+
+.am-review {
+  border: 1px solid #b9d8c5;
+  box-shadow: 0 10px 30px #103e3110;
+}
+
+.am-notice {
+  padding: 18px;
+  margin-bottom: 22px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  color: #92400e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.am-confirm {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 20px;
+  color: #334155;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.am-confirm input {
+  accent-color: #145c43;
+  margin-top: 4px;
+}
+
+.am-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+
+  .am-tabs > .up-secondary {
+    margin-left: 0;
+  }
+
+  .am-tab {
+    flex: 1;
+  }
+
+  .am-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .am-form-actions > button {
+    width: 100%;
+  }
+
+}
