@@ -1,3 +1,4 @@
+import BusinessReviews from "../components/reviews/BusinessReviews.jsx";
 import { useEffect, useState } from "react";
 
 import { Link, useParams } from "react-router-dom";
@@ -1046,3 +1047,4 @@ export default function BusinessDetails({
   );
 
 }
+

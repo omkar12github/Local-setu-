@@ -1,6 +1,3 @@
-import BusinessPhotos from "../components/BusinessPhotos.jsx";
-import BusinessImagePanel from "../components/BusinessImagePanel.jsx";
-import AccountManagement from "./admin/AccountManagement.jsx";
 import { useState, useEffect } from "react";
 
 import {
@@ -8,6 +5,10 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+
+import AdminReviews from "../components/reviews/AdminReviews.jsx";
+import BusinessImagePanel from "../components/BusinessImagePanel.jsx";
+import AccountManagement from "./admin/AccountManagement.jsx";
 
 import { useAuth } from "../context/AuthContext";
 import { getAuthError } from "../services/authHelpers";
@@ -17,7 +18,6 @@ import "../styles/userDashboard.css";
 import "../styles/businessDashboard.css";
 import "../styles/adminDashboard.css";
 
-
 // ==========================================
 // ADMIN MENU
 // ==========================================
@@ -26,22 +26,20 @@ const menu = [
   { id: "overview", icon: "▦", label: "Overview" },
   { id: "users", icon: "👥", label: "All Users" },
   { id: "accounts", icon: "🛡️", label: "Account Management" },
-  
   { id: "businesses", icon: "🏪", label: "All Businesses" },
   { id: "pending", icon: "◷", label: "Pending Approvals" },
   { id: "approved", icon: "✓", label: "Approved" },
   { id: "rejected", icon: "×", label: "Rejected" },
+  { id: "reviews", icon: "★", label: "Ratings & Reviews" },
   { id: "reports", icon: "📊", label: "Reports" },
   { id: "settings", icon: "⚙", label: "Settings" },
 ];
-
 
 // ==========================================
 // ADMIN DASHBOARD
 // ==========================================
 
 export default function AdminDashboard() {
-
   const { user, logout } = useAuth();
 
   const navigate = useNavigate();
@@ -52,7 +50,9 @@ export default function AdminDashboard() {
 
   const activeTab = menu.some(
     (item) => item.id === currentTab
-  ) ? currentTab : "overview";
+  )
+    ? currentTab
+    : "overview";
 
   const [users, setUsers] = useState([]);
   const [businesses, setBusinesses] = useState([]);
@@ -76,13 +76,11 @@ export default function AdminDashboard() {
 
   const [imagesReady, setImagesReady] = useState(false);
 
-
-// ==========================================
-// FETCH ADMIN DATA
-// ==========================================
+  // ==========================================
+  // FETCH ADMIN DATA
+  // ==========================================
 
   useEffect(() => {
-
     let active = true;
 
     setLoading(true);
@@ -92,45 +90,34 @@ export default function AdminDashboard() {
       adminApi.getBusinesses(),
     ])
       .then(([userData, businessData]) => {
-
         if (active) {
-
           setUsers(userData);
           setBusinesses(businessData);
           setLoaded(true);
-
         }
-
       })
       .catch((err) => {
-
         if (active) {
           setError(getAuthError(err));
           setLoaded(false);
         }
-
       })
       .finally(() => {
-
         if (active) {
           setLoading(false);
         }
-
       });
 
     return () => {
       active = false;
     };
-
   }, [revision, user?.id]);
 
-
-// ==========================================
-// DASHBOARD STATISTICS
-// ==========================================
+  // ==========================================
+  // DASHBOARD STATISTICS
+  // ==========================================
 
   const stats = {
-
     users: users.length,
 
     individual: users.filter(
@@ -154,38 +141,41 @@ export default function AdminDashboard() {
     rejected: businesses.filter(
       (item) => item.status === "rejected"
     ).length,
-
   };
 
-
-// ==========================================
-// SEARCH AND FILTERS
-// ==========================================
+  // ==========================================
+  // SEARCH AND FILTERS
+  // ==========================================
 
   const query = search.trim().toLowerCase();
 
   const filteredUsers = users.filter((item) => {
-
     const matchesSearch = [
       item.name,
       item.email,
       item.district,
-    ].join(" ").toLowerCase().includes(query);
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(query);
 
-    return matchesSearch &&
+    return (
+      matchesSearch &&
       (role === "all" || item.role === role) &&
-      (district === "all" || item.district === district);
-
+      (district === "all" || item.district === district)
+    );
   });
 
   const filteredBusinesses = businesses.filter((item) => {
-
     const matchesSearch = [
       item.business_name,
       item.owner_name,
       item.category,
       item.town,
-    ].join(" ").toLowerCase().includes(query);
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(query);
 
     const statusFilter = [
       "pending",
@@ -195,19 +185,18 @@ export default function AdminDashboard() {
       ? activeTab
       : "all";
 
-    return matchesSearch &&
+    return (
+      matchesSearch &&
       (district === "all" || item.district === district) &&
-      (statusFilter === "all" || item.status === statusFilter);
-
+      (statusFilter === "all" || item.status === statusFilter)
+    );
   });
 
-
-// ==========================================
-// NAVIGATION AND REFRESH
-// ==========================================
+  // ==========================================
+  // NAVIGATION AND REFRESH
+  // ==========================================
 
   function changeTab(tab) {
-
     if (saving) return;
 
     if (activeTab === "accounts" && tab !== "accounts") {
@@ -227,35 +216,30 @@ export default function AdminDashboard() {
   }
 
   function refreshData() {
-
     setSelected(null);
     setError("");
     setRevision((value) => value + 1);
-
   }
 
   function openReview(business) {
     setImagesReady(false);
-
     setSelected(business);
     setReviewNote("");
     setMessage("");
     setError("");
-    
-
   }
 
-
-// ==========================================
-// APPROVE OR REJECT BUSINESS
-// ==========================================
+  // ==========================================
+  // APPROVE OR REJECT BUSINESS
+  // ==========================================
 
   async function reviewBusiness(nextStatus) {
-
     if (!selected || saving) return;
 
     if (nextStatus === "approved" && !imagesReady) {
-      setError("Load all business photographs before approving.");
+      setError(
+        "Load all business photographs before approving."
+      );
       return;
     }
 
@@ -263,14 +247,14 @@ export default function AdminDashboard() {
       nextStatus === "rejected" &&
       !reviewNote.trim()
     ) {
-
       setError("Please enter a rejection reason.");
       return;
-
     }
 
     const confirmed = window.confirm(
-      `${nextStatus === "approved" ? "Approve" : "Reject"} "${selected.business_name}"?`
+      `${
+        nextStatus === "approved" ? "Approve" : "Reject"
+      } "${selected.business_name}"?`
     );
 
     if (!confirmed) return;
@@ -280,7 +264,6 @@ export default function AdminDashboard() {
     setMessage("");
 
     try {
-
       const response = await adminApi.reviewBusiness(
         selected,
         nextStatus,
@@ -298,60 +281,49 @@ export default function AdminDashboard() {
       setSelected(null);
       setReviewNote("");
       setMessage(response.message);
-
     } catch (err) {
-
       setError(getAuthError(err));
-
     } finally {
-
       setSaving(false);
-
     }
   }
 
-
-// ==========================================
-// LOGOUT
-// ==========================================
+  // ==========================================
+  // LOGOUT
+  // ==========================================
 
   async function handleLogout() {
-
     setSigningOut(true);
 
     await logout();
 
-    navigate("/login", { replace: true });
-
+    navigate("/login", {
+      replace: true,
+    });
   }
 
   if (!user) return null;
 
-
-// ==========================================
-// REUSABLE BUSINESS TABLE
-// ==========================================
+  // ==========================================
+  // REUSABLE BUSINESS TABLE
+  // ==========================================
 
   function businessTable(items) {
-
     if (!items.length) {
-
       return (
         <div className="up-empty">
           <div>🏪</div>
+
           <h2>No businesses found</h2>
+
           <p>No records match this selection.</p>
         </div>
       );
-
     }
 
     return (
-
       <div className="bp-table-wrap">
-
         <table className="bp-table">
-
           <thead>
             <tr>
               <th>Business</th>
@@ -363,13 +335,11 @@ export default function AdminDashboard() {
           </thead>
 
           <tbody>
-
             {items.map((item) => (
-
               <tr key={item.id}>
-
                 <td>
                   <strong>{item.business_name}</strong>
+
                   <small>{item.category}</small>
                 </td>
 
@@ -378,7 +348,9 @@ export default function AdminDashboard() {
                 <td>{item.district}</td>
 
                 <td>
-                  <span className={`bp-status bp-${item.status}`}>
+                  <span
+                    className={`bp-status bp-${item.status}`}
+                  >
                     {item.status}
                   </span>
                 </td>
@@ -392,46 +364,38 @@ export default function AdminDashboard() {
                     Review
                   </button>
                 </td>
-
               </tr>
-
             ))}
-
           </tbody>
-
         </table>
-
       </div>
     );
   }
 
-
-// ==========================================
-// DASHBOARD LAYOUT
-// ==========================================
+  // ==========================================
+  // DASHBOARD LAYOUT
+  // ==========================================
 
   return (
-
     <main className="up-layout ap-layout">
 
       {/* PERSISTENT SIDEBAR */}
 
       <aside className="up-sidebar">
-
         <div className="up-brand">
           <h2>LocalSetu</h2>
+
           <span>ADMIN PORTAL</span>
         </div>
 
         <div className="up-sidebar-profile">
-
           <div className="up-avatar">A</div>
 
           <div>
             <strong>{user.name}</strong>
+
             <small>Administrator</small>
           </div>
-
         </div>
 
         <div className="up-menu-title">
@@ -439,9 +403,7 @@ export default function AdminDashboard() {
         </div>
 
         <nav className="up-menu">
-
           {menu.map((item) => (
-
             <button
               key={item.id}
               type="button"
@@ -452,11 +414,12 @@ export default function AdminDashboard() {
                   : "up-menu-item"
               }
               aria-current={
-                activeTab === item.id ? "page" : undefined
+                activeTab === item.id
+                  ? "page"
+                  : undefined
               }
               onClick={() => changeTab(item.id)}
             >
-
               <span>{item.icon}</span>
 
               {item.label}
@@ -466,37 +429,36 @@ export default function AdminDashboard() {
                   {stats.pending}
                 </small>
               )}
-
             </button>
-
           ))}
 
           <Link to="/" className="up-menu-item">
             <span>⌂</span>
+
             Website Home
           </Link>
-
         </nav>
 
         <button
           className="up-sidebar-logout"
+          type="button"
           onClick={handleLogout}
           disabled={signingOut || saving}
         >
           {signingOut ? "Signing out..." : "↪ Logout"}
         </button>
-
       </aside>
 
-
-      {/* MAIN CONTENT */}
+      {/* ======================================
+                  MAIN CONTENT
+      ====================================== */}
 
       <section className="up-content">
 
+        {/* TOPBAR */}
+
         <div className="up-topbar">
-
           <div>
-
             <span className="up-breadcrumb">
               Administration / LocalSetu
             </span>
@@ -506,32 +468,48 @@ export default function AdminDashboard() {
                 (item) => item.id === activeTab
               )?.label}
             </h2>
-
           </div>
 
-          <button
-            className="up-secondary"
-            onClick={refreshData}
-            disabled={loading || saving}
-          >
-            {loading ? "Loading..." : "↻ Refresh"}
-          </button>
+          {/* REVIEWS HAS ITS OWN REFRESH BUTTON */}
 
+          {activeTab !== "reviews" && (
+            <button
+              className="up-secondary"
+              type="button"
+              onClick={refreshData}
+              disabled={loading || saving}
+            >
+              {loading ? "Loading..." : "↻ Refresh"}
+            </button>
+          )}
         </div>
 
-        {message && (
+        {/* SUCCESS NOTIFICATION */}
+
+        {activeTab !== "reviews" && message && (
           <div className="up-success" role="status">
             {message}
           </div>
         )}
 
-        {error && (
+        {/* ERROR NOTIFICATION */}
+
+        {activeTab !== "reviews" && error && (
           <div className="up-error" role="alert">
             {error}
           </div>
         )}
 
-        {loading ? (
+        {/* ======================================
+               RATINGS AND REVIEWS
+                    STEP 21.19
+        ====================================== */}
+
+        {activeTab === "reviews" ? (
+
+          <AdminReviews />
+
+        ) : loading ? (
 
           <section className="up-section">
             Loading administrator records...
@@ -541,7 +519,10 @@ export default function AdminDashboard() {
 
           <section className="up-section">
             <h2>Unable to load administrator data</h2>
-            <p>Check the backend and your admin permissions.</p>
+
+            <p>
+              Check the backend and your admin permissions.
+            </p>
 
             <button
               className="up-secondary"
@@ -554,18 +535,16 @@ export default function AdminDashboard() {
         ) : (
 
           <>
-
             {/* ==================================
                         OVERVIEW
             ================================== */}
 
             {activeTab === "overview" && (
-
               <>
-
                 <section className="up-welcome">
-
-                  <span>LOCALSETU ADMINISTRATION</span>
+                  <span>
+                    LOCALSETU ADMINISTRATION
+                  </span>
 
                   <h1>Welcome, {user.name}!</h1>
 
@@ -580,50 +559,90 @@ export default function AdminDashboard() {
                   >
                     Review Pending Businesses →
                   </button>
-
                 </section>
 
+                {/* DASHBOARD STATISTICS */}
+
                 <div className="up-stats ap-stats">
-
                   {[
-                    ["👥", "Total Users", stats.users, "users"],
-                    ["👤", "Individual Users", stats.individual, "users"],
-                    ["🏪", "Business Owners", stats.owners, "users"],
-                    ["▦", "Total Businesses", stats.businesses, "businesses"],
-                    ["◷", "Pending Approvals", stats.pending, "pending"],
-                    ["✓", "Approved", stats.approved, "approved"],
-                    ["×", "Rejected", stats.rejected, "rejected"],
-                    ["📍", "Supported Districts", 2, "reports"],
+                    [
+                      "👥",
+                      "Total Users",
+                      stats.users,
+                      "users",
+                    ],
+                    [
+                      "👤",
+                      "Individual Users",
+                      stats.individual,
+                      "users",
+                    ],
+                    [
+                      "🏪",
+                      "Business Owners",
+                      stats.owners,
+                      "users",
+                    ],
+                    [
+                      "▦",
+                      "Total Businesses",
+                      stats.businesses,
+                      "businesses",
+                    ],
+                    [
+                      "◷",
+                      "Pending Approvals",
+                      stats.pending,
+                      "pending",
+                    ],
+                    [
+                      "✓",
+                      "Approved",
+                      stats.approved,
+                      "approved",
+                    ],
+                    [
+                      "×",
+                      "Rejected",
+                      stats.rejected,
+                      "rejected",
+                    ],
+                    [
+                      "📍",
+                      "Supported Districts",
+                      2,
+                      "reports",
+                    ],
                   ].map(([icon, label, value, tab]) => (
-
                     <button
                       type="button"
                       className="up-stat-card ap-stat-button"
                       key={label}
                       onClick={() => changeTab(tab)}
                     >
-
-                      <div className="up-stat-icon">{icon}</div>
+                      <div className="up-stat-icon">
+                        {icon}
+                      </div>
 
                       <p>{label}</p>
 
                       <h2>{value}</h2>
 
                       <small>View details →</small>
-
                     </button>
-
                   ))}
-
                 </div>
 
+                {/* PENDING BUSINESS APPROVALS */}
+
                 <section className="up-section">
-
                   <div className="up-section-heading">
-
                     <div>
                       <h2>Pending Business Approvals</h2>
-                      <p>Review newly submitted businesses.</p>
+
+                      <p>
+                        Review newly submitted businesses.
+                      </p>
                     </div>
 
                     <button
@@ -632,78 +651,101 @@ export default function AdminDashboard() {
                     >
                       View All
                     </button>
-
                   </div>
 
                   {businessTable(
                     businesses
-                      .filter((item) => item.status === "pending")
+                      .filter(
+                        (item) => item.status === "pending"
+                      )
                       .slice(0, 5)
                   )}
-
                 </section>
-
               </>
-
             )}
 
-
             {/* ==================================
-                         ALL USERS
+                  ACCOUNT MANAGEMENT
             ================================== */}
 
             {activeTab === "accounts" && (
               <AccountManagement />
             )}
 
+            {/* ==================================
+                         ALL USERS
+            ================================== */}
+
             {activeTab === "users" && (
-
               <section className="up-section">
-
                 <div className="up-section-heading">
                   <div>
                     <h2>Registered Users</h2>
+
                     <p>View all LocalSetu accounts.</p>
                   </div>
                 </div>
 
-                <div className="bp-filters">
+                {/* USER FILTERS */}
 
+                <div className="bp-filters">
                   <input
                     type="search"
                     placeholder="Search users..."
                     aria-label="Search users"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={(event) =>
+                      setSearch(event.target.value)
+                    }
                   />
 
                   <select
                     aria-label="Account role"
                     value={role}
-                    onChange={(e) => setRole(e.target.value)}
+                    onChange={(event) =>
+                      setRole(event.target.value)
+                    }
                   >
                     <option value="all">All Roles</option>
-                    <option value="user">Individual</option>
-                    <option value="business">Business Owner</option>
-                    <option value="admin">Admin</option>
+
+                    <option value="user">
+                      Individual
+                    </option>
+
+                    <option value="business">
+                      Business Owner
+                    </option>
+
+                    <option value="admin">
+                      Admin
+                    </option>
                   </select>
 
                   <select
                     aria-label="District"
                     value={district}
-                    onChange={(e) => setDistrict(e.target.value)}
+                    onChange={(event) =>
+                      setDistrict(event.target.value)
+                    }
                   >
-                    <option value="all">All Districts</option>
-                    <option value="Palamu">Palamu</option>
-                    <option value="Garhwa">Garhwa</option>
-                  </select>
+                    <option value="all">
+                      All Districts
+                    </option>
 
+                    <option value="Palamu">
+                      Palamu
+                    </option>
+
+                    <option value="Garhwa">
+                      Garhwa
+                    </option>
+                  </select>
                 </div>
 
+                {/* USERS TABLE */}
+
                 <div className="bp-table-wrap">
-
                   <table className="bp-table">
-
                     <thead>
                       <tr>
                         <th>Name / Email</th>
@@ -715,13 +757,11 @@ export default function AdminDashboard() {
                     </thead>
 
                     <tbody>
-
                       {filteredUsers.map((item) => (
-
                         <tr key={item.id}>
-
                           <td>
                             <strong>{item.name}</strong>
+
                             <small>{item.email}</small>
                           </td>
 
@@ -729,15 +769,21 @@ export default function AdminDashboard() {
                             {item.role}
                           </td>
 
-                          <td>{item.district || "—"}</td>
+                          <td>
+                            {item.district || "—"}
+                          </td>
 
                           <td>
-                            <span className={
-                              `bp-status bp-${item.is_active
-                                ? "approved"
-                                : "rejected"}`
-                            }>
-                              {item.is_active ? "Active" : "Inactive"}
+                            <span
+                              className={`bp-status bp-${
+                                item.is_active
+                                  ? "approved"
+                                  : "rejected"
+                              }`}
+                            >
+                              {item.is_active
+                                ? "Active"
+                                : "Inactive"}
                             </span>
                           </td>
 
@@ -746,13 +792,9 @@ export default function AdminDashboard() {
                               ? "Verified"
                               : "Not verified"}
                           </td>
-
                         </tr>
-
                       ))}
-
                     </tbody>
-
                   </table>
 
                   {!filteredUsers.length && (
@@ -760,16 +802,12 @@ export default function AdminDashboard() {
                       No matching users found.
                     </div>
                   )}
-
                 </div>
-
               </section>
-
             )}
 
-
             {/* ==================================
-                     BUSINESS MANAGEMENT
+                    BUSINESS MANAGEMENT
             ================================== */}
 
             {[
@@ -778,13 +816,9 @@ export default function AdminDashboard() {
               "approved",
               "rejected",
             ].includes(activeTab) && (
-
               <section className="up-section">
-
                 <div className="up-section-heading">
-
                   <div>
-
                     <h2>
                       {menu.find(
                         (item) => item.id === activeTab
@@ -794,59 +828,65 @@ export default function AdminDashboard() {
                     <p>
                       {filteredBusinesses.length} matching records
                     </p>
-
                   </div>
-
                 </div>
 
-                <div className="bp-filters">
+                {/* BUSINESS FILTERS */}
 
+                <div className="bp-filters">
                   <input
                     type="search"
                     placeholder="Search businesses..."
                     aria-label="Search businesses"
                     value={search}
-                    onChange={(e) => setSearch(e.target.value)}
+                    onChange={(event) =>
+                      setSearch(event.target.value)
+                    }
                   />
 
                   <select
                     aria-label="Filter district"
                     value={district}
-                    onChange={(e) => setDistrict(e.target.value)}
+                    onChange={(event) =>
+                      setDistrict(event.target.value)
+                    }
                   >
-                    <option value="all">All Districts</option>
-                    <option value="Palamu">Palamu</option>
-                    <option value="Garhwa">Garhwa</option>
-                  </select>
+                    <option value="all">
+                      All Districts
+                    </option>
 
+                    <option value="Palamu">
+                      Palamu
+                    </option>
+
+                    <option value="Garhwa">
+                      Garhwa
+                    </option>
+                  </select>
                 </div>
 
                 {businessTable(filteredBusinesses)}
-
               </section>
-
             )}
 
-
             {/* ==================================
-                         REPORTS
+                        DISTRICT REPORTS
             ================================== */}
 
             {activeTab === "reports" && (
-
               <section className="up-section">
-
                 <div className="up-section-heading">
                   <div>
                     <h2>District Reports</h2>
-                    <p>Current statistics from PostgreSQL.</p>
+
+                    <p>
+                      Current statistics from PostgreSQL.
+                    </p>
                   </div>
                 </div>
 
                 <div className="bp-table-wrap">
-
                   <table className="bp-table">
-
                     <thead>
                       <tr>
                         <th>District</th>
@@ -859,22 +899,21 @@ export default function AdminDashboard() {
                     </thead>
 
                     <tbody>
-
                       {["Palamu", "Garhwa"].map((name) => {
-
                         const records = businesses.filter(
                           (item) => item.district === name
                         );
 
                         return (
-
                           <tr key={name}>
-
-                            <td><strong>{name}</strong></td>
+                            <td>
+                              <strong>{name}</strong>
+                            </td>
 
                             <td>
                               {users.filter(
-                                (item) => item.district === name
+                                (item) =>
+                                  item.district === name
                               ).length}
                             </td>
 
@@ -885,44 +924,34 @@ export default function AdminDashboard() {
                               "approved",
                               "rejected",
                             ].map((status) => (
-
                               <td key={status}>
                                 {records.filter(
-                                  (item) => item.status === status
+                                  (item) =>
+                                    item.status === status
                                 ).length}
                               </td>
-
                             ))}
-
                           </tr>
-
                         );
                       })}
-
                     </tbody>
-
                   </table>
-
                 </div>
-
               </section>
-
             )}
 
-
             {/* ==================================
-                        SETTINGS
+                         SETTINGS
             ================================== */}
 
             {activeTab === "settings" && (
-
               <section className="up-section">
-
                 <h2>Administrator Settings</h2>
 
                 <div className="up-setting-row">
                   <div>
                     <h3>Account Name</h3>
+
                     <p>{user.name}</p>
                   </div>
                 </div>
@@ -930,6 +959,7 @@ export default function AdminDashboard() {
                 <div className="up-setting-row">
                   <div>
                     <h3>Email Address</h3>
+
                     <p>{user.email}</p>
                   </div>
                 </div>
@@ -937,15 +967,18 @@ export default function AdminDashboard() {
                 <div className="up-setting-row">
                   <div>
                     <h3>Account Role</h3>
+
                     <p>Administrator</p>
                   </div>
                 </div>
 
                 <div className="up-setting-row">
-
                   <div>
                     <h3>Session and Security</h3>
-                    <p>Sign out of this administrator session.</p>
+
+                    <p>
+                      Sign out of this administrator session.
+                    </p>
                   </div>
 
                   <button
@@ -955,39 +988,31 @@ export default function AdminDashboard() {
                   >
                     Logout
                   </button>
-
                 </div>
-
               </section>
-
             )}
-
           </>
-
         )}
-
       </section>
-
 
       {/* ======================================
                 BUSINESS REVIEW PANEL
       ====================================== */}
 
       {selected && (
-
         <div className="ap-review-overlay">
-
           <section
             className="ap-review-panel"
             role="dialog"
             aria-modal="true"
             aria-labelledby="ap-review-title"
           >
-
             <div className="up-section-heading">
-
               <div>
-                <h2 id="ap-review-title">Review Business</h2>
+                <h2 id="ap-review-title">
+                  Review Business
+                </h2>
+
                 <p>{selected.business_name}</p>
               </div>
 
@@ -998,15 +1023,19 @@ export default function AdminDashboard() {
               >
                 Close
               </button>
-
             </div>
 
-            <span className={`bp-status bp-${selected.status}`}>
+            {/* BUSINESS APPROVAL STATUS */}
+
+            <span
+              className={`bp-status bp-${selected.status}`}
+            >
               {selected.status}
             </span>
 
-            <div className="ap-detail-grid">
+            {/* BUSINESS INFORMATION */}
 
+            <div className="ap-detail-grid">
               {[
                 ["Business Name", selected.business_name],
                 ["Owner", selected.owner_name],
@@ -1021,28 +1050,30 @@ export default function AdminDashboard() {
                 ["Closing Time", selected.closing_time],
                 ["Address", selected.address],
               ].map(([label, value]) => (
-
                 <div key={label}>
                   <small>{label}</small>
-                  <strong>{value || "Not provided"}</strong>
+
+                  <strong>
+                    {value || "Not provided"}
+                  </strong>
                 </div>
-
               ))}
-
             </div>
 
-            <div className="ap-description">
+            {/* BUSINESS DESCRIPTION */}
 
+            <div className="ap-description">
               <h3>Business Description</h3>
+
               <p>{selected.description}</p>
 
               {selected.review_note && (
                 <>
                   <h3>Previous Review Note</h3>
+
                   <p>{selected.review_note}</p>
                 </>
               )}
-
             </div>
 
             {error && (
@@ -1060,15 +1091,18 @@ export default function AdminDashboard() {
               onReady={setImagesReady}
             />
 
-            {!imagesReady && selected.status !== "approved" && (
-              <p className="bi-notice" role="status">
-                Approval is available after all image previews load successfully.
-                If loading fails, use Refresh in the photograph panel.
-              </p>
-            )}
+            {!imagesReady &&
+              selected.status !== "approved" && (
+                <p className="bi-notice" role="status">
+                  Approval is available after all image
+                  previews load successfully. If loading
+                  fails, use Refresh in the photograph panel.
+                </p>
+              )}
+
+            {/* REJECTION REASON */}
 
             <div className="up-form-field">
-
               <label htmlFor="admin-review-note">
                 Rejection Reason
               </label>
@@ -1080,13 +1114,15 @@ export default function AdminDashboard() {
                 value={reviewNote}
                 disabled={saving}
                 placeholder="Required when rejecting a business..."
-                onChange={(e) => setReviewNote(e.target.value)}
+                onChange={(event) =>
+                  setReviewNote(event.target.value)
+                }
               />
-
             </div>
 
-            <div className="ap-review-actions">
+            {/* APPROVAL ACTIONS */}
 
+            <div className="ap-review-actions">
               <button
                 className="up-primary"
                 disabled={
@@ -1094,27 +1130,28 @@ export default function AdminDashboard() {
                   !imagesReady ||
                   selected.status === "approved"
                 }
-                onClick={() => reviewBusiness("approved")}
+                onClick={() =>
+                  reviewBusiness("approved")
+                }
               >
-                {saving ? "Processing..." : "✓ Approve Business"}
+                {saving
+                  ? "Processing..."
+                  : "✓ Approve Business"}
               </button>
 
               <button
                 className="up-danger"
                 disabled={saving}
-                onClick={() => reviewBusiness("rejected")}
+                onClick={() =>
+                  reviewBusiness("rejected")
+                }
               >
                 Reject Business
               </button>
-
             </div>
-
           </section>
-
         </div>
-
       )}
-
     </main>
   );
 }

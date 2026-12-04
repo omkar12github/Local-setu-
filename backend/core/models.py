@@ -3,7 +3,11 @@ import uuid
 from django.conf import settings
 from django.db import models, transaction
 from django.contrib.auth.models import AbstractUser, BaseUserManager
-from django.core.validators import RegexValidator
+from django.core.validators import (
+    RegexValidator,
+    MinValueValidator,
+    MaxValueValidator,
+)
 from django.core.files.storage import FileSystemStorage
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
@@ -467,4 +471,388 @@ class SavedBusiness(models.Model):
         return (
             f"{self.user.email} - "
             f"{self.business.business_name}"
+        )
+
+
+# ==========================================
+# BUSINESS REVIEW MODEL
+# STEP 21 - RATINGS AND REVIEWS
+# ==========================================
+
+class BusinessReview(models.Model):
+
+    class Status(models.TextChoices):
+
+        PENDING = "pending", "Pending"
+
+        APPROVED = "approved", "Approved"
+
+        REJECTED = "rejected", "Rejected"
+
+    business = models.ForeignKey(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="business_reviews",
+    )
+
+    rating = models.PositiveSmallIntegerField(
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5),
+        ]
+    )
+
+    comment = models.TextField(
+        max_length=2000,
+        blank=True,
+        default="",
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    moderation_note = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+
+        db_table = "business_reviews"
+
+        ordering = ["-created_at", "-id"]
+
+        verbose_name = "Business Review"
+
+        verbose_name_plural = "Business Reviews"
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=["business", "user"],
+                name="unique_business_user_review",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    rating__gte=1,
+                    rating__lte=5,
+                ),
+                name="valid_business_review_rating",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "approved",
+                        "rejected",
+                    ]
+                ),
+                name="valid_business_review_status",
+            ),
+
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=[
+                    "business",
+                    "status",
+                    "-created_at",
+                ],
+                name="review_business_status_idx",
+            ),
+
+            models.Index(
+                fields=["user", "-created_at"],
+                name="review_user_created_idx",
+            ),
+
+            models.Index(
+                fields=["status", "-created_at"],
+                name="review_status_created_idx",
+            ),
+
+        ]
+
+    def __str__(self):
+
+        return (
+            f"{self.business.business_name} - "
+            f"{self.rating}/5 - "
+            f"{self.user.email}"
+        )
+
+
+# ==========================================
+# BUSINESS OWNER REVIEW REPLY MODEL
+# ==========================================
+
+class ReviewReply(models.Model):
+
+    class Status(models.TextChoices):
+
+        PENDING = "pending", "Pending"
+
+        APPROVED = "approved", "Approved"
+
+        REJECTED = "rejected", "Rejected"
+
+    review = models.OneToOneField(
+        BusinessReview,
+        on_delete=models.CASCADE,
+        related_name="owner_reply",
+    )
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="business_review_replies",
+    )
+
+    reply = models.TextField(
+        max_length=2000
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    moderation_note = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+
+        db_table = "review_replies"
+
+        ordering = ["-created_at", "-id"]
+
+        verbose_name = "Review Reply"
+
+        verbose_name_plural = "Review Replies"
+
+        constraints = [
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "approved",
+                        "rejected",
+                    ]
+                ),
+                name="valid_review_reply_status",
+            ),
+
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=["owner", "-created_at"],
+                name="reply_owner_created_idx",
+            ),
+
+            models.Index(
+                fields=["status", "-created_at"],
+                name="reply_status_created_idx",
+            ),
+
+        ]
+
+    def __str__(self):
+
+        return (
+            f"Owner reply to review "
+            f"#{self.review_id}"
+        )
+
+
+# ==========================================
+# REVIEW REPORT MODEL
+# ==========================================
+
+class ReviewReport(models.Model):
+
+    class Reason(models.TextChoices):
+
+        SPAM = "spam", "Spam or Fake Review"
+
+        ABUSIVE = "abusive", "Abusive Language"
+
+        HARASSMENT = "harassment", "Harassment"
+
+        MISLEADING = "misleading", "Misleading Information"
+
+        PRIVATE_INFORMATION = (
+            "private_information",
+            "Personal or Private Information",
+        )
+
+        IRRELEVANT = "irrelevant", "Irrelevant Content"
+
+        OTHER = "other", "Other"
+
+    class Status(models.TextChoices):
+
+        PENDING = "pending", "Pending"
+
+        RESOLVED = "resolved", "Resolved"
+
+        DISMISSED = "dismissed", "Dismissed"
+
+    review = models.ForeignKey(
+        BusinessReview,
+        on_delete=models.CASCADE,
+        related_name="reports",
+    )
+
+    reporter = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="submitted_review_reports",
+    )
+
+    reason = models.CharField(
+        max_length=30,
+        choices=Reason.choices,
+    )
+
+    description = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    resolution_note = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    resolved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="resolved_review_reports",
+    )
+
+    resolved_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+
+        db_table = "review_reports"
+
+        ordering = ["-created_at", "-id"]
+
+        verbose_name = "Review Report"
+
+        verbose_name_plural = "Review Reports"
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=["review", "reporter"],
+                name="unique_user_review_report",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "resolved",
+                        "dismissed",
+                    ]
+                ),
+                name="valid_review_report_status",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    reason__in=[
+                        "spam",
+                        "abusive",
+                        "harassment",
+                        "misleading",
+                        "private_information",
+                        "irrelevant",
+                        "other",
+                    ]
+                ),
+                name="valid_review_report_reason",
+            ),
+
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=["status", "-created_at"],
+                name="report_status_created_idx",
+            ),
+
+            models.Index(
+                fields=["reporter", "-created_at"],
+                name="report_user_created_idx",
+            ),
+
+        ]
+
+    def __str__(self):
+
+        return (
+            f"Report #{self.pk} - "
+            f"Review #{self.review_id} - "
+            f"{self.reason}"
         )
