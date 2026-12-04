@@ -1,4 +1,3 @@
-
 const API_URL = (
   import.meta.env.VITE_API_URL ||
   "http://127.0.0.1:8001/api"
@@ -38,6 +37,8 @@ export const tokenStorage = {
 
     sessionVersion++;
 
+    refreshPromise = null;
+
     sessionStorage.removeItem(ACCESS_KEY);
     sessionStorage.removeItem(REFRESH_KEY);
 
@@ -53,7 +54,7 @@ export const tokenStorage = {
 // API ERROR HANDLING
 // ==========================================
 
-class ApiError extends Error {
+export class ApiError extends Error {
 
   constructor(message, status, data) {
 
@@ -64,21 +65,51 @@ class ApiError extends Error {
     this.data = data;
 
   }
+
+}
+
+
+// ==========================================
+// SESSION VALIDATION
+// ==========================================
+
+function validateSession(version) {
+
+  if (version !== sessionVersion) {
+
+    throw new ApiError(
+      "Session changed.",
+      401
+    );
+
+  }
+
 }
 
 
 // ==========================================
 // BASE API REQUEST
-// SUPPORTS JSON AND IMAGE UPLOADS
+// SUPPORTS JSON, FORM DATA AND BLOB
 // ==========================================
 
 async function request(
   endpoint,
-  { method = "GET", body, token } = {}
+  {
+    method = "GET",
+    body,
+    token,
+    signal,
+    responseType = "json",
+  } = {}
 ) {
 
   const headers = {
-    Accept: "application/json",
+
+    Accept:
+      responseType === "blob"
+        ? "image/*, application/json"
+        : "application/json",
+
   };
 
 
@@ -87,8 +118,8 @@ async function request(
   const isFormData = body instanceof FormData;
 
 
-  // Set JSON header only for normal requests.
-  // The browser automatically sets multipart headers.
+  // Set JSON content type only for normal requests.
+  // Browser handles multipart form data automatically.
 
   if (body !== undefined && !isFormData) {
 
@@ -106,36 +137,121 @@ async function request(
   }
 
 
-  // Send JSON or multipart form data.
+  // ========================================
+  // SEND API REQUEST
+  // ========================================
 
-  const response = await fetch(
+  let response;
 
-    `${API_URL}/${endpoint.replace(/^\/+/, "")}`,
+  try {
 
-    {
+    response = await fetch(
 
-      method,
+      `${API_URL}/${endpoint.replace(/^\/+/, "")}`,
 
-      headers,
+      {
 
-      body:
-        body === undefined
-          ? undefined
-          : isFormData
-            ? body
-            : JSON.stringify(body),
+        method,
+
+        headers,
+
+        signal,
+
+        cache: "no-store",
+
+        body:
+          body === undefined
+            ? undefined
+            : isFormData
+              ? body
+              : JSON.stringify(body),
+
+      }
+
+    );
+
+  } catch (error) {
+
+    // Preserve cancelled request errors.
+
+    if (error.name === "AbortError") {
+
+      throw error;
 
     }
 
-  );
+    throw new ApiError(
+      "Unable to connect to the server. Please check your connection.",
+      0,
+      null
+    );
+
+  }
 
 
-  // Parse API response.
+  // ========================================
+  // HANDLE PRIVATE IMAGE RESPONSES
+  // ========================================
 
-  const data = await response.json().catch(() => null);
+  if (
+    response.ok &&
+    responseType === "blob"
+  ) {
+
+    const contentType = (
+      response.headers.get("Content-Type") || ""
+    ).toLowerCase();
+
+    if (!contentType.startsWith("image/")) {
+
+      throw new ApiError(
+        "The server did not return a valid image.",
+        response.status,
+        null
+      );
+
+    }
+
+    return response.blob();
+
+  }
 
 
-  // Handle unsuccessful requests.
+  // ========================================
+  // HANDLE EMPTY RESPONSES
+  // ========================================
+
+  if (response.status === 204) {
+
+    return null;
+
+  }
+
+
+  // ========================================
+  // PARSE JSON RESPONSE
+  // ========================================
+
+  let data = null;
+
+  try {
+
+    data = await response.json();
+
+  } catch (error) {
+
+    if (error.name === "AbortError") {
+
+      throw error;
+
+    }
+
+  }
+
+
+  // ========================================
+  // HANDLE UNSUCCESSFUL REQUESTS
+  // ========================================
 
   if (!response.ok) {
 
@@ -164,6 +280,8 @@ async function request(
 
 async function refreshAccessToken() {
 
+  // Reuse an existing refresh request.
+
   if (refreshPromise) {
 
     return refreshPromise;
@@ -191,32 +309,41 @@ async function refreshAccessToken() {
 
   // Refresh expired access token.
 
-  refreshPromise = (async () => {
+  const pendingRefresh = (async () => {
 
     try {
 
-      const data = await request("auth/refresh/", {
+      const data = await request(
+        "auth/refresh/",
+        {
 
-        method: "POST",
+          method: "POST",
 
-        body: { refresh },
+          body: { refresh },
 
-      });
+        }
+      );
 
 
-      // Prevent an old session from replacing a new one.
+      // Prevent old sessions from replacing new ones.
 
-      if (version !== sessionVersion) {
+      validateSession(version);
+
+
+      // Validate the received access token.
+
+      if (!data?.access) {
 
         throw new ApiError(
-          "Session changed.",
-          401
+          "Unable to refresh your session.",
+          401,
+          data
         );
 
       }
 
 
-      // Store the updated tokens.
+      // Save updated tokens.
 
       tokenStorage.save(
         data.access,
@@ -246,13 +373,22 @@ async function refreshAccessToken() {
   })();
 
 
+  refreshPromise = pendingRefresh;
+
+
   try {
 
-    return await refreshPromise;
+    return await pendingRefresh;
 
   } finally {
 
-    refreshPromise = null;
+    // Do not clear a newer session's refresh request.
+
+    if (refreshPromise === pendingRefresh) {
+
+      refreshPromise = null;
+
+    }
 
   }
 
@@ -273,7 +409,12 @@ export async function authenticatedRequest(
   let access = tokenStorage.getAccess();
 
 
-  // Refresh token when no access token is available.
+  // Check whether the request was cancelled.
+
+  options.signal?.throwIfAborted();
+
+
+  // Refresh token when access token is unavailable.
 
   if (!access) {
 
@@ -281,27 +422,44 @@ export async function authenticatedRequest(
 
   }
 
-  if (version !== sessionVersion) {
 
-    throw new ApiError(
-      "Session changed.",
-      401
-    );
+  validateSession(version);
 
-  }
+  options.signal?.throwIfAborted();
 
 
   try {
 
-    return await request(endpoint, {
+    const data = await request(
+      endpoint,
+      {
 
-      ...options,
+        ...options,
 
-      token: access,
+        token: access,
 
-    });
+      }
+    );
+
+
+    // Prevent old account responses from being returned.
+
+    validateSession(version);
+
+    options.signal?.throwIfAborted();
+
+    return data;
 
   } catch (error) {
+
+
+    // Do not retry cancelled requests.
+
+    if (error.name === "AbortError") {
+
+      throw error;
+
+    }
 
 
     // Retry only expired or invalid access tokens.
@@ -319,6 +477,9 @@ export async function authenticatedRequest(
     }
 
 
+    options.signal?.throwIfAborted();
+
+
     const currentAccess = tokenStorage.getAccess();
 
 
@@ -331,25 +492,33 @@ export async function authenticatedRequest(
         : await refreshAccessToken();
 
 
-    if (version !== sessionVersion) {
+    validateSession(version);
 
-      throw new ApiError(
-        "Session changed.",
-        401
-      );
-
-    }
+    options.signal?.throwIfAborted();
 
 
-    // Retry original JSON or image upload request.
+    // ======================================
+    // RETRY ORIGINAL REQUEST
+    // Supports JSON, uploads and image blobs
+    // ======================================
 
-    return request(endpoint, {
+    const data = await request(
+      endpoint,
+      {
 
-      ...options,
+        ...options,
 
-      token: newAccess,
+        token: newAccess,
 
-    });
+      }
+    );
+
+
+    validateSession(version);
+
+    options.signal?.throwIfAborted();
+
+    return data;
 
   }
 
@@ -363,7 +532,9 @@ export async function authenticatedRequest(
 export const authApi = {
 
 
+  // ========================================
   // BACKEND HEALTH CHECK
+  // ========================================
 
   health() {
 
@@ -372,34 +543,65 @@ export const authApi = {
   },
 
 
+  // ========================================
   // USER REGISTRATION
+  // ========================================
 
   register(userData) {
 
-    return request("auth/register/", {
+    return request(
+      "auth/register/",
+      {
 
-      method: "POST",
+        method: "POST",
 
-      body: userData,
+        body: userData,
 
-    });
+      }
+    );
 
   },
 
 
+  // ========================================
   // USER LOGIN
+  // ========================================
 
   async login(credentials) {
 
-    const data = await request("auth/login/", {
+    const data = await request(
+      "auth/login/",
+      {
 
-      method: "POST",
+        method: "POST",
 
-      body: credentials,
+        body: credentials,
 
-    });
+      }
+    );
+
+
+    // Validate the authentication response.
+
+    if (!data?.access || !data?.refresh) {
+
+      throw new ApiError(
+        "Invalid login response.",
+        500,
+        data
+      );
+
+    }
+
+
+    // Start a new browser session.
 
     sessionVersion++;
+
+    refreshPromise = null;
+
+
+    // Store authentication tokens.
 
     tokenStorage.save(
 
@@ -414,7 +616,9 @@ export const authApi = {
   },
 
 
+  // ========================================
   // GET USER PROFILE
+  // ========================================
 
   profile() {
 
@@ -425,9 +629,13 @@ export const authApi = {
   },
 
 
+  // ========================================
   // USER LOGOUT
+  // ========================================
 
   async logout() {
+
+    const version = sessionVersion;
 
     try {
 
@@ -445,28 +653,38 @@ export const authApi = {
       );
 
 
+      validateSession(version);
+
+
       // Blacklist refresh token on the backend.
 
-      await request("auth/logout/", {
+      await request(
+        "auth/logout/",
+        {
 
-        method: "POST",
+          method: "POST",
 
-        token: tokenStorage.getAccess(),
+          token: tokenStorage.getAccess(),
 
-        body: {
+          body: {
 
-          refresh: tokenStorage.getRefresh(),
+            refresh: tokenStorage.getRefresh(),
 
-        },
+          },
 
-      });
+        }
+      );
 
     } finally {
 
 
-      // Always clear the browser session.
+      // Do not clear a newer login session.
 
-      tokenStorage.clear();
+      if (version === sessionVersion) {
+
+        tokenStorage.clear();
+
+      }
 
     }
 

@@ -82,3 +82,6 @@ private_business_images/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Private shop product images
+backend/private_shop_product_images/

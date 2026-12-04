@@ -1,3 +1,4 @@
+import AdminShopping from "../components/shopping/AdminShopping.jsx";
 import { useState, useEffect } from "react";
 
 import {
@@ -23,6 +24,8 @@ import "../styles/adminDashboard.css";
 // ==========================================
 
 const menu = [
+  { id: "shopping", icon: "???", label: "Shopping & Retail" },
+
   { id: "overview", icon: "▦", label: "Overview" },
   { id: "users", icon: "👥", label: "All Users" },
   { id: "accounts", icon: "🛡️", label: "Account Management" },
@@ -472,7 +475,7 @@ export default function AdminDashboard() {
 
           {/* REVIEWS HAS ITS OWN REFRESH BUTTON */}
 
-          {activeTab !== "reviews" && (
+          {activeTab !== "reviews" && activeTab !== "shopping" && (
             <button
               className="up-secondary"
               type="button"
@@ -486,7 +489,7 @@ export default function AdminDashboard() {
 
         {/* SUCCESS NOTIFICATION */}
 
-        {activeTab !== "reviews" && message && (
+        {activeTab !== "reviews" && activeTab !== "shopping" && message && (
           <div className="up-success" role="status">
             {message}
           </div>
@@ -494,7 +497,7 @@ export default function AdminDashboard() {
 
         {/* ERROR NOTIFICATION */}
 
-        {activeTab !== "reviews" && error && (
+        {activeTab !== "reviews" && activeTab !== "shopping" && error && (
           <div className="up-error" role="alert">
             {error}
           </div>
@@ -505,7 +508,11 @@ export default function AdminDashboard() {
                     STEP 21.19
         ====================================== */}
 
-        {activeTab === "reviews" ? (
+        {activeTab === "shopping" ? (
+
+          <AdminShopping key={user.id} />
+
+        ) : activeTab === "reviews" ? (
 
           <AdminReviews />
 

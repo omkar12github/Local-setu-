@@ -1,0 +1,143 @@
+/* ==========================================
+   LOCALSETU ADMIN & CUSTOMER SHOPPING
+========================================== */
+
+.as-dashboard {
+  min-width: 0;
+}
+
+.as-stat-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.as-stat-grid > div {
+  min-height: 100px;
+  background: linear-gradient(
+    140deg,
+    #ffffff,
+    #edf5ee
+  );
+  transition: box-shadow 0.2s ease;
+}
+
+.as-stat-grid > div:hover {
+  box-shadow: 0 8px 25px #174b3910;
+}
+
+.as-stat-grid strong {
+  font-size: 30px;
+  color: #174b39;
+}
+
+.as-review-panel {
+  border-top: 4px solid #174b39;
+}
+
+.as-description {
+  background: #f5f8f5;
+  border: 1px solid #e0e8e2;
+  padding: 18px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #52665a;
+}
+
+.as-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.as-details p {
+  margin: 0;
+  padding: 14px;
+  background: #f7faf7;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.as-saved-grid {
+  --shop-green: #174b39;
+  --shop-text: #17251e;
+  --shop-muted: #68766e;
+  --shop-border: #e0e8e2;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.as-saved-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.as-saved-item .ls-shop-product-card {
+  flex: 1;
+}
+
+.as-saved-item > button {
+  width: 100%;
+}
+
+.as-dashboard .os-table-wrap {
+  margin-top: 20px;
+}
+
+.as-dashboard .os-panel > .os-primary {
+  margin-bottom: 18px;
+}
+
+@media (max-width: 1100px) {
+  .as-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .as-saved-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .as-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .as-details {
+    grid-template-columns: 1fr;
+  }
+
+  .as-saved-grid {
+    gap: 12px;
+  }
+
+  .as-saved-item .ls-shop-card-body {
+    padding: 12px;
+  }
+
+  .as-saved-item .ls-shop-card-body h3 {
+    font-size: 13px;
+  }
+
+  .as-saved-item .ls-shop-price-row strong {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .as-saved-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-stat-grid > div {
+    transition: none;
+  }
+}

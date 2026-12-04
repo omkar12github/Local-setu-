@@ -1,3 +1,4 @@
+import OwnerShopping from "../components/shopping/OwnerShopping.jsx";
 import { useState, useEffect } from "react";
 
 import {
@@ -23,6 +24,7 @@ import "../styles/businessDashboard.css";
 // ==========================================
 
 const categories = [
+  "Shopping & Retail",
   "Businesses",
   "Food",
   "Local Services",
@@ -79,6 +81,7 @@ const menu = [
     icon: "⚙",
     label: "Settings",
   },
+  { id: "shopping", icon: "???", label: "Shopping & Retail" },
 ];
 
 
@@ -1567,6 +1570,15 @@ export default function BusinessDashboard() {
         {/* ==================================
                        PROFILE
         ================================== */}
+
+        
+        {activeTab === "shopping" && (
+          <OwnerShopping
+            onBusinessChanged={() =>
+              setRevision((value) => value + 1)
+            }
+          />
+        )}
 
         {activeTab === "profile" && (
 

@@ -1,3 +1,4 @@
+import CustomerShopping from "../../components/shopping/CustomerShopping.jsx";
 import { useState } from "react";
 
 import {
@@ -38,6 +39,8 @@ function listingKey(item) {
 // ==========================================
 
 const menuItems = [
+  { id: "shopping", icon: "???", label: "My Shopping" },
+
   {
     id: "overview",
     icon: "▦",
@@ -987,6 +990,11 @@ export default function UserPortal({
         {/* ==================================
                     PROFILE PAGE
         ================================== */}
+
+        
+        {activeTab === "shopping" && (
+          <CustomerShopping key={user.id} />
+        )}
 
         {activeTab === "profile" && (
 

@@ -1,16 +1,21 @@
 import uuid
 
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models, transaction
 from django.contrib.auth.models import AbstractUser, BaseUserManager
+
 from django.core.validators import (
     RegexValidator,
     MinValueValidator,
     MaxValueValidator,
 )
+
 from django.core.files.storage import FileSystemStorage
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
+from django.utils import timezone
 
 
 # ==========================================
@@ -35,7 +40,6 @@ class UserManager(BaseUserManager):
         )
 
         user.set_password(password)
-
         user.save(using=self._db)
 
         return user
@@ -81,13 +85,9 @@ class User(AbstractUser):
 
     username = None
 
-    email = models.EmailField(
-        unique=True
-    )
+    email = models.EmailField(unique=True)
 
-    name = models.CharField(
-        max_length=150
-    )
+    name = models.CharField(max_length=150)
 
     phone = models.CharField(
         max_length=15,
@@ -111,17 +111,11 @@ class User(AbstractUser):
         blank=True
     )
 
-    is_verified = models.BooleanField(
-        default=False
-    )
+    is_verified = models.BooleanField(default=False)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     USERNAME_FIELD = "email"
 
@@ -130,13 +124,10 @@ class User(AbstractUser):
     objects = UserManager()
 
     class Meta:
-
         db_table = "users"
-
         ordering = ["-created_at"]
 
     def __str__(self):
-
         return self.email
 
 
@@ -148,6 +139,7 @@ class Business(models.Model):
 
     CATEGORY_CHOICES = [
         ("Businesses", "Businesses"),
+        ("Shopping & Retail", "Shopping & Retail"),
         ("Food", "Food"),
         ("Local Services", "Local Services"),
         ("Healthcare", "Healthcare"),
@@ -173,9 +165,7 @@ class Business(models.Model):
         related_name="businesses"
     )
 
-    business_name = models.CharField(
-        max_length=200
-    )
+    business_name = models.CharField(max_length=200)
 
     category = models.CharField(
         max_length=100,
@@ -187,9 +177,7 @@ class Business(models.Model):
         choices=DISTRICT_CHOICES
     )
 
-    town = models.CharField(
-        max_length=100
-    )
+    town = models.CharField(max_length=100)
 
     pincode = models.CharField(
         max_length=6,
@@ -211,17 +199,11 @@ class Business(models.Model):
         ]
     )
 
-    email = models.EmailField(
-        blank=True
-    )
+    email = models.EmailField(blank=True)
 
-    address = models.TextField(
-        max_length=500
-    )
+    address = models.TextField(max_length=500)
 
-    description = models.TextField(
-        max_length=2000
-    )
+    description = models.TextField(max_length=2000)
 
     opening_time = models.TimeField(
         null=True,
@@ -244,13 +226,9 @@ class Business(models.Model):
         default=""
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
 
@@ -265,7 +243,6 @@ class Business(models.Model):
         ]
 
     def __str__(self):
-
         return self.business_name
 
 
@@ -289,25 +266,15 @@ class AccountAuditLog(models.Model):
         related_name="account_actions_received"
     )
 
-    action = models.CharField(
-        max_length=30
-    )
+    action = models.CharField(max_length=30)
 
-    reason = models.TextField(
-        max_length=500
-    )
+    reason = models.TextField(max_length=500)
 
-    previous_state = models.JSONField(
-        default=dict
-    )
+    previous_state = models.JSONField(default=dict)
 
-    new_state = models.JSONField(
-        default=dict
-    )
+    new_state = models.JSONField(default=dict)
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
 
@@ -316,7 +283,6 @@ class AccountAuditLog(models.Model):
         ordering = ["-created_at", "-id"]
 
     def __str__(self):
-
         return f"{self.action} - {self.created_at}"
 
 
@@ -371,13 +337,9 @@ class BusinessImage(models.Model):
         max_length=300
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
 
@@ -401,7 +363,7 @@ class BusinessImage(models.Model):
 
 
 # ==========================================
-# CLEAN UP DELETED IMAGE FILES
+# CLEAN UP DELETED BUSINESS IMAGE FILES
 # ==========================================
 
 @receiver(post_delete, sender=BusinessImage)
@@ -438,9 +400,7 @@ class SavedBusiness(models.Model):
         related_name="saved_by_users"
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
 
@@ -526,13 +486,9 @@ class BusinessReview(models.Model):
         default="",
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
 
@@ -569,7 +525,6 @@ class BusinessReview(models.Model):
                 ),
                 name="valid_business_review_status",
             ),
-
         ]
 
         indexes = [
@@ -592,7 +547,6 @@ class BusinessReview(models.Model):
                 fields=["status", "-created_at"],
                 name="review_status_created_idx",
             ),
-
         ]
 
     def __str__(self):
@@ -630,9 +584,7 @@ class ReviewReply(models.Model):
         related_name="business_review_replies",
     )
 
-    reply = models.TextField(
-        max_length=2000
-    )
+    reply = models.TextField(max_length=2000)
 
     status = models.CharField(
         max_length=20,
@@ -646,13 +598,9 @@ class ReviewReply(models.Model):
         default="",
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
 
@@ -676,7 +624,6 @@ class ReviewReply(models.Model):
                 ),
                 name="valid_review_reply_status",
             ),
-
         ]
 
         indexes = [
@@ -690,7 +637,6 @@ class ReviewReply(models.Model):
                 fields=["status", "-created_at"],
                 name="reply_status_created_idx",
             ),
-
         ]
 
     def __str__(self):
@@ -782,13 +728,9 @@ class ReviewReport(models.Model):
         blank=True,
     )
 
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
-    updated_at = models.DateTimeField(
-        auto_now=True
-    )
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
 
@@ -832,7 +774,6 @@ class ReviewReport(models.Model):
                 ),
                 name="valid_review_report_reason",
             ),
-
         ]
 
         indexes = [
@@ -846,7 +787,6 @@ class ReviewReport(models.Model):
                 fields=["reporter", "-created_at"],
                 name="report_user_created_idx",
             ),
-
         ]
 
     def __str__(self):
@@ -856,3 +796,682 @@ class ReviewReport(models.Model):
             f"Review #{self.review_id} - "
             f"{self.reason}"
         )
+
+
+# ==========================================
+# STEP 22 - SHOPPING & RETAIL MODULE
+# ==========================================
+
+
+# ==========================================
+# COMMON SHOPPING MODERATION STATUS
+# ==========================================
+
+class ShopModerationStatus(models.TextChoices):
+
+    PENDING = "pending", "Pending"
+
+    APPROVED = "approved", "Approved"
+
+    REJECTED = "rejected", "Rejected"
+
+
+# ==========================================
+# 1. SHOP CATEGORY MODEL
+# ==========================================
+
+class ShopCategory(models.Model):
+
+    name = models.CharField(
+        max_length=100,
+        unique=True,
+    )
+
+    slug = models.SlugField(
+        max_length=100,
+        unique=True,
+    )
+
+    icon = models.CharField(
+        max_length=50,
+        blank=True,
+        default="store",
+    )
+
+    description = models.TextField(
+        max_length=500,
+        blank=True,
+        default="",
+    )
+
+    sort_order = models.PositiveSmallIntegerField(
+        default=0,
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_categories"
+
+        ordering = ["sort_order", "name"]
+
+        verbose_name_plural = "Shop categories"
+
+    def __str__(self):
+        return self.name
+
+
+# ==========================================
+# 2. SHOP PROFILE MODEL
+# ==========================================
+
+class ShopProfile(models.Model):
+
+    business = models.OneToOneField(
+        Business,
+        on_delete=models.CASCADE,
+        related_name="shop_profile",
+    )
+
+    category = models.ForeignKey(
+        ShopCategory,
+        on_delete=models.PROTECT,
+        related_name="shops",
+    )
+
+    tagline = models.CharField(
+        max_length=200,
+        blank=True,
+        default="",
+    )
+
+    established_year = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+    )
+
+    home_delivery_available = models.BooleanField(
+        default=False,
+    )
+
+    store_pickup_available = models.BooleanField(
+        default=True,
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_profiles"
+
+        ordering = ["-created_at", "-id"]
+
+        indexes = [
+
+            models.Index(
+                fields=["category", "is_active"],
+                name="shop_cat_active_idx",
+            ),
+        ]
+
+    def __str__(self):
+        return self.business.business_name
+
+
+# ==========================================
+# 3. SHOP PRODUCT MODEL
+# ==========================================
+
+class ShopProduct(models.Model):
+
+    class StockStatus(models.TextChoices):
+
+        IN_STOCK = "in_stock", "In Stock"
+
+        OUT_OF_STOCK = "out_of_stock", "Out of Stock"
+
+        ON_REQUEST = "on_request", "Available on Request"
+
+    shop = models.ForeignKey(
+        ShopProfile,
+        on_delete=models.CASCADE,
+        related_name="products",
+    )
+
+    name = models.CharField(max_length=200)
+
+    product_type = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+    )
+
+    brand = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+    )
+
+    sku = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+    )
+
+    description = models.TextField(
+        max_length=3000,
+        blank=True,
+        default="",
+    )
+
+    price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        validators=[
+            MinValueValidator(Decimal("0.00")),
+        ],
+    )
+
+    discounted_price = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[
+            MinValueValidator(Decimal("0.00")),
+        ],
+    )
+
+    stock_status = models.CharField(
+        max_length=20,
+        choices=StockStatus.choices,
+        default=StockStatus.IN_STOCK,
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    status = models.CharField(
+        max_length=20,
+        choices=ShopModerationStatus.choices,
+        default=ShopModerationStatus.PENDING,
+    )
+
+    moderation_note = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_products"
+
+        ordering = ["-created_at", "-id"]
+
+        indexes = [
+
+            models.Index(
+                fields=["shop", "status", "is_active"],
+                name="shop_prod_visibility_idx",
+            ),
+
+            models.Index(
+                fields=["status", "-created_at"],
+                name="shop_prod_status_idx",
+            ),
+
+            models.Index(
+                fields=["shop", "stock_status"],
+                name="shop_prod_stock_idx",
+            ),
+        ]
+
+        constraints = [
+
+            models.CheckConstraint(
+                condition=models.Q(price__gte=0),
+                name="shop_product_price_valid",
+            ),
+
+            models.CheckConstraint(
+                condition=(
+                    models.Q(discounted_price__isnull=True)
+                    |
+                    (
+                        models.Q(discounted_price__gte=0)
+                        &
+                        models.Q(
+                            discounted_price__lte=models.F("price")
+                        )
+                    )
+                ),
+                name="shop_product_discount_valid",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "approved",
+                        "rejected",
+                    ]
+                ),
+                name="shop_product_status_valid",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    stock_status__in=[
+                        "in_stock",
+                        "out_of_stock",
+                        "on_request",
+                    ]
+                ),
+                name="shop_product_stock_valid",
+            ),
+
+            models.UniqueConstraint(
+                fields=["shop", "sku"],
+                condition=~models.Q(sku=""),
+                name="unique_shop_product_sku",
+            ),
+        ]
+
+    @property
+    def selling_price(self):
+
+        if self.discounted_price is not None:
+            return self.discounted_price
+
+        return self.price
+
+    @property
+    def discount_percentage(self):
+
+        if self.discounted_price is None or self.price <= 0:
+            return 0
+
+        discount = (
+            (self.price - self.discounted_price)
+            / self.price
+        ) * Decimal("100")
+
+        return int(round(discount))
+
+    def __str__(self):
+        return self.name
+
+
+# ==========================================
+# PRIVATE SHOP PRODUCT IMAGE STORAGE
+# ==========================================
+
+def shop_product_image_storage():
+
+    return FileSystemStorage(
+        location=(
+            settings.BASE_DIR
+            / "private_shop_product_images"
+        ),
+    )
+
+
+def shop_product_image_upload_path(instance, filename):
+
+    return (
+        f"product_{instance.product_id}/"
+        f"{uuid.uuid4().hex}.jpg"
+    )
+
+
+# ==========================================
+# 4. SHOP PRODUCT IMAGE MODEL
+# ==========================================
+
+class ShopProductImage(models.Model):
+
+    class Slot(models.IntegerChoices):
+
+        IMAGE_1 = 1, "Main Image"
+
+        IMAGE_2 = 2, "Gallery Image 1"
+
+        IMAGE_3 = 3, "Gallery Image 2"
+
+        IMAGE_4 = 4, "Gallery Image 3"
+
+        IMAGE_5 = 5, "Gallery Image 4"
+
+    product = models.ForeignKey(
+        ShopProduct,
+        on_delete=models.CASCADE,
+        related_name="images",
+    )
+
+    slot = models.PositiveSmallIntegerField(
+        choices=Slot.choices,
+    )
+
+    image = models.FileField(
+        storage=shop_product_image_storage,
+        upload_to=shop_product_image_upload_path,
+        max_length=255,
+    )
+
+    alt_text = models.CharField(
+        max_length=200,
+        blank=True,
+        default="",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_product_images"
+
+        ordering = ["slot", "id"]
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=["product", "slot"],
+                name="unique_shop_product_img_slot",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    slot__gte=1,
+                    slot__lte=5,
+                ),
+                name="shop_product_img_slot_valid",
+            ),
+        ]
+
+    def __str__(self):
+
+        return (
+            f"{self.product.name} - "
+            f"Image {self.slot}"
+        )
+
+
+# ==========================================
+# CLEAN UP DELETED PRODUCT IMAGE FILES
+# ==========================================
+
+@receiver(post_delete, sender=ShopProductImage)
+def delete_shop_product_image(sender, instance, using, **kwargs):
+
+    if instance.image and instance.image.name:
+
+        storage = instance.image.storage
+
+        name = instance.image.name
+
+        transaction.on_commit(
+            lambda: storage.delete(name),
+            using=using,
+            robust=True,
+        )
+
+
+# ==========================================
+# 5. SHOP OFFER MODEL
+# ==========================================
+
+class ShopOffer(models.Model):
+
+    shop = models.ForeignKey(
+        ShopProfile,
+        on_delete=models.CASCADE,
+        related_name="offers",
+    )
+
+    title = models.CharField(max_length=200)
+
+    description = models.TextField(max_length=2000)
+
+    terms_and_conditions = models.TextField(
+        max_length=2000,
+        blank=True,
+        default="",
+    )
+
+    starts_at = models.DateTimeField(
+        default=timezone.now,
+    )
+
+    ends_at = models.DateTimeField()
+
+    is_active = models.BooleanField(default=True)
+
+    status = models.CharField(
+        max_length=20,
+        choices=ShopModerationStatus.choices,
+        default=ShopModerationStatus.PENDING,
+    )
+
+    moderation_note = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_offers"
+
+        ordering = ["-created_at", "-id"]
+
+        indexes = [
+
+            models.Index(
+                fields=["shop", "status", "ends_at"],
+                name="shop_offer_visibility_idx",
+            ),
+        ]
+
+        constraints = [
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    ends_at__gt=models.F("starts_at")
+                ),
+                name="shop_offer_dates_valid",
+            ),
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "approved",
+                        "rejected",
+                    ]
+                ),
+                name="shop_offer_status_valid",
+            ),
+        ]
+
+    @property
+    def is_current(self):
+
+        now = timezone.now()
+
+        return (
+            self.is_active
+            and self.status == ShopModerationStatus.APPROVED
+            and self.starts_at <= now < self.ends_at
+        )
+
+    def __str__(self):
+        return self.title
+
+
+# ==========================================
+# 6. SHOP ENQUIRY MODEL
+# ==========================================
+
+class ShopEnquiry(models.Model):
+
+    class Status(models.TextChoices):
+
+        PENDING = "pending", "Pending"
+
+        RESPONDED = "responded", "Responded"
+
+        CLOSED = "closed", "Closed"
+
+    shop = models.ForeignKey(
+        ShopProfile,
+        on_delete=models.CASCADE,
+        related_name="enquiries",
+    )
+
+    product = models.ForeignKey(
+        ShopProduct,
+        on_delete=models.SET_NULL,
+        related_name="enquiries",
+        null=True,
+        blank=True,
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="shop_enquiries",
+    )
+
+    subject = models.CharField(max_length=200)
+
+    message = models.TextField(max_length=1000)
+
+    owner_reply = models.TextField(
+        max_length=1000,
+        blank=True,
+        default="",
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    responded_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+
+        db_table = "shop_enquiries"
+
+        ordering = ["-created_at", "-id"]
+
+        verbose_name_plural = "Shop enquiries"
+
+        indexes = [
+
+            models.Index(
+                fields=["shop", "status", "-created_at"],
+                name="shop_enquiry_status_idx",
+            ),
+
+            models.Index(
+                fields=["user", "-created_at"],
+                name="shop_enquiry_user_idx",
+            ),
+        ]
+
+        constraints = [
+
+            models.CheckConstraint(
+                condition=models.Q(
+                    status__in=[
+                        "pending",
+                        "responded",
+                        "closed",
+                    ]
+                ),
+                name="shop_enquiry_status_valid",
+            ),
+        ]
+
+    def __str__(self):
+
+        return f"{self.subject} - {self.status}"
+
+
+# ==========================================
+# 7. SAVED PRODUCT MODEL
+# ==========================================
+
+class SavedProduct(models.Model):
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="saved_shop_products",
+    )
+
+    product = models.ForeignKey(
+        ShopProduct,
+        on_delete=models.CASCADE,
+        related_name="saved_by_users",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+
+        db_table = "saved_products"
+
+        ordering = ["-created_at", "-id"]
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=["user", "product"],
+                name="unique_user_saved_product",
+            ),
+        ]
+
+        indexes = [
+
+            models.Index(
+                fields=["user", "-created_at"],
+                name="saved_product_user_idx",
+            ),
+        ]
+
+    def __str__(self):
+
+        return f"Saved product #{self.product_id}"

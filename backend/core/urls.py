@@ -10,12 +10,23 @@ from .views import (
     LogoutView,
 )
 
+
 urlpatterns = [
 
+    # ==========================================
     # HEALTH CHECK
-    path("health/", health_check, name="health"),
+    # ==========================================
 
+    path(
+        "health/",
+        health_check,
+        name="health",
+    ),
+
+    # ==========================================
     # AUTHENTICATION
+    # ==========================================
+
     path(
         "auth/register/",
         RegisterView.as_view(),
@@ -46,37 +57,74 @@ urlpatterns = [
         name="logout",
     ),
 
+    # ==========================================
     # BUSINESS MANAGEMENT
+    # ==========================================
+
     path(
         "businesses/",
         include("core.business_urls"),
     ),
 
+    # ==========================================
     # SAVED BUSINESSES
+    # ==========================================
+
     path(
         "saved/",
         include("core.saved_urls"),
     ),
 
+    # ==========================================
     # RATINGS AND REVIEWS
+    # ==========================================
+
     path(
         "reviews/",
         include("core.review_urls"),
     ),
 
+    # ==========================================
+    # SHOPPING & RETAIL
+    # PUBLIC + CUSTOMER + BUSINESS OWNER
+    # ==========================================
+
+    path(
+        "shops/",
+        include("core.shopping_urls"),
+    ),
+
+    # ==========================================
     # ADMIN ACCOUNT MANAGEMENT
+    # ==========================================
+
     path(
         "admin/accounts/",
         include("core.account_urls"),
     ),
 
+    # ==========================================
     # ADMIN REVIEW MODERATION
+    # ==========================================
+
     path(
         "admin/reviews/",
         include("core.review_admin_urls"),
     ),
 
+    # ==========================================
+    # ADMIN SHOPPING MANAGEMENT
+    # ==========================================
+
+    path(
+        "admin/shops/",
+        include("core.shopping_admin_urls"),
+    ),
+
+    # ==========================================
     # ADMIN BUSINESS MANAGEMENT
+    # ==========================================
+
     path(
         "admin/",
         include("core.admin_urls"),

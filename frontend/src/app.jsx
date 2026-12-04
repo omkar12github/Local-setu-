@@ -1,5 +1,6 @@
-import BusinessImages from "./pages/BusinessImages.jsx";
-import BusinessDetails from "./pages/BusinessDetails.jsx";
+import ProductDetails from "./pages/shopping/ProductDetails.jsx";
+import ShopDetails from "./pages/shopping/ShopDetails.jsx";
+import ShopListings from "./pages/shopping/ShopListings.jsx";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -7,6 +8,7 @@ import {
   Route,
   Link,
   NavLink,
+  Navigate,
   useLocation,
 } from "react-router-dom";
 
@@ -20,6 +22,8 @@ import About from "./pages/About.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import AddBusiness from "./pages/AddBusiness.jsx";
+import BusinessDetails from "./pages/BusinessDetails.jsx";
+import ShoppingHome from "./pages/shopping/ShoppingHome.jsx";
 
 // ==========================================
 // DASHBOARD PAGES
@@ -28,6 +32,7 @@ import AddBusiness from "./pages/AddBusiness.jsx";
 import UserPortal from "./pages/user/UserPortal.jsx";
 import BusinessDashboard from "./pages/BusinessDashboard.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
+import BusinessImages from "./pages/BusinessImages.jsx";
 
 // ==========================================
 // AUTHENTICATION
@@ -67,84 +72,96 @@ const listings = [
     category: "Property",
     district: "Palamu",
     location: "Medininagar",
-    details: "Single room with a shared kitchen. Example rent: ₹4,500 per month.",
+    details:
+      "Single room with a shared kitchen. Example rent: ₹4,500 per month.",
   },
   {
     name: "Courtyard Rooms",
     category: "Property",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Ground-floor room with a shared courtyard. Example rent: ₹4,000 per month.",
+    details:
+      "Ground-floor room with a shared courtyard. Example rent: ₹4,000 per month.",
   },
   {
     name: "Town Cycle Workshop",
     category: "Local Services",
     district: "Palamu",
     location: "Medininagar",
-    details: "Cycle repairs, puncture repairs, and brake adjustments.",
+    details:
+      "Cycle repairs, puncture repairs, and brake adjustments.",
   },
   {
     name: "Pedal Repair Studio",
     category: "Local Services",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Bicycle servicing, tyre changes, and chain repairs.",
+    details:
+      "Bicycle servicing, tyre changes, and chain repairs.",
   },
   {
     name: "Ghar Ka Tiffin",
     category: "Food",
     district: "Palamu",
     location: "Medininagar",
-    details: "Home-style lunch boxes with dal, rice, roti, and seasonal vegetables.",
+    details:
+      "Home-style lunch boxes with dal, rice, roti, and seasonal vegetables.",
   },
   {
     name: "Town Tiffin Kitchen",
     category: "Food",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Vegetarian lunch boxes with a weekly tiffin plan.",
+    details:
+      "Vegetarian lunch boxes with a weekly tiffin plan.",
   },
   {
     name: "Neighbourhood Pharmacy",
     category: "Healthcare",
     district: "Palamu",
     location: "Medininagar",
-    details: "Neighbourhood pharmacy with a retail counter for everyday health supplies.",
+    details:
+      "Neighbourhood pharmacy with a retail counter for everyday health supplies.",
   },
   {
     name: "Market Lane Pharmacy",
     category: "Healthcare",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Local pharmacy with first-aid and personal care supplies.",
+    details:
+      "Local pharmacy with first-aid and personal care supplies.",
   },
   {
     name: "Learning Circle",
     category: "Education",
     district: "Palamu",
     location: "Medininagar",
-    details: "Small-group maths tuition for school students.",
+    details:
+      "Small-group maths tuition for school students.",
   },
   {
     name: "Shiksha Study Room",
     category: "Education",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Evening maths classes and weekend revision sessions.",
+    details:
+      "Evening maths classes and weekend revision sessions.",
   },
   {
     name: "District Travel Desk",
     category: "Transport",
     district: "Palamu",
     location: "Medininagar",
-    details: "Local bus route information and taxi enquiries.",
+    details:
+      "Local bus route information and taxi enquiries.",
   },
   {
     name: "Town Travel Desk",
     category: "Transport",
     district: "Garhwa",
     location: "Garhwa town",
-    details: "Bus route enquiries and information about local travel options.",
+    details:
+      "Bus route enquiries and information about local travel options.",
   },
 ];
 
@@ -157,6 +174,11 @@ const categories = [
     name: "Businesses",
     slug: "businesses",
     icon: "🏪",
+  },
+  {
+    name: "Shopping & Retail",
+    slug: "shopping",
+    icon: "🛒",
   },
   {
     name: "Jobs",
@@ -249,7 +271,6 @@ function AccountActions() {
   if (user) {
     return (
       <div className="ls-account-actions">
-
         <Link
           className="ls-account-primary"
           to={dashboardPath(user.role)}
@@ -264,7 +285,6 @@ function AccountActions() {
         >
           {signingOut ? "Signing out..." : "Logout"}
         </button>
-
       </div>
     );
   }
@@ -273,7 +293,6 @@ function AccountActions() {
 
   return (
     <div className="ls-account-actions">
-
       <Link
         to="/login"
         className="login-link"
@@ -287,7 +306,6 @@ function AccountActions() {
       >
         Register
       </Link>
-
     </div>
   );
 }
@@ -297,7 +315,6 @@ function AccountActions() {
 // ==========================================
 
 export default function App() {
-
   const { user, loading } = useAuth();
 
   const location = useLocation();
@@ -315,7 +332,6 @@ export default function App() {
       return ["Palamu", "Garhwa"].includes(saved)
         ? saved
         : "Palamu";
-
     } catch {
       return "Palamu";
     }
@@ -346,25 +362,22 @@ export default function App() {
         name
       );
     } catch {
-      // Continue if browser storage is unavailable
+      // Continue if browser storage is unavailable.
     }
   }
 
   return (
     <>
-
       {/* ==================================
                   WEBSITE HEADER
       ================================== */}
 
       <header className="header">
-
         <div className="container navbar">
 
           {/* Website Logo */}
 
           <Link to="/" className="brand">
-
             <div className="brand-icon">
               📍
             </div>
@@ -373,19 +386,21 @@ export default function App() {
               Local<span>Setu</span>
               <small>Everything Local</small>
             </div>
-
           </Link>
 
           {/* Navigation Menu */}
 
           <nav className="nav-links">
-
             <NavLink to="/" end>
               Home
             </NavLink>
 
             <NavLink to="/explore">
               Explore
+            </NavLink>
+
+            <NavLink to="/shopping">
+              Shopping
             </NavLink>
 
             <NavLink to="/add-business">
@@ -395,7 +410,6 @@ export default function App() {
             <NavLink to="/about">
               About Us
             </NavLink>
-
           </nav>
 
           {/* Header Actions */}
@@ -412,7 +426,6 @@ export default function App() {
                 changeDistrict(event.target.value)
               }
             >
-
               <option value="Palamu">
                 📍 Palamu
               </option>
@@ -420,17 +433,13 @@ export default function App() {
               <option value="Garhwa">
                 📍 Garhwa
               </option>
-
             </select>
 
             {/* Authentication Buttons */}
 
             <AccountActions />
-
           </div>
-
         </div>
-
       </header>
 
       {/* ==================================
@@ -438,6 +447,12 @@ export default function App() {
       ================================== */}
 
       <Routes>
+
+        <Route path="/shopping/shops/:shopId" element={<ShopDetails />} />
+        <Route path="/shopping/products/:productId" element={<ProductDetails />} />
+
+        <Route path="/shopping/shops" element={<ShopListings mode="shops" />} />
+        <Route path="/shopping/products" element={<ShopListings mode="products" />} />
 
         {/* Homepage */}
 
@@ -482,6 +497,26 @@ export default function App() {
           }
         />
 
+        {/* ==================================
+               SHOPPING & RETAIL HOMEPAGE
+        ================================== */}
+
+        <Route
+          path="/shopping"
+          element={
+            <ShoppingHome key={district} />
+          }
+        />
+
+        {/* Redirect shopping category links */}
+
+        <Route
+          path="/explore/shopping"
+          element={
+            <Navigate to="/shopping" replace />
+          }
+        />
+
         {/* About Us */}
 
         <Route
@@ -523,14 +558,12 @@ export default function App() {
           path="/dashboard"
           element={
             <ProtectedRoute roles={["user"]}>
-
               <UserPortal
                 categories={categories}
                 listings={listings}
                 district={district}
                 changeDistrict={changeDistrict}
               />
-
             </ProtectedRoute>
           }
         />
@@ -547,16 +580,19 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        {/* BUSINESS IMAGE MANAGEMENT */}
 
-<Route
-  path="/business/images"
-  element={
-    <ProtectedRoute roles={["business"]}>
-      <BusinessImages />
-    </ProtectedRoute>
-  }
-/>
+        {/* ==================================
+               BUSINESS IMAGE MANAGEMENT
+        ================================== */}
+
+        <Route
+          path="/business/images"
+          element={
+            <ProtectedRoute roles={["business"]}>
+              <BusinessImages />
+            </ProtectedRoute>
+          }
+        />
 
         {/* ==================================
                PROTECTED ADMIN DASHBOARD
@@ -571,17 +607,19 @@ export default function App() {
           }
         />
 
-        {/* INDIVIDUAL BUSINESS DETAILS */}
+        {/* ==================================
+              INDIVIDUAL BUSINESS DETAILS
+        ================================== */}
 
-<Route
-  path="/business/:id"
-  element={
-    <BusinessDetails
-      key={location.pathname}
-      changeDistrict={changeDistrict}
-    />
-  }
-/>
+        <Route
+          path="/business/:id"
+          element={
+            <BusinessDetails
+              key={location.pathname}
+              changeDistrict={changeDistrict}
+            />
+          }
+        />
 
         {/* ==================================
                      404 PAGE
@@ -591,7 +629,6 @@ export default function App() {
           path="*"
           element={
             <main className="container section directory-page">
-
               <div className="empty-state">
 
                 <div>🔎</div>
@@ -599,7 +636,8 @@ export default function App() {
                 <h1>404 - Page not found</h1>
 
                 <p>
-                  The page you are looking for does not exist.
+                  The page you are looking for
+                  does not exist.
                 </p>
 
                 <Link
@@ -610,7 +648,6 @@ export default function App() {
                 </Link>
 
               </div>
-
             </main>
           }
         />
@@ -622,13 +659,11 @@ export default function App() {
       ================================== */}
 
       <footer className="footer">
-
         <div className="container footer-grid">
 
           {/* Brand Information */}
 
           <div>
-
             <h2>LocalSetu</h2>
 
             <p>
@@ -637,13 +672,11 @@ export default function App() {
               communities across Palamu and Garhwa,
               Jharkhand.
             </p>
-
           </div>
 
           {/* Quick Links */}
 
           <div>
-
             <h3>Quick Links</h3>
 
             <Link to="/">
@@ -654,6 +687,10 @@ export default function App() {
               Explore
             </Link>
 
+            <Link to="/shopping">
+              Shopping & Retail
+            </Link>
+
             <Link to="/about">
               About Us
             </Link>
@@ -662,15 +699,11 @@ export default function App() {
 
             {!loading && (
               user ? (
-
                 <Link to={dashboardPath(user.role)}>
                   My Dashboard
                 </Link>
-
               ) : (
-
                 <>
-
                   <Link to="/login">
                     Login
                   </Link>
@@ -678,22 +711,18 @@ export default function App() {
                   <Link to="/register">
                     Register
                   </Link>
-
                 </>
-
               )
             )}
 
             <Link to="/add-business">
               Add Business
             </Link>
-
           </div>
 
           {/* District Links */}
 
           <div>
-
             <h3>Our Districts</h3>
 
             <Link
@@ -713,17 +742,19 @@ export default function App() {
             >
               Garhwa
             </Link>
-
           </div>
 
           {/* Category Links */}
 
           <div>
-
             <h3>Local Categories</h3>
 
             <Link to="/explore/businesses">
               Businesses
+            </Link>
+
+            <Link to="/shopping">
+              Shopping & Retail
             </Link>
 
             <Link to="/explore/jobs">
@@ -749,7 +780,6 @@ export default function App() {
             <Link to="/explore/healthcare">
               Healthcare
             </Link>
-
           </div>
 
         </div>
@@ -757,14 +787,10 @@ export default function App() {
         {/* Copyright */}
 
         <div className="footer-bottom">
-
           © {new Date().getFullYear()} LocalSetu.
           All rights reserved.
-
         </div>
-
       </footer>
-
     </>
   );
 }
