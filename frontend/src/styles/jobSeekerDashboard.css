@@ -1,0 +1,344 @@
+/* ==========================================
+   LOCALSETU CUSTOMER CAREER WORKSPACE
+   ========================================== */
+
+.ls-seeker-workspace {
+  min-width: 0;
+  width: 100%;
+  color: #244637;
+}
+
+.ls-js-hero {
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(223, 191, 133, 0.18),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #10392b,
+      #246348
+    );
+}
+
+
+/* ==========================================
+   FEATURE ICONS
+   ========================================== */
+
+.ls-js-feature-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 55px;
+  height: 55px;
+  border: 1px solid #dceade;
+  border-radius: 15px;
+  background: #eaf3ed;
+  color: #174b39;
+  font-size: 25px;
+}
+
+
+/* ==========================================
+   ELIGIBILITY AND PRIVACY
+   ========================================== */
+
+.ls-js-eligibility {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #dce8dd;
+  border-radius: 15px;
+  background: #f3f8f3;
+}
+
+.ls-js-eligibility h3 {
+  margin: 0 0 10px;
+  color: #174b39;
+  font-size: 18px;
+}
+
+.ls-js-eligibility p {
+  margin: 10px 0;
+  color: #657a6c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+
+/* ==========================================
+   CAREER PROFILE GRID
+   ========================================== */
+
+.ls-js-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.ls-js-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e1eae2;
+  border-radius: 12px;
+  background: #f8faf8;
+}
+
+.ls-js-profile-field span {
+  color: #7a897e;
+  font-size: 11px;
+}
+
+.ls-js-profile-field strong {
+  color: #28513c;
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.ls-seeker-workspace h4 {
+  margin: 22px 0 8px;
+  color: #174b39;
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   PRIVATE DOCUMENTS
+   ========================================== */
+
+.ls-js-upload-placeholder {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px 22px;
+  margin-top: 20px;
+  border: 2px dashed #cddfd1;
+  border-radius: 18px;
+  background: #f8fbf8;
+  text-align: center;
+}
+
+.ls-js-upload-placeholder .ls-js-feature-icon {
+  width: 75px;
+  height: 75px;
+  font-size: 35px;
+  border-radius: 20px;
+}
+
+.ls-js-upload-placeholder h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #174b39;
+}
+
+.ls-js-upload-placeholder p {
+  max-width: 460px;
+  margin: 0 0 10px;
+  color: #728078;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ls-js-document {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 17px;
+  margin-top: 12px;
+  border: 1px solid #e1eae2;
+  border-radius: 12px;
+  background: #f9fbf9;
+}
+
+.ls-js-document-info {
+  flex: 1;
+  min-width: 120px;
+}
+
+.ls-js-document-info strong {
+  color: #24543b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ls-js-document-info p {
+  margin: 4px 0 8px;
+  color: #728078;
+  font-size: 12px;
+}
+
+
+/* ==========================================
+   SAVED JOBS
+   ========================================== */
+
+.ls-js-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ls-js-saved-label {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f4efe2;
+  color: #92713d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ls-js-salary {
+  padding: 14px;
+  margin: 16px 0;
+  border-radius: 10px;
+  background: #eaf3ed;
+  color: #246348;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.ls-js-saved-grid .ls-ej-danger {
+  margin-top: 15px;
+}
+
+
+/* ==========================================
+   APPLICATION TIMELINE
+   ========================================== */
+
+.ls-js-timeline {
+  position: relative;
+  padding-left: 25px;
+  margin: 25px 0;
+  border-left: 2px solid #d2e4d6;
+}
+
+.ls-js-timeline-event {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.ls-js-timeline-event:last-child {
+  margin-bottom: 0;
+}
+
+.ls-js-timeline-dot {
+  position: absolute;
+  top: 20px;
+  left: -33px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #2b7853;
+  box-shadow: 0 0 0 1px #b8d4c0;
+}
+
+.ls-js-timeline-content {
+  padding: 18px;
+  border: 1px solid #e1eae2;
+  border-radius: 13px;
+  background: #f8faf8;
+}
+
+.ls-js-timeline-content .ls-ej-panel-heading {
+  margin-bottom: 8px;
+}
+
+.ls-js-timeline-content p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+
+/* ==========================================
+   REPORTING FORM
+   ========================================== */
+
+.ls-js-report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ls-js-report-form .ls-ej-danger {
+  align-self: flex-start;
+}
+
+.ls-js-report-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce8de;
+  border-radius: 9px;
+  background: #f8faf8;
+  color: #24513c;
+  font-size: 13px;
+}
+
+.ls-js-report-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 850px) {
+  .ls-js-saved-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .ls-js-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-js-eligibility {
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .ls-js-document {
+    padding: 14px;
+  }
+
+  .ls-js-upload-placeholder {
+    padding: 25px 16px;
+  }
+
+  .ls-js-timeline {
+    padding-left: 16px;
+  }
+
+  .ls-js-timeline-dot {
+    left: -24px;
+  }
+
+  .ls-js-timeline-content {
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-seeker-workspace *,
+  .ls-seeker-workspace *::before,
+  .ls-seeker-workspace *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1475,3 +1475,18 @@ class SavedProduct(models.Model):
     def __str__(self):
 
         return f"Saved product #{self.product_id}"
+    # ==========================================
+# JOBS & EMPLOYMENT MODULE
+# ==========================================
+
+from .job_models import (
+    JobCategory,
+    EmployerProfile,
+    JobPosting,
+    JobSeekerProfile,
+    JobSeekerResume,
+    JobApplication,
+    JobApplicationHistory,
+    SavedJob,
+    JobReport,
+)

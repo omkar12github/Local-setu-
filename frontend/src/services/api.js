@@ -25,7 +25,6 @@ export const tokenStorage = {
   },
 
   save(access, refresh) {
-
     sessionStorage.setItem(ACCESS_KEY, access);
 
     if (refresh) {
@@ -34,7 +33,6 @@ export const tokenStorage = {
   },
 
   clear() {
-
     sessionVersion++;
 
     refreshPromise = null;
@@ -57,13 +55,11 @@ export const tokenStorage = {
 export class ApiError extends Error {
 
   constructor(message, status, data) {
-
     super(message);
 
     this.name = "ApiError";
     this.status = status;
     this.data = data;
-
   }
 
 }
@@ -89,7 +85,7 @@ function validateSession(version) {
 
 // ==========================================
 // BASE API REQUEST
-// SUPPORTS JSON, FORM DATA AND BLOB
+// JSON, FORM DATA, IMAGE AND PDF
 // ==========================================
 
 async function request(
@@ -108,18 +104,18 @@ async function request(
     Accept:
       responseType === "blob"
         ? "image/*, application/json"
-        : "application/json",
+        : responseType === "pdf"
+          ? "application/pdf, application/json"
+          : "application/json",
 
   };
 
 
-  // Detect multipart form data.
+  // ========================================
+  // FORM DATA HANDLING
+  // ========================================
 
   const isFormData = body instanceof FormData;
-
-
-  // Set JSON content type only for normal requests.
-  // Browser handles multipart form data automatically.
 
   if (body !== undefined && !isFormData) {
 
@@ -128,7 +124,9 @@ async function request(
   }
 
 
-  // Attach JWT access token.
+  // ========================================
+  // JWT AUTHENTICATION
+  // ========================================
 
   if (token) {
 
@@ -150,7 +148,6 @@ async function request(
       `${API_URL}/${endpoint.replace(/^\/+/, "")}`,
 
       {
-
         method,
 
         headers,
@@ -165,14 +162,11 @@ async function request(
             : isFormData
               ? body
               : JSON.stringify(body),
-
       }
 
     );
 
   } catch (error) {
-
-    // Preserve cancelled request errors.
 
     if (error.name === "AbortError") {
 
@@ -190,7 +184,40 @@ async function request(
 
 
   // ========================================
+  // HANDLE PRIVATE PDF RESPONSES
+  // JOBS & EMPLOYMENT
+  // ========================================
+
+  if (
+    response.ok &&
+    responseType === "pdf"
+  ) {
+
+    const contentType = (
+      response.headers.get("Content-Type") || ""
+    )
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
+
+    if (contentType !== "application/pdf") {
+
+      throw new ApiError(
+        "The server did not return a valid PDF response.",
+        response.status,
+        null
+      );
+
+    }
+
+    return response.blob();
+
+  }
+
+
+  // ========================================
   // HANDLE PRIVATE IMAGE RESPONSES
+  // SHOPPING & RETAIL
   // ========================================
 
   if (
@@ -293,7 +320,9 @@ async function refreshAccessToken() {
   const version = sessionVersion;
 
 
-  // No refresh token available.
+  // ========================================
+  // NO REFRESH TOKEN
+  // ========================================
 
   if (!refresh) {
 
@@ -307,30 +336,34 @@ async function refreshAccessToken() {
   }
 
 
-  // Refresh expired access token.
+  // ========================================
+  // REFRESH EXPIRED ACCESS TOKEN
+  // ========================================
 
   const pendingRefresh = (async () => {
 
     try {
 
       const data = await request(
-        "auth/refresh/",
-        {
 
+        "auth/refresh/",
+
+        {
           method: "POST",
 
           body: { refresh },
-
         }
+
       );
 
 
-      // Prevent old sessions from replacing new ones.
+      // Prevent old sessions from replacing
+      // new sessions.
 
       validateSession(version);
 
 
-      // Validate the received access token.
+      // Validate refreshed access token.
 
       if (!data?.access) {
 
@@ -343,7 +376,7 @@ async function refreshAccessToken() {
       }
 
 
-      // Save updated tokens.
+      // Save refreshed tokens.
 
       tokenStorage.save(
         data.access,
@@ -382,7 +415,7 @@ async function refreshAccessToken() {
 
   } finally {
 
-    // Do not clear a newer session's refresh request.
+    // Do not clear a newer refresh request.
 
     if (refreshPromise === pendingRefresh) {
 
@@ -409,12 +442,16 @@ export async function authenticatedRequest(
   let access = tokenStorage.getAccess();
 
 
-  // Check whether the request was cancelled.
+  // ========================================
+  // REQUEST CANCELLATION
+  // ========================================
 
   options.signal?.throwIfAborted();
 
 
-  // Refresh token when access token is unavailable.
+  // ========================================
+  // REFRESH MISSING ACCESS TOKEN
+  // ========================================
 
   if (!access) {
 
@@ -431,18 +468,19 @@ export async function authenticatedRequest(
   try {
 
     const data = await request(
-      endpoint,
-      {
 
+      endpoint,
+
+      {
         ...options,
 
         token: access,
-
       }
+
     );
 
 
-    // Prevent old account responses from being returned.
+    // Prevent old account responses.
 
     validateSession(version);
 
@@ -453,7 +491,7 @@ export async function authenticatedRequest(
   } catch (error) {
 
 
-    // Do not retry cancelled requests.
+    // Preserve cancelled request errors.
 
     if (error.name === "AbortError") {
 
@@ -462,7 +500,7 @@ export async function authenticatedRequest(
     }
 
 
-    // Retry only expired or invalid access tokens.
+    // Retry only invalid or expired tokens.
 
     if (
 
@@ -499,18 +537,19 @@ export async function authenticatedRequest(
 
     // ======================================
     // RETRY ORIGINAL REQUEST
-    // Supports JSON, uploads and image blobs
+    // JSON, FORM DATA, IMAGE AND PDF
     // ======================================
 
     const data = await request(
-      endpoint,
-      {
 
+      endpoint,
+
+      {
         ...options,
 
         token: newAccess,
-
       }
+
     );
 
 
@@ -550,14 +589,15 @@ export const authApi = {
   register(userData) {
 
     return request(
-      "auth/register/",
-      {
 
+      "auth/register/",
+
+      {
         method: "POST",
 
         body: userData,
-
       }
+
     );
 
   },
@@ -570,18 +610,19 @@ export const authApi = {
   async login(credentials) {
 
     const data = await request(
-      "auth/login/",
-      {
 
+      "auth/login/",
+
+      {
         method: "POST",
 
         body: credentials,
-
       }
+
     );
 
 
-    // Validate the authentication response.
+    // Validate authentication response.
 
     if (!data?.access || !data?.refresh) {
 
@@ -656,12 +697,13 @@ export const authApi = {
       validateSession(version);
 
 
-      // Blacklist refresh token on the backend.
+      // Blacklist backend refresh token.
 
       await request(
-        "auth/logout/",
-        {
 
+        "auth/logout/",
+
+        {
           method: "POST",
 
           token: tokenStorage.getAccess(),
@@ -671,8 +713,8 @@ export const authApi = {
             refresh: tokenStorage.getRefresh(),
 
           },
-
         }
+
       );
 
     } finally {

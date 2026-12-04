@@ -85,3 +85,7 @@ Desktop.ini
 
 # Private shop product images
 backend/private_shop_product_images/
+
+# Jobs module private files
+private_job_resumes/
+job-test-results.txt

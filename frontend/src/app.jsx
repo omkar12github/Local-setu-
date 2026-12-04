@@ -1,6 +1,3 @@
-import ProductDetails from "./pages/shopping/ProductDetails.jsx";
-import ShopDetails from "./pages/shopping/ShopDetails.jsx";
-import ShopListings from "./pages/shopping/ShopListings.jsx";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -11,6 +8,7 @@ import {
   Navigate,
   useLocation,
 } from "react-router-dom";
+
 
 // ==========================================
 // PUBLIC PAGES
@@ -23,7 +21,27 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import AddBusiness from "./pages/AddBusiness.jsx";
 import BusinessDetails from "./pages/BusinessDetails.jsx";
+
+
+// ==========================================
+// SHOPPING & RETAIL PAGES
+// ==========================================
+
 import ShoppingHome from "./pages/shopping/ShoppingHome.jsx";
+import ProductDetails from "./pages/shopping/ProductDetails.jsx";
+import ShopDetails from "./pages/shopping/ShopDetails.jsx";
+import ShopListings from "./pages/shopping/ShopListings.jsx";
+
+
+// ==========================================
+// JOBS & EMPLOYMENT PAGES
+// ==========================================
+
+import JobsHome from "./pages/jobs/JobsHome.jsx";
+import JobListings from "./pages/jobs/JobListings.jsx";
+import JobDetails from "./pages/jobs/JobDetails.jsx";
+import EmployerDetails from "./pages/jobs/EmployerDetails.jsx";
+
 
 // ==========================================
 // DASHBOARD PAGES
@@ -34,6 +52,7 @@ import BusinessDashboard from "./pages/BusinessDashboard.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
 import BusinessImages from "./pages/BusinessImages.jsx";
 
+
 // ==========================================
 // AUTHENTICATION
 // ==========================================
@@ -42,11 +61,13 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 import { dashboardPath } from "./services/authHelpers.js";
 
+
 // ==========================================
 // STYLES
 // ==========================================
 
 import "./styles/dashboard.css";
+
 
 // ==========================================
 // SAMPLE LISTINGS
@@ -165,6 +186,7 @@ const listings = [
   },
 ];
 
+
 // ==========================================
 // WEBSITE CATEGORIES
 // ==========================================
@@ -237,40 +259,61 @@ const categories = [
   },
 ];
 
+
 // ==========================================
 // DYNAMIC HEADER ACCOUNT ACTIONS
 // ==========================================
 
 function AccountActions() {
+
   const { user, loading, logout } = useAuth();
 
-  const [signingOut, setSigningOut] = useState(false);
+  const [signingOut, setSigningOut] =
+    useState(false);
+
 
   async function handleLogout() {
+
     setSigningOut(true);
 
     try {
+
       await logout();
+
     } finally {
+
       setSigningOut(false);
+
     }
+
   }
 
-  // Checking existing session
+
+  // ========================================
+  // CHECK EXISTING SESSION
+  // ========================================
 
   if (loading) {
+
     return (
       <span className="account-loading">
         Checking session...
       </span>
     );
+
   }
 
-  // Logged-in user
+
+  // ========================================
+  // LOGGED-IN USER
+  // ========================================
 
   if (user) {
+
     return (
+
       <div className="ls-account-actions">
+
         <Link
           className="ls-account-primary"
           to={dashboardPath(user.role)}
@@ -283,16 +326,26 @@ function AccountActions() {
           onClick={handleLogout}
           disabled={signingOut}
         >
-          {signingOut ? "Signing out..." : "Logout"}
+          {signingOut
+            ? "Signing out..."
+            : "Logout"}
         </button>
+
       </div>
+
     );
+
   }
 
-  // Guest user
+
+  // ========================================
+  // GUEST USER
+  // ========================================
 
   return (
+
     <div className="ls-account-actions">
+
       <Link
         to="/login"
         className="login-link"
@@ -306,25 +359,33 @@ function AccountActions() {
       >
         Register
       </Link>
+
     </div>
+
   );
+
 }
+
 
 // ==========================================
 // MAIN APPLICATION
 // ==========================================
 
 export default function App() {
+
   const { user, loading } = useAuth();
 
   const location = useLocation();
+
 
   // ========================================
   // DISTRICT STATE
   // ========================================
 
   const [district, setDistrict] = useState(() => {
+
     try {
+
       const saved = localStorage.getItem(
         "localsetu-district"
       );
@@ -332,24 +393,33 @@ export default function App() {
       return ["Palamu", "Garhwa"].includes(saved)
         ? saved
         : "Palamu";
+
     } catch {
+
       return "Palamu";
+
     }
+
   });
+
 
   // ========================================
   // SCROLL TO TOP
   // ========================================
 
   useEffect(() => {
+
     window.scrollTo(0, 0);
+
   }, [location.pathname]);
+
 
   // ========================================
   // CHANGE DISTRICT
   // ========================================
 
   function changeDistrict(name) {
+
     if (!["Palamu", "Garhwa"].includes(name)) {
       return;
     }
@@ -357,27 +427,42 @@ export default function App() {
     setDistrict(name);
 
     try {
+
       localStorage.setItem(
         "localsetu-district",
         name
       );
+
     } catch {
+
       // Continue if browser storage is unavailable.
+
     }
+
   }
 
+
+  // ========================================
+  // APPLICATION UI
+  // ========================================
+
   return (
+
     <>
+
       {/* ==================================
                   WEBSITE HEADER
       ================================== */}
 
       <header className="header">
+
         <div className="container navbar">
 
-          {/* Website Logo */}
+
+          {/* WEBSITE LOGO */}
 
           <Link to="/" className="brand">
+
             <div className="brand-icon">
               📍
             </div>
@@ -386,11 +471,14 @@ export default function App() {
               Local<span>Setu</span>
               <small>Everything Local</small>
             </div>
+
           </Link>
 
-          {/* Navigation Menu */}
+
+          {/* NAVIGATION MENU */}
 
           <nav className="nav-links">
+
             <NavLink to="/" end>
               Home
             </NavLink>
@@ -403,6 +491,10 @@ export default function App() {
               Shopping
             </NavLink>
 
+            <NavLink to="/jobs">
+              Jobs
+            </NavLink>
+
             <NavLink to="/add-business">
               Add Business
             </NavLink>
@@ -410,13 +502,13 @@ export default function App() {
             <NavLink to="/about">
               About Us
             </NavLink>
+
           </nav>
 
-          {/* Header Actions */}
+
+          {/* HEADER ACTIONS */}
 
           <div className="header-actions">
-
-            {/* District Selector */}
 
             <select
               className="district-select"
@@ -426,6 +518,7 @@ export default function App() {
                 changeDistrict(event.target.value)
               }
             >
+
               <option value="Palamu">
                 📍 Palamu
               </option>
@@ -433,14 +526,17 @@ export default function App() {
               <option value="Garhwa">
                 📍 Garhwa
               </option>
+
             </select>
 
-            {/* Authentication Buttons */}
-
             <AccountActions />
+
           </div>
+
         </div>
+
       </header>
+
 
       {/* ==================================
                   WEBSITE ROUTES
@@ -448,13 +544,10 @@ export default function App() {
 
       <Routes>
 
-        <Route path="/shopping/shops/:shopId" element={<ShopDetails />} />
-        <Route path="/shopping/products/:productId" element={<ProductDetails />} />
 
-        <Route path="/shopping/shops" element={<ShopListings mode="shops" />} />
-        <Route path="/shopping/products" element={<ShopListings mode="products" />} />
-
-        {/* Homepage */}
+        {/* ==================================
+                    HOMEPAGE
+        ================================== */}
 
         <Route
           path="/"
@@ -469,7 +562,10 @@ export default function App() {
           }
         />
 
-        {/* Explore All Categories */}
+
+        {/* ==================================
+                    EXPLORE PAGE
+        ================================== */}
 
         <Route
           path="/explore"
@@ -483,7 +579,10 @@ export default function App() {
           }
         />
 
-        {/* Individual Category */}
+
+        {/* ==================================
+                 INDIVIDUAL CATEGORY
+        ================================== */}
 
         <Route
           path="/explore/:slug"
@@ -497,8 +596,9 @@ export default function App() {
           }
         />
 
+
         {/* ==================================
-               SHOPPING & RETAIL HOMEPAGE
+              SHOPPING & RETAIL HOMEPAGE
         ================================== */}
 
         <Route
@@ -508,7 +608,8 @@ export default function App() {
           }
         />
 
-        {/* Redirect shopping category links */}
+
+        {/* SHOPPING CATEGORY REDIRECT */}
 
         <Route
           path="/explore/shopping"
@@ -517,28 +618,137 @@ export default function App() {
           }
         />
 
-        {/* About Us */}
+
+        {/* SHOP LISTINGS */}
+
+        <Route
+          path="/shopping/shops"
+          element={
+            <ShopListings mode="shops" />
+          }
+        />
+
+
+        {/* PRODUCT LISTINGS */}
+
+        <Route
+          path="/shopping/products"
+          element={
+            <ShopListings mode="products" />
+          }
+        />
+
+
+        {/* SHOP DETAILS */}
+
+        <Route
+          path="/shopping/shops/:shopId"
+          element={<ShopDetails />}
+        />
+
+
+        {/* PRODUCT DETAILS */}
+
+        <Route
+          path="/shopping/products/:productId"
+          element={<ProductDetails />}
+        />
+
+
+        {/* ==================================
+              JOBS & EMPLOYMENT HOMEPAGE
+        ================================== */}
+
+        <Route
+          path="/jobs"
+          element={<JobsHome />}
+        />
+
+
+        {/* JOBS CATEGORY REDIRECT */}
+
+        <Route
+          path="/explore/jobs"
+          element={
+            <Navigate to="/jobs" replace />
+          }
+        />
+
+
+        {/* ==================================
+               ADVANCED JOB LISTINGS
+               STEP 23.18
+        ================================== */}
+
+        <Route
+          path="/jobs/listings"
+          element={<JobListings />}
+        />
+
+
+        {/* ==================================
+               INDIVIDUAL JOB DETAILS
+               STEP 23.18
+        ================================== */}
+
+        <Route
+          path="/jobs/listings/:jobId"
+          element={
+            <JobDetails
+              key={location.pathname}
+            />
+          }
+        />
+
+
+        {/* ==================================
+                 EMPLOYER PROFILE
+                 STEP 23.18
+        ================================== */}
+
+        <Route
+          path="/jobs/employers/:employerId"
+          element={
+            <EmployerDetails
+              key={location.pathname}
+            />
+          }
+        />
+
+
+        {/* ==================================
+                     ABOUT US
+        ================================== */}
 
         <Route
           path="/about"
           element={<About />}
         />
 
-        {/* Login */}
+
+        {/* ==================================
+                       LOGIN
+        ================================== */}
 
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* Registration */}
+
+        {/* ==================================
+                    REGISTRATION
+        ================================== */}
 
         <Route
           path="/register"
           element={<Register />}
         />
 
-        {/* Add Business */}
+
+        {/* ==================================
+                    ADD BUSINESS
+        ================================== */}
 
         <Route
           path="/add-business"
@@ -550,62 +760,83 @@ export default function App() {
           }
         />
 
+
         {/* ==================================
-                PROTECTED USER DASHBOARD
+              PROTECTED USER DASHBOARD
         ================================== */}
 
         <Route
           path="/dashboard"
           element={
+
             <ProtectedRoute roles={["user"]}>
+
               <UserPortal
                 categories={categories}
                 listings={listings}
                 district={district}
                 changeDistrict={changeDistrict}
               />
+
             </ProtectedRoute>
+
           }
         />
 
+
         {/* ==================================
-              PROTECTED BUSINESS DASHBOARD
+             PROTECTED BUSINESS DASHBOARD
         ================================== */}
 
         <Route
           path="/business/dashboard"
           element={
+
             <ProtectedRoute roles={["business"]}>
+
               <BusinessDashboard />
+
             </ProtectedRoute>
+
           }
         />
 
+
         {/* ==================================
-               BUSINESS IMAGE MANAGEMENT
+              BUSINESS IMAGE MANAGEMENT
         ================================== */}
 
         <Route
           path="/business/images"
           element={
+
             <ProtectedRoute roles={["business"]}>
+
               <BusinessImages />
+
             </ProtectedRoute>
+
           }
         />
 
+
         {/* ==================================
-               PROTECTED ADMIN DASHBOARD
+              PROTECTED ADMIN DASHBOARD
         ================================== */}
 
         <Route
           path="/admin/dashboard"
           element={
+
             <ProtectedRoute roles={["admin"]}>
+
               <AdminDashboard />
+
             </ProtectedRoute>
+
           }
         />
+
 
         {/* ==================================
               INDIVIDUAL BUSINESS DETAILS
@@ -614,12 +845,15 @@ export default function App() {
         <Route
           path="/business/:id"
           element={
+
             <BusinessDetails
               key={location.pathname}
               changeDistrict={changeDistrict}
             />
+
           }
         />
+
 
         {/* ==================================
                      404 PAGE
@@ -628,12 +862,16 @@ export default function App() {
         <Route
           path="*"
           element={
+
             <main className="container section directory-page">
+
               <div className="empty-state">
 
                 <div>🔎</div>
 
-                <h1>404 - Page not found</h1>
+                <h1>
+                  404 - Page not found
+                </h1>
 
                 <p>
                   The page you are looking for
@@ -648,35 +886,46 @@ export default function App() {
                 </Link>
 
               </div>
+
             </main>
+
           }
         />
 
       </Routes>
+
 
       {/* ==================================
                   WEBSITE FOOTER
       ================================== */}
 
       <footer className="footer">
+
         <div className="container footer-grid">
 
-          {/* Brand Information */}
+
+          {/* BRAND INFORMATION */}
 
           <div>
+
             <h2>LocalSetu</h2>
 
             <p>
+
               Your district. Everything local.
               Connecting people, businesses and
               communities across Palamu and Garhwa,
               Jharkhand.
+
             </p>
+
           </div>
 
-          {/* Quick Links */}
+
+          {/* QUICK LINKS */}
 
           <div>
+
             <h3>Quick Links</h3>
 
             <Link to="/">
@@ -691,19 +940,33 @@ export default function App() {
               Shopping & Retail
             </Link>
 
+            <Link to="/jobs">
+              Jobs & Employment
+            </Link>
+
+            <Link to="/jobs/listings">
+              Browse Job Listings
+            </Link>
+
             <Link to="/about">
               About Us
             </Link>
 
-            {/* Dynamic Account Links */}
+
+            {/* DYNAMIC ACCOUNT LINKS */}
 
             {!loading && (
+
               user ? (
+
                 <Link to={dashboardPath(user.role)}>
                   My Dashboard
                 </Link>
+
               ) : (
+
                 <>
+
                   <Link to="/login">
                     Login
                   </Link>
@@ -711,18 +974,24 @@ export default function App() {
                   <Link to="/register">
                     Register
                   </Link>
+
                 </>
+
               )
+
             )}
 
             <Link to="/add-business">
               Add Business
             </Link>
+
           </div>
 
-          {/* District Links */}
+
+          {/* DISTRICT LINKS */}
 
           <div>
+
             <h3>Our Districts</h3>
 
             <Link
@@ -742,11 +1011,14 @@ export default function App() {
             >
               Garhwa
             </Link>
+
           </div>
 
-          {/* Category Links */}
+
+          {/* CATEGORY LINKS */}
 
           <div>
+
             <h3>Local Categories</h3>
 
             <Link to="/explore/businesses">
@@ -757,8 +1029,8 @@ export default function App() {
               Shopping & Retail
             </Link>
 
-            <Link to="/explore/jobs">
-              Jobs
+            <Link to="/jobs">
+              Jobs & Employment
             </Link>
 
             <Link to="/explore/property">
@@ -780,17 +1052,25 @@ export default function App() {
             <Link to="/explore/healthcare">
               Healthcare
             </Link>
+
           </div>
 
         </div>
 
-        {/* Copyright */}
+
+        {/* COPYRIGHT */}
 
         <div className="footer-bottom">
+
           © {new Date().getFullYear()} LocalSetu.
           All rights reserved.
+
         </div>
+
       </footer>
+
     </>
+
   );
+
 }

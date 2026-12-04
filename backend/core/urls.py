@@ -23,6 +23,7 @@ urlpatterns = [
         name="health",
     ),
 
+
     # ==========================================
     # AUTHENTICATION
     # ==========================================
@@ -57,6 +58,7 @@ urlpatterns = [
         name="logout",
     ),
 
+
     # ==========================================
     # BUSINESS MANAGEMENT
     # ==========================================
@@ -65,6 +67,7 @@ urlpatterns = [
         "businesses/",
         include("core.business_urls"),
     ),
+
 
     # ==========================================
     # SAVED BUSINESSES
@@ -75,6 +78,7 @@ urlpatterns = [
         include("core.saved_urls"),
     ),
 
+
     # ==========================================
     # RATINGS AND REVIEWS
     # ==========================================
@@ -83,6 +87,7 @@ urlpatterns = [
         "reviews/",
         include("core.review_urls"),
     ),
+
 
     # ==========================================
     # SHOPPING & RETAIL
@@ -94,6 +99,18 @@ urlpatterns = [
         include("core.shopping_urls"),
     ),
 
+
+    # ==========================================
+    # JOBS & EMPLOYMENT
+    # PUBLIC + CUSTOMER + EMPLOYER
+    # ==========================================
+
+    path(
+        "jobs/",
+        include("core.job_urls"),
+    ),
+
+
     # ==========================================
     # ADMIN ACCOUNT MANAGEMENT
     # ==========================================
@@ -102,6 +119,7 @@ urlpatterns = [
         "admin/accounts/",
         include("core.account_urls"),
     ),
+
 
     # ==========================================
     # ADMIN REVIEW MODERATION
@@ -112,6 +130,7 @@ urlpatterns = [
         include("core.review_admin_urls"),
     ),
 
+
     # ==========================================
     # ADMIN SHOPPING MANAGEMENT
     # ==========================================
@@ -120,6 +139,17 @@ urlpatterns = [
         "admin/shops/",
         include("core.shopping_admin_urls"),
     ),
+
+
+    # ==========================================
+    # ADMIN JOBS & EMPLOYMENT MANAGEMENT
+    # ==========================================
+
+    path(
+        "admin/jobs/",
+        include("core.job_admin_urls"),
+    ),
+
 
     # ==========================================
     # ADMIN BUSINESS MANAGEMENT

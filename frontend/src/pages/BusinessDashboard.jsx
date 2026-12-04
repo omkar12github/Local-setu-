@@ -1,4 +1,3 @@
-import OwnerShopping from "../components/shopping/OwnerShopping.jsx";
 import { useState, useEffect } from "react";
 
 import {
@@ -13,7 +12,19 @@ import businessApi from "../services/businessApi";
 
 import { getAuthError } from "../services/authHelpers";
 
+
+// ==========================================
+// DASHBOARD COMPONENTS
+// ==========================================
+
 import OwnerReviews from "../components/reviews/OwnerReviews.jsx";
+import OwnerShopping from "../components/shopping/OwnerShopping.jsx";
+import EmployerJobs from "../components/jobs/EmployerJobs.jsx";
+
+
+// ==========================================
+// STYLES
+// ==========================================
 
 import "../styles/userDashboard.css";
 import "../styles/businessDashboard.css";
@@ -72,6 +83,16 @@ const menu = [
     label: "Customer Reviews",
   },
   {
+    id: "shopping",
+    icon: "🛒",
+    label: "Shopping & Retail",
+  },
+  {
+    id: "jobs",
+    icon: "💼",
+    label: "Jobs & Employment",
+  },
+  {
     id: "profile",
     icon: "👤",
     label: "My Profile",
@@ -81,7 +102,6 @@ const menu = [
     icon: "⚙",
     label: "Settings",
   },
-  { id: "shopping", icon: "???", label: "Shopping & Retail" },
 ];
 
 
@@ -119,6 +139,13 @@ export default function BusinessDashboard() {
     ? tab
     : "overview";
 
+  const jobsTabActive = activeTab === "jobs";
+
+
+  // ========================================
+  // DASHBOARD STATE
+  // ========================================
+
   const [businesses, setBusinesses] = useState([]);
 
   const [loading, setLoading] = useState(true);
@@ -144,9 +171,9 @@ export default function BusinessDashboard() {
   const [error, setError] = useState("");
 
 
-  // ==========================================
+  // ========================================
   // LOAD BUSINESS RECORDS
-  // ==========================================
+  // ========================================
 
   useEffect(() => {
 
@@ -155,6 +182,7 @@ export default function BusinessDashboard() {
     setLoading(true);
 
     businessApi.getAll()
+
       .then((data) => {
 
         if (active) {
@@ -163,6 +191,7 @@ export default function BusinessDashboard() {
         }
 
       })
+
       .catch((err) => {
 
         if (active) {
@@ -170,6 +199,7 @@ export default function BusinessDashboard() {
         }
 
       })
+
       .finally(() => {
 
         if (active) {
@@ -182,12 +212,12 @@ export default function BusinessDashboard() {
       active = false;
     };
 
-  }, [revision, user?.id]);
+  }, [revision, user?.id, jobsTabActive]);
 
 
-  // ==========================================
+  // ========================================
   // BUSINESS STATISTICS
-  // ==========================================
+  // ========================================
 
   const stats = {
 
@@ -208,9 +238,9 @@ export default function BusinessDashboard() {
   };
 
 
-  // ==========================================
+  // ========================================
   // SEARCH AND FILTER
-  // ==========================================
+  // ========================================
 
   const filteredBusinesses = businesses.filter((item) => {
 
@@ -232,9 +262,9 @@ export default function BusinessDashboard() {
   });
 
 
-  // ==========================================
+  // ========================================
   // DASHBOARD NAVIGATION
-  // ==========================================
+  // ========================================
 
   function changeTab(nextTab) {
 
@@ -260,9 +290,9 @@ export default function BusinessDashboard() {
   }
 
 
-  // ==========================================
+  // ========================================
   // EDIT BUSINESS
-  // ==========================================
+  // ========================================
 
   function editBusiness(item) {
 
@@ -279,13 +309,15 @@ export default function BusinessDashboard() {
   }
 
 
-  // ==========================================
+  // ========================================
   // CREATE OR UPDATE BUSINESS
-  // ==========================================
+  // ========================================
 
   async function handleSubmit(event) {
 
     event.preventDefault();
+
+    if (saving) return;
 
     const form = new FormData(event.currentTarget);
 
@@ -384,11 +416,13 @@ export default function BusinessDashboard() {
   }
 
 
-  // ==========================================
+  // ========================================
   // DELETE BUSINESS
-  // ==========================================
+  // ========================================
 
   async function deleteBusiness(item) {
+
+    if (deletingId !== null) return;
 
     const confirmed = window.confirm(
       `Delete "${item.business_name}"? This cannot be undone.`
@@ -429,19 +463,34 @@ export default function BusinessDashboard() {
   }
 
 
-  // ==========================================
+  // ========================================
   // LOGOUT
-  // ==========================================
+  // ========================================
 
   async function handleLogout() {
 
+    if (signingOut) return;
+
     setSigningOut(true);
+    setError("");
 
-    await logout();
+    try {
 
-    navigate("/login", {
-      replace: true,
-    });
+      await logout();
+
+      navigate("/login", {
+        replace: true,
+      });
+
+    } catch (err) {
+
+      setError(getAuthError(err));
+
+    } finally {
+
+      setSigningOut(false);
+
+    }
 
   }
 
@@ -455,22 +504,18 @@ export default function BusinessDashboard() {
     user.name?.charAt(0).toUpperCase() || "B";
 
 
-  // ==========================================
+  // ========================================
   // BUSINESS TABLE
-  // ==========================================
+  // ========================================
 
   function renderBusinessTable(items) {
 
     if (loading) {
 
       return (
-
         <div className="up-empty">
-
           Loading business records...
-
         </div>
-
       );
 
     }
@@ -485,12 +530,11 @@ export default function BusinessDashboard() {
           <p>Unable to load business records.</p>
 
           <button
+            type="button"
             className="up-secondary"
             onClick={refreshBusinesses}
           >
-
             Try Again
-
           </button>
 
         </div>
@@ -515,12 +559,11 @@ export default function BusinessDashboard() {
           </p>
 
           <button
+            type="button"
             className="up-primary"
             onClick={() => changeTab("add")}
           >
-
             + Add Business
-
           </button>
 
         </div>
@@ -537,23 +580,14 @@ export default function BusinessDashboard() {
         <table className="bp-table">
 
           <thead>
-
             <tr>
-
               <th>Business</th>
-
               <th>Category</th>
-
               <th>District</th>
-
               <th>Status</th>
-
               <th>Actions</th>
-
             </tr>
-
           </thead>
-
 
           <tbody>
 
@@ -562,11 +596,8 @@ export default function BusinessDashboard() {
               <tr key={item.id}>
 
                 <td>
-
                   <strong>{item.business_name}</strong>
-
                   <small>{item.town}</small>
-
                 </td>
 
                 <td>{item.category}</td>
@@ -574,9 +605,7 @@ export default function BusinessDashboard() {
                 <td>{item.district}</td>
 
                 <td>
-
                   <BusinessStatus status={item.status} />
-
                 </td>
 
                 <td>
@@ -589,9 +618,7 @@ export default function BusinessDashboard() {
                       onClick={() => editBusiness(item)}
                       disabled={deletingId === item.id}
                     >
-
                       Edit
-
                     </button>
 
                     <button
@@ -600,11 +627,9 @@ export default function BusinessDashboard() {
                       onClick={() => deleteBusiness(item)}
                       disabled={deletingId !== null}
                     >
-
                       {deletingId === item.id
                         ? "Deleting..."
                         : "Delete"}
-
                     </button>
 
                   </div>
@@ -626,13 +651,14 @@ export default function BusinessDashboard() {
   }
 
 
-  // ==========================================
+  // ========================================
   // MAIN DASHBOARD
-  // ==========================================
+  // ========================================
 
   return (
 
     <main className="up-layout">
+
 
       {/* ==================================
                   SIDEBAR
@@ -654,9 +680,7 @@ export default function BusinessDashboard() {
         <div className="up-sidebar-profile">
 
           <div className="up-avatar">
-
             {initial}
-
           </div>
 
           <div>
@@ -664,9 +688,7 @@ export default function BusinessDashboard() {
             <strong>{user.name}</strong>
 
             <small>
-
               {user.business_name || "Business Owner"}
-
             </small>
 
           </div>
@@ -675,9 +697,7 @@ export default function BusinessDashboard() {
 
 
         <div className="up-menu-title">
-
           BUSINESS WORKSPACE
-
         </div>
 
 
@@ -703,9 +723,7 @@ export default function BusinessDashboard() {
           ) : (
 
             <button
-
               key={item.id}
-
               type="button"
 
               className={
@@ -721,7 +739,6 @@ export default function BusinessDashboard() {
               }
 
               onClick={() => changeTab(item.id)}
-
             >
 
               <span>{item.icon}</span>
@@ -752,11 +769,9 @@ export default function BusinessDashboard() {
           onClick={handleLogout}
           disabled={signingOut}
         >
-
           {signingOut
             ? "Signing out..."
             : "↪ Logout"}
-
         </button>
 
       </aside>
@@ -776,25 +791,19 @@ export default function BusinessDashboard() {
           <div>
 
             <span className="up-breadcrumb">
-
               Business Portal / Dashboard
-
             </span>
 
             <h2>
-
               {menu.find(
                 (item) => item.id === activeTab
               )?.label}
-
             </h2>
 
           </div>
 
           <div className="up-location">
-
             📍 {user.district || "Jharkhand"}
-
           </div>
 
         </div>
@@ -805,9 +814,7 @@ export default function BusinessDashboard() {
         {message && (
 
           <div className="up-success" role="status">
-
             {message}
-
           </div>
 
         )}
@@ -818,9 +825,7 @@ export default function BusinessDashboard() {
         {error && (
 
           <div className="up-error" role="alert">
-
             {error}
-
           </div>
 
         )}
@@ -841,11 +846,9 @@ export default function BusinessDashboard() {
               <h1>Welcome, {user.name}!</h1>
 
               <p>
-
                 Manage your business listings,
                 reach local customers and grow
                 your presence with LocalSetu.
-
               </p>
 
               <button
@@ -853,9 +856,7 @@ export default function BusinessDashboard() {
                 className="bp-gold-button"
                 onClick={() => changeTab("add")}
               >
-
                 + Add Business
-
               </button>
 
             </section>
@@ -895,25 +896,19 @@ export default function BusinessDashboard() {
                 >
 
                   <div className="up-stat-icon">
-
                     {item.icon}
-
                   </div>
 
                   <p>{item.label}</p>
 
                   <h2>
-
                     {loaded ? item.value : "—"}
-
                   </h2>
 
                   <small>
-
                     {loading
                       ? "Loading..."
                       : "Your listings"}
-
                   </small>
 
                 </article>
@@ -930,20 +925,16 @@ export default function BusinessDashboard() {
               <div className="up-section-heading">
 
                 <div>
-
                   <h2>Recent Businesses</h2>
-
                   <p>Manage your latest listings.</p>
-
                 </div>
 
                 <button
+                  type="button"
                   className="up-secondary"
                   onClick={() => changeTab("businesses")}
                 >
-
                   View All
-
                 </button>
 
               </div>
@@ -951,6 +942,36 @@ export default function BusinessDashboard() {
               {renderBusinessTable(
                 businesses.slice(0, 5)
               )}
+
+            </section>
+
+
+            {/* NEW JOBS QUICK ACCESS */}
+
+            <section className="up-section">
+
+              <div className="up-section-heading">
+
+                <div>
+
+                  <h2>Jobs & Employment</h2>
+
+                  <p>
+                    Manage employer profiles, listing drafts
+                    and recruitment records.
+                  </p>
+
+                </div>
+
+                <button
+                  type="button"
+                  className="up-primary"
+                  onClick={() => changeTab("jobs")}
+                >
+                  Manage Jobs →
+                </button>
+
+              </div>
 
             </section>
 
@@ -970,20 +991,16 @@ export default function BusinessDashboard() {
             <div className="up-section-heading">
 
               <div>
-
                 <h2>My Businesses</h2>
-
                 <p>View and manage your business listings.</p>
-
               </div>
 
               <button
+                type="button"
                 className="up-primary"
                 onClick={() => changeTab("add")}
               >
-
                 + Add Business
-
               </button>
 
             </div>
@@ -1030,13 +1047,12 @@ export default function BusinessDashboard() {
               </select>
 
               <button
+                type="button"
                 className="up-secondary"
                 onClick={refreshBusinesses}
                 disabled={loading}
               >
-
                 Refresh
-
               </button>
 
             </div>
@@ -1061,18 +1077,14 @@ export default function BusinessDashboard() {
               <div>
 
                 <h2>
-
                   {editing
                     ? "Edit Business"
                     : "Add New Business"}
-
                 </h2>
 
                 <p>
-
                   Complete your business information
                   and submit it for administrator review.
-
                 </p>
 
               </div>
@@ -1081,13 +1093,9 @@ export default function BusinessDashboard() {
 
 
             <form
-
               key={editing?.id || "new"}
-
               className="up-profile-form"
-
               onSubmit={handleSubmit}
-
             >
 
 
@@ -1096,9 +1104,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-name">
-
                   Business Name *
-
                 </label>
 
                 <input
@@ -1118,9 +1124,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-category">
-
                   Category *
-
                 </label>
 
                 <select
@@ -1140,9 +1144,7 @@ export default function BusinessDashboard() {
                       key={category}
                       value={category}
                     >
-
                       {category}
-
                     </option>
 
                   ))}
@@ -1157,19 +1159,19 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-district">
-
                   District *
-
                 </label>
 
                 <select
                   id="bp-district"
                   name="district"
+
                   defaultValue={
                     editing?.district ||
                     user.district ||
                     ""
                   }
+
                   required
                 >
 
@@ -1195,9 +1197,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-town">
-
                   Town / City *
-
                 </label>
 
                 <input
@@ -1217,9 +1217,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-pincode">
-
                   Pincode *
-
                 </label>
 
                 <input
@@ -1241,9 +1239,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-phone">
-
                   Business Mobile Number *
-
                 </label>
 
                 <input
@@ -1265,9 +1261,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field bp-full">
 
                 <label htmlFor="bp-email">
-
                   Business Email
-
                 </label>
 
                 <input
@@ -1286,15 +1280,14 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-opening">
-
                   Opening Time
-
                 </label>
 
                 <input
                   id="bp-opening"
                   name="opening_time"
                   type="time"
+
                   defaultValue={
                     editing?.opening_time?.slice(0, 5) || ""
                   }
@@ -1308,15 +1301,14 @@ export default function BusinessDashboard() {
               <div className="up-form-field">
 
                 <label htmlFor="bp-closing">
-
                   Closing Time
-
                 </label>
 
                 <input
                   id="bp-closing"
                   name="closing_time"
                   type="time"
+
                   defaultValue={
                     editing?.closing_time?.slice(0, 5) || ""
                   }
@@ -1330,9 +1322,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field bp-full">
 
                 <label htmlFor="bp-address">
-
                   Business Address *
-
                 </label>
 
                 <textarea
@@ -1353,9 +1343,7 @@ export default function BusinessDashboard() {
               <div className="up-form-field bp-full">
 
                 <label htmlFor="bp-description">
-
                   Business Description *
-
                 </label>
 
                 <textarea
@@ -1376,16 +1364,12 @@ export default function BusinessDashboard() {
               <div className="bp-approval-notice bp-full">
 
                 <strong>
-
                   Administrator Approval
-
                 </strong>
 
                 <p>
-
                   New and edited businesses require approval
                   before they are eligible for the public directory.
-
                 </p>
 
               </div>
@@ -1415,9 +1399,7 @@ export default function BusinessDashboard() {
                   disabled={saving}
                   onClick={() => changeTab("businesses")}
                 >
-
                   Cancel
-
                 </button>
 
               </div>
@@ -1440,21 +1422,17 @@ export default function BusinessDashboard() {
             <div className="up-section-heading">
 
               <div>
-
                 <h2>Business Approval Status</h2>
-
                 <p>Track your submitted business listings.</p>
-
               </div>
 
               <button
+                type="button"
                 className="up-secondary"
                 onClick={refreshBusinesses}
                 disabled={loading}
               >
-
                 Refresh Status
-
               </button>
 
             </div>
@@ -1498,9 +1476,7 @@ export default function BusinessDashboard() {
                     <h3>{item.business_name}</h3>
 
                     <p>
-
                       {item.category} · {item.district}
-
                     </p>
 
                     <p>
@@ -1512,6 +1488,7 @@ export default function BusinessDashboard() {
                           : "Your listing requires changes."}
 
                     </p>
+
 
                     {item.review_note && (
 
@@ -1525,15 +1502,15 @@ export default function BusinessDashboard() {
 
                     )}
 
+
                     {item.status === "rejected" && (
 
                       <button
+                        type="button"
                         className="up-secondary"
                         onClick={() => editBusiness(item)}
                       >
-
                         Edit and Resubmit
-
                       </button>
 
                     )}
@@ -1552,15 +1529,29 @@ export default function BusinessDashboard() {
 
 
         {/* ==================================
-                CUSTOMER REVIEWS
-                STEP 21.18 - NEW
+                 CUSTOMER REVIEWS
         ================================== */}
 
         {activeTab === "reviews" && (
 
           <OwnerReviews
-
             businesses={businesses}
+          />
+
+        )}
+
+
+        {/* ==================================
+                 SHOPPING & RETAIL
+        ================================== */}
+
+        {activeTab === "shopping" && (
+
+          <OwnerShopping
+
+            onBusinessChanged={() =>
+              setRevision((value) => value + 1)
+            }
 
           />
 
@@ -1568,17 +1559,20 @@ export default function BusinessDashboard() {
 
 
         {/* ==================================
-                       PROFILE
+               JOBS & EMPLOYMENT
+               STEP 23.19 - NEW
         ================================== */}
 
-        
-        {activeTab === "shopping" && (
-          <OwnerShopping
-            onBusinessChanged={() =>
-              setRevision((value) => value + 1)
-            }
-          />
+        {activeTab === "jobs" && (
+
+          <EmployerJobs />
+
         )}
+
+
+        {/* ==================================
+                     MY PROFILE
+        ================================== */}
 
         {activeTab === "profile" && (
 
@@ -1587,9 +1581,7 @@ export default function BusinessDashboard() {
             <div className="up-profile-header">
 
               <div className="up-avatar up-avatar-large">
-
                 {initial}
-
               </div>
 
               <div>
@@ -1599,9 +1591,7 @@ export default function BusinessDashboard() {
                 <p>{user.email}</p>
 
                 <span className="up-tag">
-
                   Business Owner
-
                 </span>
 
               </div>
@@ -1671,20 +1661,16 @@ export default function BusinessDashboard() {
             <div className="up-setting-row">
 
               <div>
-
                 <h3>Account Information</h3>
-
                 <p>View your registered profile details.</p>
-
               </div>
 
               <button
+                type="button"
                 className="up-secondary"
                 onClick={() => changeTab("profile")}
               >
-
                 View Profile
-
               </button>
 
             </div>
@@ -1695,20 +1681,16 @@ export default function BusinessDashboard() {
             <div className="up-setting-row">
 
               <div>
-
                 <h3>Business Management</h3>
-
                 <p>Manage all your business listings.</p>
-
               </div>
 
               <button
+                type="button"
                 className="up-secondary"
                 onClick={() => changeTab("businesses")}
               >
-
                 Manage
-
               </button>
 
             </div>
@@ -1723,21 +1705,69 @@ export default function BusinessDashboard() {
                 <h3>Customer Reviews</h3>
 
                 <p>
-
                   Manage customer feedback and
                   business owner responses.
-
                 </p>
 
               </div>
 
               <button
+                type="button"
                 className="up-secondary"
                 onClick={() => changeTab("reviews")}
               >
-
                 Manage Reviews
+              </button>
 
+            </div>
+
+
+            {/* SHOPPING MANAGEMENT */}
+
+            <div className="up-setting-row">
+
+              <div>
+
+                <h3>Shopping & Retail</h3>
+
+                <p>
+                  Manage your shop profiles and product listings.
+                </p>
+
+              </div>
+
+              <button
+                type="button"
+                className="up-secondary"
+                onClick={() => changeTab("shopping")}
+              >
+                Manage Shopping
+              </button>
+
+            </div>
+
+
+            {/* NEW JOBS MANAGEMENT */}
+
+            <div className="up-setting-row">
+
+              <div>
+
+                <h3>Jobs & Employment</h3>
+
+                <p>
+                  Manage employer profiles,
+                  vacancy listings and recruitment records.
+                </p>
+
+              </div>
+
+              <button
+                type="button"
+                className="up-secondary"
+                onClick={() => changeTab("jobs")}
+              >
+                Manage Jobs
               </button>
 
             </div>
@@ -1748,21 +1778,17 @@ export default function BusinessDashboard() {
             <div className="up-setting-row">
 
               <div>
-
                 <h3>Session and Security</h3>
-
                 <p>Sign out of your current session.</p>
-
               </div>
 
               <button
+                type="button"
                 className="up-danger"
                 onClick={handleLogout}
                 disabled={signingOut}
               >
-
-                Logout
-
+                {signingOut ? "Signing out..." : "Logout"}
               </button>
 
             </div>

@@ -1,4 +1,3 @@
-import CustomerShopping from "../../components/shopping/CustomerShopping.jsx";
 import { useState } from "react";
 
 import {
@@ -17,7 +16,19 @@ import {
   getAuthError,
 } from "../../services/authHelpers";
 
+
+// ==========================================
+// DASHBOARD COMPONENTS
+// ==========================================
+
 import SavedBusinesses from "../../components/SavedBusinesses.jsx";
+import CustomerShopping from "../../components/shopping/CustomerShopping.jsx";
+import JobSeekerDashboard from "../../components/jobs/JobSeekerDashboard.jsx";
+
+
+// ==========================================
+// STYLES
+// ==========================================
 
 import "../../styles/userDashboard.css";
 
@@ -39,8 +50,6 @@ function listingKey(item) {
 // ==========================================
 
 const menuItems = [
-  { id: "shopping", icon: "???", label: "My Shopping" },
-
   {
     id: "overview",
     icon: "▦",
@@ -50,6 +59,16 @@ const menuItems = [
     id: "saved",
     icon: "♥",
     label: "Saved Businesses",
+  },
+  {
+    id: "shopping",
+    icon: "🛒",
+    label: "My Shopping",
+  },
+  {
+    id: "careers",
+    icon: "💼",
+    label: "My Careers",
   },
   {
     id: "profile",
@@ -136,7 +155,7 @@ export default function UserPortal({
 
 
   // ========================================
-  // LOCAL BUSINESS RECOMMENDATIONS
+  // LOCAL RECOMMENDATIONS
   // ========================================
 
   const localListings = listings.filter(
@@ -192,14 +211,14 @@ export default function UserPortal({
 
     event.preventDefault();
 
+    if (saving) return;
+
     const form = new FormData(
       event.currentTarget
     );
 
     setError("");
-
     setMessage("");
-
     setSaving(true);
 
     try {
@@ -214,9 +233,11 @@ export default function UserPortal({
 
       });
 
-      changeDistrict?.(
-        response.user.district
-      );
+      if (response?.user?.district) {
+        changeDistrict?.(
+          response.user.district
+        );
+      }
 
       setMessage(
         "Profile updated successfully."
@@ -240,6 +261,8 @@ export default function UserPortal({
   // ========================================
 
   async function handleLogout() {
+
+    if (signingOut) return;
 
     setSigningOut(true);
 
@@ -475,9 +498,7 @@ export default function UserPortal({
             className="up-success"
             role="status"
           >
-
             {message}
-
           </div>
 
         )}
@@ -489,9 +510,7 @@ export default function UserPortal({
             className="up-error"
             role="alert"
           >
-
             {error}
-
           </div>
 
         )}
@@ -511,9 +530,7 @@ export default function UserPortal({
             <section className="up-welcome">
 
               <span>
-
                 YOUR LOCAL COMMUNITY
-
               </span>
 
               <h1>
@@ -546,7 +563,7 @@ export default function UserPortal({
             <div className="up-stats">
 
 
-              {/* TOTAL SAVED BUSINESSES */}
+              {/* SAVED BUSINESSES */}
 
               <article className="up-stat-card">
 
@@ -700,7 +717,7 @@ export default function UserPortal({
                   <h2>
 
                     {savedBusinessesLoaded
-                      ? savedBusinessStats.palamu
+                      ? savedBusinessStats?.palamu ?? "—"
                       : "—"}
 
                   </h2>
@@ -727,7 +744,7 @@ export default function UserPortal({
                   <h2>
 
                     {savedBusinessesLoaded
-                      ? savedBusinessStats.garhwa
+                      ? savedBusinessStats?.garhwa ?? "—"
                       : "—"}
 
                   </h2>
@@ -771,6 +788,92 @@ export default function UserPortal({
                   </div>
 
                 )}
+
+            </section>
+
+
+            {/* ==================================
+                       MY SHOPPING
+            ================================== */}
+
+            <section className="up-section">
+
+              <div className="up-section-heading">
+
+                <div>
+
+                  <h2>My Shopping</h2>
+
+                  <p>
+
+                    Access your personal
+                    Shopping & Retail workspace.
+
+                  </p>
+
+                </div>
+
+                <button
+
+                  type="button"
+
+                  className="up-primary"
+
+                  onClick={() =>
+                    changeTab("shopping")
+                  }
+
+                >
+
+                  My Shopping →
+
+                </button>
+
+              </div>
+
+            </section>
+
+
+            {/* ==================================
+                       MY CAREERS
+                       STEP 23.20 - NEW
+            ================================== */}
+
+            <section className="up-section">
+
+              <div className="up-section-heading">
+
+                <div>
+
+                  <h2>My Careers</h2>
+
+                  <p>
+
+                    Manage your existing career profile,
+                    saved records, application history
+                    and privacy settings.
+
+                  </p>
+
+                </div>
+
+                <button
+
+                  type="button"
+
+                  className="up-primary"
+
+                  onClick={() =>
+                    changeTab("careers")
+                  }
+
+                >
+
+                  My Careers →
+
+                </button>
+
+              </div>
 
             </section>
 
@@ -821,9 +924,7 @@ export default function UserPortal({
                     <span>{category.icon}</span>
 
                     <strong>
-
                       {category.name}
-
                     </strong>
 
                     <small>Explore →</small>
@@ -988,13 +1089,31 @@ export default function UserPortal({
 
 
         {/* ==================================
-                    PROFILE PAGE
+                  SHOPPING & RETAIL
         ================================== */}
 
-        
         {activeTab === "shopping" && (
+
           <CustomerShopping key={user.id} />
+
         )}
+
+
+        {/* ==================================
+                   CAREER DASHBOARD
+                   STEP 23.20 - NEW
+        ================================== */}
+
+        {activeTab === "careers" && (
+
+          <JobSeekerDashboard key={user.id} />
+
+        )}
+
+
+        {/* ==================================
+                     PROFILE PAGE
+        ================================== */}
 
         {activeTab === "profile" && (
 
@@ -1031,6 +1150,8 @@ export default function UserPortal({
             {/* PROFILE EDIT FORM */}
 
             <form
+
+              key={user.id}
 
               className="up-profile-form"
 
@@ -1320,8 +1441,7 @@ export default function UserPortal({
                 <p>
 
                   Manage favourites saved
-                  permanently in your LocalSetu
-                  account.
+                  in your LocalSetu account.
 
                 </p>
 
@@ -1350,6 +1470,84 @@ export default function UserPortal({
               >
 
                 Manage
+
+              </button>
+
+            </div>
+
+
+            {/* ==================================
+                      SHOPPING SETTINGS
+            ================================== */}
+
+            <div className="up-setting-row">
+
+              <div>
+
+                <h3>My Shopping</h3>
+
+                <p>
+
+                  Manage your Shopping & Retail
+                  workspace and saved records.
+
+                </p>
+
+              </div>
+
+              <button
+
+                type="button"
+
+                className="up-secondary"
+
+                onClick={() =>
+                  changeTab("shopping")
+                }
+
+              >
+
+                Manage Shopping
+
+              </button>
+
+            </div>
+
+
+            {/* ==================================
+                     CAREER SETTINGS
+                     STEP 23.20 - NEW
+            ================================== */}
+
+            <div className="up-setting-row">
+
+              <div>
+
+                <h3>My Careers</h3>
+
+                <p>
+
+                  Manage existing career information,
+                  application records, private documents
+                  and profile privacy settings.
+
+                </p>
+
+              </div>
+
+              <button
+
+                type="button"
+
+                className="up-secondary"
+
+                onClick={() =>
+                  changeTab("careers")
+                }
+
+              >
+
+                Manage Careers
 
               </button>
 
@@ -1435,4 +1633,3 @@ export default function UserPortal({
   );
 
 }
-
