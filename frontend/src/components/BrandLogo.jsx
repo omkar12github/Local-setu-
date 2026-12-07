@@ -11,7 +11,7 @@ export default function BrandLogo({
       aria-label="LocalSetu Home"
     >
       <img
-        src="/branding/localsetu-logo.webp"
+        src="/branding/localsetu-header.png"
         alt="LocalSetu — Connect, Access, Grow"
         className="ls-brand-logo-image"
       />

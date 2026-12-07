@@ -1,5 +1,5 @@
 /* ==========================================
-   LOCALSETU OFFICIAL LOGO
+   LOCALSETU OFFICIAL BRANDING
 ========================================== */
 
 .ls-brand-logo {
@@ -13,30 +13,29 @@
 
 .ls-brand-logo-image {
   display: block;
-  object-fit: contain;
   max-width: 100%;
   height: auto;
+  object-fit: contain;
 }
 
-/* NAVIGATION BAR */
+/* HEADER LOGO */
 
 .ls-brand-logo--header .ls-brand-logo-image {
-  width: 110px;
-  transition: transform 0.2s ease;
+  width: 220px;
+  height: 72px;
 }
 
-.ls-brand-logo--header:hover .ls-brand-logo-image {
-  transform: scale(1.03);
-}
-
-/* FOOTER */
+/* FOOTER LOGO */
 
 .ls-brand-logo--footer {
   margin-bottom: 15px;
+  background: #ffffff;
+  padding: 6px;
+  border-radius: 8px;
 }
 
 .ls-brand-logo--footer .ls-brand-logo-image {
-  width: 170px;
+  width: 240px;
 }
 
 /* LOGIN AND REGISTRATION */
@@ -50,20 +49,21 @@
 }
 
 .ls-brand-logo--auth .ls-brand-logo-image {
-  width: 155px;
+  width: 240px;
 }
 
 /* DASHBOARD */
 
 .ls-brand-logo--dashboard .ls-brand-logo-image {
-  width: 90px;
+  width: 180px;
 }
 
 /* TABLET RESPONSIVENESS */
 
 @media (max-width: 1024px) {
   .ls-brand-logo--header .ls-brand-logo-image {
-    width: 90px;
+    width: 190px;
+    height: 64px;
   }
 }
 
@@ -71,27 +71,27 @@
 
 @media (max-width: 768px) {
   .ls-brand-logo--header .ls-brand-logo-image {
-    width: 75px;
+    width: 160px;
+    height: 54px;
   }
 
   .ls-brand-logo--footer .ls-brand-logo-image {
-    width: 135px;
+    width: 200px;
   }
 
   .ls-brand-logo--auth .ls-brand-logo-image {
-    width: 120px;
+    width: 200px;
   }
 
   .ls-brand-logo--dashboard .ls-brand-logo-image {
-    width: 65px;
+    width: 140px;
   }
 }
 
-/* SMALL MOBILE SCREENS */
-
 @media (max-width: 480px) {
   .ls-brand-logo--header .ls-brand-logo-image {
-    width: 65px;
+    width: 140px;
+    height: 48px;
   }
 }
 
@@ -101,14 +101,4 @@
   outline: 2px solid #0965c2;
   outline-offset: 4px;
   border-radius: 6px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ls-brand-logo-image {
-    transition: none;
-  }
-
-  .ls-brand-logo--header:hover .ls-brand-logo-image {
-    transform: none;
-  }
 }
