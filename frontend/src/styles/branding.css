@@ -1,0 +1,114 @@
+/* ==========================================
+   LOCALSETU OFFICIAL LOGO
+========================================== */
+
+.ls-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.ls-brand-logo-image {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+  height: auto;
+}
+
+/* NAVIGATION BAR */
+
+.ls-brand-logo--header .ls-brand-logo-image {
+  width: 110px;
+  transition: transform 0.2s ease;
+}
+
+.ls-brand-logo--header:hover .ls-brand-logo-image {
+  transform: scale(1.03);
+}
+
+/* FOOTER */
+
+.ls-brand-logo--footer {
+  margin-bottom: 15px;
+}
+
+.ls-brand-logo--footer .ls-brand-logo-image {
+  width: 170px;
+}
+
+/* LOGIN AND REGISTRATION */
+
+.ls-auth-branding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.ls-brand-logo--auth .ls-brand-logo-image {
+  width: 155px;
+}
+
+/* DASHBOARD */
+
+.ls-brand-logo--dashboard .ls-brand-logo-image {
+  width: 90px;
+}
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1024px) {
+  .ls-brand-logo--header .ls-brand-logo-image {
+    width: 90px;
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+  .ls-brand-logo--header .ls-brand-logo-image {
+    width: 75px;
+  }
+
+  .ls-brand-logo--footer .ls-brand-logo-image {
+    width: 135px;
+  }
+
+  .ls-brand-logo--auth .ls-brand-logo-image {
+    width: 120px;
+  }
+
+  .ls-brand-logo--dashboard .ls-brand-logo-image {
+    width: 65px;
+  }
+}
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+  .ls-brand-logo--header .ls-brand-logo-image {
+    width: 65px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+.ls-brand-logo:focus-visible {
+  outline: 2px solid #0965c2;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-brand-logo-image {
+    transition: none;
+  }
+
+  .ls-brand-logo--header:hover .ls-brand-logo-image {
+    transform: none;
+  }
+}

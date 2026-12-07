@@ -1,3 +1,4 @@
+import BrandLogo from "./components/BrandLogo.jsx";
 import DistrictLanding from "./pages/DistrictLanding.jsx";
 import React, { useState, useEffect } from "react";
 
@@ -460,20 +461,9 @@ export default function App() {
         <div className="container navbar">
 
 
-          {/* WEBSITE LOGO */}
+        {/* WEBSITE LOGO */}
 
-          <Link to="/" className="brand">
-
-            <div className="brand-icon">
-              📍
-            </div>
-
-            <div>
-              Local<span>Setu</span>
-              <small>Everything Local</small>
-            </div>
-
-          </Link>
+<BrandLogo variant="header" /> 
 
 
           {/* NAVIGATION MENU */}
@@ -914,22 +904,20 @@ export default function App() {
         <div className="container footer-grid">
 
 
-          {/* BRAND INFORMATION */}
+        {/* BRAND INFORMATION */}
 
-          <div>
+<div>
 
-            <h2>LocalSetu</h2>
+  <BrandLogo variant="footer" />
 
-            <p>
+  <p>
+    Your district. Everything local.
+    Connecting people, businesses and
+    communities across Palamu and Garhwa,
+    Jharkhand.
+  </p>
 
-              Your district. Everything local.
-              Connecting people, businesses and
-              communities across Palamu and Garhwa,
-              Jharkhand.
-
-            </p>
-
-          </div>
+</div>
 
 
           {/* QUICK LINKS */}
