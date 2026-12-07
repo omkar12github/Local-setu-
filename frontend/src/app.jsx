@@ -750,15 +750,76 @@ export default function App() {
                     ADD BUSINESS
         ================================== */}
 
-        <Route
-          path="/add-business"
-          element={
-            <AddBusiness
-              key={district}
-              district={district}
-            />
-          }
-        />
+      <Route
+  path="/add-business"
+  element={
+    loading ? (
+      <p className="ls-session-loading">
+        Checking your account...
+      </p>
+    ) : !user ? (
+      <section className="ls-business-auth">
+        <div className="ls-business-auth-card">
+
+          <BrandLogo variant="auth" />
+
+          <h1>Grow Your Business with LocalSetu</h1>
+
+          <p>
+            Register as a business owner or log in
+            to submit your business for approval.
+          </p>
+
+          <div className="ls-business-auth-actions">
+
+            <Link to="/login?next=add-business">
+              Login to Your Account
+            </Link>
+
+            <Link to="/register?role=business&next=add-business">
+              Register as Business Owner
+            </Link>
+
+          </div>
+
+          <small>
+            All business listings require admin approval
+            before publication.
+          </small>
+
+        </div>
+      </section>
+    ) : user.role === "business" ? (
+      <AddBusiness
+        key={district}
+        district={district}
+      />
+    ) : (
+      <section className="ls-business-auth">
+        <div className="ls-business-auth-card">
+
+          <BrandLogo variant="auth" />
+
+          <h1>Business Owner Account Required</h1>
+
+          <p>
+            You are currently signed in with a
+            non-business account. Please sign in
+            using an authorized business owner account.
+          </p>
+
+          <Link
+            to={dashboardPath(user.role)}
+            className="primary-button"
+          >
+            Go to My Dashboard
+          </Link>
+
+        </div>
+      </section>
+    )
+  }
+/>
 
 
         {/* ==================================

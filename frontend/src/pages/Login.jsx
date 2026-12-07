@@ -1,6 +1,11 @@
-
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+
+import {
+  Link,
+  Navigate,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -12,8 +17,15 @@ import {
 import "../styles/dashboard.css";
 
 
+// ==========================================
+// LOGIN PAGE
+// ==========================================
+
 export default function Login() {
+
   const navigate = useNavigate();
+
+  const [searchParams] = useSearchParams();
 
   const { login, user, loading } = useAuth();
 
@@ -22,8 +34,32 @@ export default function Login() {
   const [error, setError] = useState("");
 
 
+  // ==========================================
+  // ADD BUSINESS REDIRECTION
+  // ==========================================
+
+  const fromAddBusiness =
+    searchParams.get("next") === "add-business";
+
+  function destination(role) {
+
+    if (fromAddBusiness && role === "business") {
+      return "/add-business";
+    }
+
+    return dashboardPath(role);
+  }
+
+
+  // ==========================================
+  // LOGIN FORM SUBMISSION
+  // ==========================================
+
   async function handleSubmit(event) {
+
     event.preventDefault();
+
+    if (submitting) return;
 
     const form = new FormData(event.currentTarget);
 
@@ -31,42 +67,77 @@ export default function Login() {
     setSubmitting(true);
 
     try {
+
       const response = await login(
         form.get("email"),
         form.get("password")
       );
 
       navigate(
-        dashboardPath(response.user.role),
+        destination(response.user.role),
         { replace: true }
       );
 
     } catch (err) {
+
       setError(getAuthError(err));
 
     } finally {
+
       setSubmitting(false);
+
     }
   }
 
 
+  // ==========================================
+  // SESSION CHECK
+  // ==========================================
+
   if (loading) {
-    return <p className="ls-session-loading">Checking session...</p>;
+    return (
+      <p className="ls-session-loading">
+        Checking session...
+      </p>
+    );
   }
+
+
+  // ==========================================
+  // ALREADY AUTHENTICATED
+  // ==========================================
 
   if (user) {
-    return <Navigate to={dashboardPath(user.role)} replace />;
+    return (
+      <Navigate
+        to={destination(user.role)}
+        replace
+      />
+    );
   }
 
 
+  // ==========================================
+  // LOGIN USER INTERFACE
+  // ==========================================
+
   return (
+
     <main className="ls-auth-page">
+
+      {/* LEFT BANNER */}
 
       <section className="ls-auth-banner">
 
-        <span className="ls-eyebrow">LOCALSETU</span>
+        <span className="ls-eyebrow">
+          LOCALSETU
+        </span>
 
-        <h1>Your district.<br />Your digital community.</h1>
+        <h1>
+          Your district.
+          <br />
+          Your digital community.
+        </h1>
 
         <p>
           Discover local businesses, services, jobs,
@@ -74,29 +145,58 @@ export default function Login() {
         </p>
 
         <div className="ls-district-tags">
+
           <span>Palamu</span>
+
           <span>Garhwa</span>
+
         </div>
 
       </section>
 
+
+      {/* LOGIN CARD */}
+
       <section className="ls-auth-card">
 
-        <span className="ls-eyebrow">WELCOME BACK</span>
+        <span className="ls-eyebrow">
+          WELCOME BACK
+        </span>
 
-        <h2>Login to LocalSetu</h2>
+        <h2>
+          {fromAddBusiness
+            ? "Business Owner Login"
+            : "Login to LocalSetu"}
+        </h2>
 
-        <p>Enter your credentials to continue.</p>
+        <p>
+          {fromAddBusiness
+            ? "Log in with your business owner account to submit your business for approval."
+            : "Enter your credentials to continue."}
+        </p>
+
+
+        {/* ERROR MESSAGE */}
 
         {error && (
-          <div className="ls-form-error" role="alert">
+
+          <div
+            className="ls-form-error"
+            role="alert"
+          >
             {error}
           </div>
+
         )}
+
+
+        {/* LOGIN FORM */}
 
         <form onSubmit={handleSubmit}>
 
-          <label htmlFor="login-email">Email Address</label>
+          <label htmlFor="login-email">
+            Email Address
+          </label>
 
           <input
             id="login-email"
@@ -104,10 +204,14 @@ export default function Login() {
             type="email"
             placeholder="Enter your email"
             autoComplete="email"
+            disabled={submitting}
             required
           />
 
-          <label htmlFor="login-password">Password</label>
+
+          <label htmlFor="login-password">
+            Password
+          </label>
 
           <div className="ls-password-field">
 
@@ -117,35 +221,65 @@ export default function Login() {
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               autoComplete="current-password"
+              disabled={submitting}
               required
             />
 
             <button
               type="button"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={() =>
+                setShowPassword((previous) => !previous)
+              }
+              aria-label={
+                showPassword
+                  ? "Hide password"
+                  : "Show password"
+              }
             >
               {showPassword ? "Hide" : "Show"}
             </button>
 
           </div>
 
+
+          {/* SUBMIT BUTTON */}
+
           <button
             className="ls-primary-button"
             type="submit"
             disabled={submitting}
           >
-            {submitting ? "Logging in..." : "Login"}
+            {submitting
+              ? "Logging in..."
+              : "Login"}
           </button>
 
         </form>
 
+
+        {/* REGISTRATION LINK */}
+
         <p className="ls-auth-footer">
+
           Don't have an account?{" "}
-          <Link to="/register">Create Account</Link>
+
+          <Link
+            to={
+              fromAddBusiness
+                ? "/register?role=business&next=add-business"
+                : "/register"
+            }
+          >
+            {fromAddBusiness
+              ? "Register as Business Owner"
+              : "Create Account"}
+          </Link>
+
         </p>
 
       </section>
 
     </main>
+
   );
 }
