@@ -1,3 +1,4 @@
+import DistrictLanding from "./pages/DistrictLanding.jsx";
 import React, { useState, useEffect } from "react";
 
 import {
@@ -543,6 +544,15 @@ export default function App() {
       ================================== */}
 
       <Routes>
+        <Route
+          path="/district/palamu"
+          element={<DistrictLanding name="Palamu" changeDistrict={changeDistrict} />}
+        />
+        <Route
+          path="/district/garhwa"
+          element={<DistrictLanding name="Garhwa" changeDistrict={changeDistrict} />}
+        />
+
 
 
         {/* ==================================
@@ -948,7 +958,11 @@ export default function App() {
               Browse Job Listings
             </Link>
 
-            <Link to="/about">
+            
+            <Link to="/district/palamu">Explore Palamu</Link>
+            <Link to="/district/garhwa">Explore Garhwa</Link>
+
+<Link to="/about">
               About Us
             </Link>
 
