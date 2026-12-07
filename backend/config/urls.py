@@ -6,3 +6,5 @@ urlpatterns = [
     path("api/", include("core.urls")),
 ]
 # CI/CD deployment verification
+
+# Backend CI CD verification
