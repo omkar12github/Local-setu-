@@ -1,3 +1,5 @@
+import PremiumFooter from "./components/PremiumFooter.jsx";
+import PremiumNavbar from "./components/PremiumNavbar.jsx";
 import {districts as areas} from "./state/districts.js";
 import BrandLogo from "./components/BrandLogo.jsx";
 import DistrictLanding from "./pages/DistrictLanding.jsx";
@@ -457,72 +459,13 @@ export default function App() {
                   WEBSITE HEADER
       ================================== */}
 
-      <header className="header">
-
-        <div className="container navbar">
-
-
-        {/* WEBSITE LOGO */}
-
-<BrandLogo variant="header" /> 
-
-
-          {/* NAVIGATION MENU */}
-
-          <nav className="nav-links">
-
-            <NavLink to="/" end>
-              Home
-            </NavLink>
-
-            <NavLink to="/explore">
-              Explore
-            </NavLink>
-
-            <NavLink to="/shopping">
-              Shopping
-            </NavLink>
-
-            <NavLink to="/jobs">
-              Jobs
-            </NavLink>
-
-            <NavLink to="/add-business">
-              Add Business
-            </NavLink>
-
-            <NavLink to="/about">
-              About Us
-            </NavLink>
-
-          </nav>
-
-
-          {/* HEADER ACTIONS */}
-
-          <div className="header-actions">
-
-            <select
-              style={location.pathname === "/" ? {display:"none"} : undefined}
-              className="district-select"
-              aria-label="Choose district"
-              value={district}
-              onChange={(event) =>
-                changeDistrict(event.target.value)
-              }
-            >
-
-              <option value="">All districts</option>{areas.map(d => <option key={d} value={d}>{d}</option>)}
-
-            </select>
-
-            <AccountActions />
-
-          </div>
-
-        </div>
-
-      </header>
+      <PremiumNavbar
+        district={district}
+        changeDistrict={changeDistrict}
+        categories={categories}
+      >
+        <AccountActions />
+      </PremiumNavbar>
 
 
       {/* ==================================
@@ -949,161 +892,7 @@ export default function App() {
                   WEBSITE FOOTER
       ================================== */}
 
-      <footer className="footer">
-
-        <div className="container footer-grid">
-
-
-        {/* BRAND INFORMATION */}
-
-<div>
-
-  <BrandLogo variant="footer" />
-
-  <p>
-    Your district. Everything local.
-    Connecting people, businesses and
-    communities across Jharkhand.
-  </p>
-
-</div>
-
-
-          {/* QUICK LINKS */}
-
-          <div>
-
-            <h3>Quick Links</h3>
-
-            <Link to="/">
-              Home
-            </Link>
-
-            <Link to="/explore">
-              Explore
-            </Link>
-
-            <Link to="/shopping">
-              Shopping & Retail
-            </Link>
-
-            <Link to="/jobs">
-              Jobs & Employment
-            </Link>
-
-            <Link to="/jobs/listings">
-              Browse Job Listings
-            </Link>
-
-            
-            <Link to="/district/palamu">Explore Palamu</Link>
-            <Link to="/district/garhwa">Explore Garhwa</Link>
-
-<Link to="/about">
-              About Us
-            </Link>
-
-
-            {/* DYNAMIC ACCOUNT LINKS */}
-
-            {!loading && (
-
-              user ? (
-
-                <Link to={dashboardPath(user.role)}>
-                  My Dashboard
-                </Link>
-
-              ) : (
-
-                <>
-
-                  <Link to="/login">
-                    Login
-                  </Link>
-
-                  <Link to="/register">
-                    Register
-                  </Link>
-
-                </>
-
-              )
-
-            )}
-
-            <Link to="/add-business">
-              Add Business
-            </Link>
-
-          </div>
-
-
-          {/* DISTRICT LINKS */}
-
-          <div>
-
-            <h3>Our Districts</h3>
-            <select aria-label="Explore a district" defaultValue="" onChange={e=>{if(e.target.value){changeDistrict(e.target.value);window.location.assign("/district/"+e.target.value.toLowerCase().replaceAll(" ","-"));}}}>
-              <option value="">Explore Jharkhand</option>
-              {areas.map(d=><option key={d}>{d}</option>)}
-            </select>
-          </div>
-
-
-          {/* CATEGORY LINKS */}
-
-          <div>
-
-            <h3>Local Categories</h3>
-
-            <Link to="/explore/businesses">
-              Businesses
-            </Link>
-
-            <Link to="/shopping">
-              Shopping & Retail
-            </Link>
-
-            <Link to="/jobs">
-              Jobs & Employment
-            </Link>
-
-            <Link to="/explore/property">
-              Property
-            </Link>
-
-            <Link to="/explore/services">
-              Local Services
-            </Link>
-
-            <Link to="/explore/food">
-              Food
-            </Link>
-
-            <Link to="/explore/education">
-              Education
-            </Link>
-
-            <Link to="/explore/healthcare">
-              Healthcare
-            </Link>
-
-          </div>
-
-        </div>
-
-
-        {/* COPYRIGHT */}
-
-        <div className="footer-bottom">
-
-          © {new Date().getFullYear()} LocalSetu.
-          All rights reserved.
-
-        </div>
-
-      </footer>
+      <PremiumFooter changeDistrict={changeDistrict} />
 
     </>
 
