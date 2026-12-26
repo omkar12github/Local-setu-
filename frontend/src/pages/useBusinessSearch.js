@@ -1,0 +1,184 @@
+import { useEffect, useState } from "react";
+
+const API = (
+  import.meta.env.VITE_API_URL ||
+  "http://127.0.0.1:8000/api"
+).replace(/\/+$/, "");
+
+export default function useBusinessSearch({
+  district,
+  search,
+  town,
+  category,
+  sort
+}) {
+
+  const [page, setPage] = useState(1);
+  const [attempt, setAttempt] = useState(0);
+
+  const [data, setData] = useState({
+    rows: [],
+    count: 0,
+    loading: true,
+    error: ""
+  });
+
+  const pageSize = 12;
+
+  const [filterOptions, setFilterOptions] = useState({
+    district: null,
+    towns: [],
+    categories: []
+  });
+
+  const filterKey = JSON.stringify([
+    district,
+    search.trim(),
+    town,
+    category,
+    sort
+  ]);
+
+  const [previousKey, setPreviousKey] =
+    useState(filterKey);
+
+  const currentPage =
+    previousKey === filterKey ? page : 1;
+
+  useEffect(() => {
+    setPreviousKey(filterKey);
+    setPage(1);
+  }, [filterKey]);
+
+  useEffect(() => {
+
+    const controller = new AbortController();
+
+    setData({
+      rows: [],
+      count: 0,
+      loading: true,
+      error: ""
+    });
+
+    const timer = setTimeout(async () => {
+
+      try {
+
+        const params = new URLSearchParams({
+          page: String(currentPage),
+          page_size: String(pageSize),
+          include_filters: "1",
+          sort: sort || "newest"
+        });
+
+        if (district) {
+          params.set("district", district);
+        }
+
+        if (search.trim()) {
+          params.set("search", search.trim());
+        }
+
+        if (town) {
+          params.set("town", town);
+        }
+
+        if (category) {
+          params.set("category", category);
+        }
+
+        const response = await fetch(
+          `${API}/businesses/public/?${params}`,
+          { signal: controller.signal }
+        );
+
+        if (!response.ok) {
+          throw new Error(
+            response.status === 400
+              ? "Please check your search terms."
+              : "Unable to load businesses."
+          );
+        }
+
+        const result = await response.json();
+
+        if (
+          !Array.isArray(result.results) ||
+          !Number.isInteger(result.count)
+        ) {
+          throw new Error("Invalid search response.");
+        }
+
+        if (!controller.signal.aborted && result.filters) {
+
+          setFilterOptions({
+            district,
+            towns: Array.isArray(result.filters.towns)
+              ? result.filters.towns
+              : [],
+            categories: Array.isArray(result.filters.categories)
+              ? result.filters.categories
+              : []
+          });
+
+        }
+
+        const rows = result.results.map(item => ({
+          ...item,
+          name: item.business_name,
+          location: item.town,
+          details: item.description
+        }));
+
+        if (!controller.signal.aborted) {
+          setData({
+            rows,
+            count: result.count,
+            loading: false,
+            error: ""
+          });
+        }
+
+      } catch (error) {
+
+        if (!controller.signal.aborted) {
+          setData({
+            rows: [],
+            count: 0,
+            loading: false,
+            error: error.message
+          });
+        }
+
+      }
+
+    }, 350);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+
+  }, [
+    district,
+    search,
+    town,
+    category,
+    sort,
+    currentPage,
+    attempt
+  ]);
+
+  return {
+    ...data,
+    filterOptions: filterOptions.district === district
+      ? filterOptions
+      : { towns: [], categories: [] },
+    page: currentPage,
+    pageSize,
+    totalPages: Math.ceil(data.count / pageSize),
+    setPage,
+    retry: () => setAttempt(value => value + 1)
+  };
+}

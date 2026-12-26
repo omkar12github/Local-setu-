@@ -1,0 +1,104 @@
+.sh-container {
+  margin: 25px 0;
+  display: grid;
+  gap: 22px;
+}
+
+.sh-section {
+  background: white;
+  border: 1px solid #e0ebe4;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.sh-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sh-heading h3 {
+  color: #143d29;
+  font-size: 18px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.sh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sh-popular,
+.sh-recent {
+  border: 1px solid #dce9df;
+  background: #f5faf6;
+  border-radius: 30px;
+  color: #145a35;
+  transition: background .2s, transform .2s;
+}
+
+.sh-popular {
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sh-popular:hover {
+  color: white;
+  background: #006638;
+  transform: translateY(-2px);
+}
+
+.sh-recent {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 5px 9px;
+}
+
+.sh-recent button {
+  border: none;
+  background: transparent;
+  color: #164e30;
+  padding: 6px 8px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.sh-recent button:last-child {
+  color: #a43333;
+  font-size: 18px;
+}
+
+.sh-clear {
+  border: none;
+  background: transparent;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sh-clear:hover {
+  text-decoration: underline;
+}
+
+@media(max-width: 600px) {
+  .sh-section {
+    padding: 16px;
+  }
+
+  .sh-popular {
+    font-size: 13px;
+    padding: 9px 14px;
+  }
+
+  .sh-heading h3 {
+    font-size: 16px;
+  }
+}

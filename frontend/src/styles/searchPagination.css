@@ -1,0 +1,94 @@
+.sp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 0;
+  margin-top: 24px;
+}
+
+.sp-info {
+  margin: 0;
+  color: #527060;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #d6e6dc;
+  border-radius: 11px;
+  background: white;
+  color: #174b31;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.sp-controls button:hover:not(:disabled) {
+  background: #e8f8ee;
+  border-color: #087443;
+  transform: translateY(-2px);
+}
+
+.sp-controls button.sp-active {
+  color: white;
+  background: #006638;
+  border-color: #006638;
+  box-shadow: 0 5px 14px rgba(0,102,56,.2);
+}
+
+.sp-controls button.sp-active:hover {
+  background: #00512d;
+  color: white;
+}
+
+.sp-controls button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sp-controls button:focus-visible {
+  outline: 3px solid #8cd3ac;
+  outline-offset: 3px;
+}
+
+.sp-controls span {
+  color: #597366;
+}
+
+@media(max-width: 600px) {
+  .sp-controls {
+    gap: 6px;
+  }
+
+  .sp-controls button {
+    min-width: 40px;
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .sp-info {
+    font-size: 13px;
+    text-align: center;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .sp-controls button {
+    transition: none;
+    transform: none !important;
+  }
+}

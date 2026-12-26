@@ -1,3 +1,5 @@
+import SearchHighlight from "./SearchHighlight.jsx";
+import SearchEmpty from "./SearchEmpty.jsx";
 import { useId, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -181,6 +183,8 @@ export default function ListingResults({
   results = [],
   heading = "Local Businesses",
   search = "",
+  district = "",
+  onResetSearch,
 
 }) {
 
@@ -471,7 +475,15 @@ export default function ListingResults({
                      EMPTY STATE
       =================================== */}
 
-      {visibleListings.length === 0 &&
+      {!viewingSaved && visibleListings.length === 0 && (
+        <SearchEmpty
+          search={search}
+          district={district}
+          onReset={onResetSearch}
+        />
+      )}
+
+      {viewingSaved && visibleListings.length === 0 &&
 
         (!viewingSaved || (loaded && !loading)) && (
 
@@ -596,7 +608,7 @@ export default function ListingResults({
 
                 key={
                   listing.id ??
-                  `${listing.district}/${listing.category}/${listing.name}`
+                  `${listing.district}/$<SearchHighlight text={listing.category} search={viewingSaved ? "" : search} />/${listing.name}`
                 }
 
                 className="lr-card"
@@ -665,7 +677,7 @@ export default function ListingResults({
 
                   <span className="lr-category">
 
-                    {listing.category}
+                    <SearchHighlight text={listing.category} search={viewingSaved ? "" : search} />
 
                   </span>
 
@@ -680,11 +692,11 @@ export default function ListingResults({
                         to={`/business/${listing.id}`}
                       >
 
-                        {listing.name}
+                        <SearchHighlight text={listing.name} search={viewingSaved ? "" : search} />
 
                       </Link>
 
-                    ) : listing.name}
+                    ) : <SearchHighlight text={listing.name} search={viewingSaved ? "" : search} />}
 
                   </h3>
 
@@ -693,7 +705,7 @@ export default function ListingResults({
 
                   <p className="lr-location">
 
-                    📍 {listing.location}, {listing.district}
+                    📍 <SearchHighlight text={listing.location} search={viewingSaved ? "" : search} />, <SearchHighlight text={listing.district} search={viewingSaved ? "" : search} />
 
                   </p>
 

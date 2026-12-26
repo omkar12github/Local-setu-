@@ -64,7 +64,66 @@ def public_businesses():
 # PUBLIC BUSINESS LIST
 # ==========================================
 
+# ==========================================
+# PHASE 05 - BUSINESS DIRECTORY PAGINATION
+# ==========================================
+
+from rest_framework.pagination import PageNumberPagination
+
+
+class PublicBusinessPagination(PageNumberPagination):
+
+    page_size = 12
+
+    page_size_query_param = "page_size"
+
+    max_page_size = 48
+
+    page_query_param = "page"
+
+
 class PublicBusinessListView(generics.ListAPIView):
+
+    # PHASE 05 FILTER METADATA
+
+    def get_paginated_response(self, data):
+
+        response = super().get_paginated_response(data)
+
+        if self.request.query_params.get("include_filters") != "1":
+            return response
+
+        district = self.request.query_params.get("district")
+
+        queryset = public_businesses().prefetch_related(None)
+
+        if district:
+            queryset = queryset.filter(district=district)
+
+        towns = list(
+            queryset
+            .exclude(town="")
+            .exclude(town__isnull=True)
+            .order_by("town")
+            .values_list("town", flat=True)
+            .distinct()
+        )
+
+        categories = list(
+            queryset
+            .exclude(category="")
+            .exclude(category__isnull=True)
+            .order_by("category")
+            .values_list("category", flat=True)
+            .distinct()
+        )
+
+        response.data["filters"] = {
+            "towns": towns,
+            "categories": categories
+        }
+
+        return response
 
     serializer_class = PublicBusinessSerializer
 
@@ -72,7 +131,18 @@ class PublicBusinessListView(generics.ListAPIView):
 
     authentication_classes = []
 
-    pagination_class = None
+    pagination_class = PublicBusinessPagination
+
+    def paginate_queryset(self, queryset):
+
+        params = self.request.query_params
+
+        # Preserve existing API behaviour.
+
+        if "page" not in params and "page_size" not in params:
+            return None
+
+        return super().paginate_queryset(queryset)
 
     def get_queryset(self):
 
@@ -96,6 +166,69 @@ class PublicBusinessListView(generics.ListAPIView):
 
             queryset = queryset.filter(
                 category=category
+            )
+
+        # PHASE 05 ADVANCED SEARCH
+
+        from django.db.models import Q
+        from rest_framework.exceptions import ValidationError
+
+        params = self.request.query_params
+
+        search = (
+            params.get("search")
+            or params.get("q")
+            or ""
+        ).strip()
+
+        town = params.get("town", "").strip()
+
+        if len(search) > 150:
+            raise ValidationError({
+                "search": "Maximum 150 characters allowed."
+            })
+
+        if len(town) > 100:
+            raise ValidationError({
+                "town": "Maximum 100 characters allowed."
+            })
+
+        if town:
+            queryset = queryset.filter(
+                town__iexact=town
+            )
+
+        if search:
+
+            keywords = list(dict.fromkeys(
+                search.lower().split()
+            ))
+
+            if len(keywords) > 10:
+                raise ValidationError({
+                    "search": "Maximum 10 keywords allowed."
+                })
+
+            for keyword in keywords:
+
+                queryset = queryset.filter(
+                    Q(business_name__icontains=keyword)
+                    | Q(category__icontains=keyword)
+                    | Q(district__icontains=keyword)
+                    | Q(town__icontains=keyword)
+                    | Q(description__icontains=keyword)
+                )
+
+        sort = params.get("sort", "newest")
+
+        if sort == "name":
+            return queryset.order_by(
+                "business_name", "id"
+            )
+
+        if sort == "oldest":
+            return queryset.order_by(
+                "created_at", "id"
             )
 
         return queryset.order_by("-created_at", "-id")
