@@ -1,3 +1,4 @@
+from .districts import JHARKHAND_DISTRICTS
 
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
@@ -31,7 +32,7 @@ def health_check(request):
         "message": "LocalSetu API is running successfully",
         "project": "LocalSetu",
         "version": "1.0.0",
-        "districts": ["Palamu", "Garhwa"]
+        "districts": list(JHARKHAND_DISTRICTS)
     })
 
 

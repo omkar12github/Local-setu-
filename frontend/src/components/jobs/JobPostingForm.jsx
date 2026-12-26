@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useState } from "react";
 
 import employerJobsApi from "../../services/employerJobsApi";
@@ -49,8 +50,8 @@ const OPTIONS = {
   ],
 
   district: [
-    ["Palamu", "Palamu"],
-    ["Garhwa", "Garhwa"],
+    ["", "Choose district"],
+    ...areas.map(d=>[d,d]),
   ],
 };
 
@@ -131,7 +132,7 @@ export default function JobPostingForm({
     experience_level:
       job?.experience_level || "any",
 
-    district: job?.district || "Palamu",
+    district: job?.district || "",
 
     town: job?.town || "",
     work_location: job?.work_location || "",

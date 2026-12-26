@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import {
   useEffect,
   useRef,
@@ -498,7 +499,7 @@ export default function JobsHome() {
             <p className="ls-jobs-hero-description">
 
               Explore employment listings across
-              Palamu and Garhwa, organized by
+              Jharkhand, organized by
               location, industry and skills.
 
             </p>
@@ -569,13 +570,7 @@ export default function JobsHome() {
                     All districts
                   </option>
 
-                  <option value="Palamu">
-                    Palamu
-                  </option>
-
-                  <option value="Garhwa">
-                    Garhwa
-                  </option>
+                  {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                 </select>
 
@@ -650,7 +645,8 @@ export default function JobsHome() {
             </p>
 
 
-            {["Palamu", "Garhwa"].map((item) => (
+            <div style={{maxHeight:320,overflowY:"auto"}}>
+            {areas.map((item) => (
 
               <button
 
@@ -708,7 +704,7 @@ export default function JobsHome() {
 
               </button>
 
-            ))}
+            ))}</div>
 
           </aside>
 
@@ -769,9 +765,9 @@ export default function JobsHome() {
 
             icon="📍"
 
-            label="Districts covered"
+            label="Supported districts"
 
-            value={2}
+            value={areas.length}
 
           />
 
@@ -961,40 +957,11 @@ export default function JobsHome() {
 
             <div className="ls-jobs-district-tabs">
 
-              {[
-                ["all", "All districts"],
-                ["Palamu", "Palamu"],
-                ["Garhwa", "Garhwa"],
-              ].map(([value, label]) => (
-
-                <button
-
-                  key={value}
-
-                  type="button"
-
-                  className={
-                    filters.district === value
-                      ? "is-selected"
-                      : ""
-                  }
-
-                  aria-pressed={
-                    filters.district === value
-                  }
-
-                  onClick={() =>
-                    handleDistrictSelect(value)
-                  }
-
-                >
-
-                  {label}
-
-                </button>
-
-              ))}
-
+              <select aria-label="Filter jobs by district" value={filters.district}
+                onChange={e=>handleDistrictSelect(e.target.value)}>
+                <option value="all">All districts</option>
+                {areas.map(d=><option key={d}>{d}</option>)}
+              </select>
             </div>
 
           </div>

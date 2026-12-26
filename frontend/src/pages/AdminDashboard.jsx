@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 import { useState, useEffect } from "react";
 
 import {
@@ -1253,13 +1254,7 @@ export default function AdminDashboard() {
                       All Districts
                     </option>
 
-                    <option value="Palamu">
-                      Palamu
-                    </option>
-
-                    <option value="Garhwa">
-                      Garhwa
-                    </option>
+                    {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                   </select>
 
@@ -1439,13 +1434,7 @@ export default function AdminDashboard() {
                       All Districts
                     </option>
 
-                    <option value="Palamu">
-                      Palamu
-                    </option>
-
-                    <option value="Garhwa">
-                      Garhwa
-                    </option>
+                    {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                   </select>
 
@@ -1502,7 +1491,7 @@ export default function AdminDashboard() {
 
                     <tbody>
 
-                      {["Palamu", "Garhwa"].map((name) => {
+                      {areas.map((name) => {
 
                         const records = businesses.filter(
                           (item) => item.district === name

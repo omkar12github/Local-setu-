@@ -811,9 +811,7 @@ export default function ListingResults({
 
         <p className="lr-footer">
 
-          Discover local businesses across Palamu
-
-          and Garhwa with LocalSetu.
+          Discover local businesses across Jharkhand with LocalSetu.
 
         </p>
 

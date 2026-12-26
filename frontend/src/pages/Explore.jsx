@@ -1,3 +1,5 @@
+import useDirectory from "./useDirectory.js";
+import { matches } from "./directory.mjs";
 
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -6,7 +8,6 @@ import ListingResults from "../components/ListingResults.jsx";
 export default function Explore({
   district,
   categories,
-  listings,
 }) {
   const { slug } = useParams();
   const [search, setSearch] = useState("");
@@ -15,25 +16,9 @@ export default function Explore({
     (item) => item.slug === slug
   );
 
-  const query = search.trim().toLowerCase();
-
-  const results = listings.filter((listing) => {
-    if (listing.district !== district) return false;
-
-    if (category && listing.category !== category.name) {
-      return false;
-    }
-
-    return [
-      listing.name,
-      listing.location,
-      listing.category,
-      listing.details,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(query);
-  });
+  const { rows, loading, error, retry } = useDirectory(district);
+  const query = search.trim();
+  const results = matches(rows, query, category?.name);
 
   if (slug && !category) {
     return (
@@ -74,7 +59,7 @@ export default function Explore({
 
           <p>
             Discover local opportunities and services
-            in {district}, Jharkhand.
+            in {district || "Jharkhand"}.
           </p>
         </div>
       </section>
@@ -88,7 +73,7 @@ export default function Explore({
             aria-label="Search listings"
             placeholder={`Search ${
               category?.name || "listings"
-            } in ${district}...`}
+            } in ${district || "Jharkhand"}...`}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -121,14 +106,22 @@ export default function Explore({
           ))}
         </div>
 
+        {loading ? (
+          <p role="status">Loading businesses in {district || "Jharkhand"}…</p>
+        ) : error ? (
+          <div role="alert">
+            Couldn’t load businesses in {district || "Jharkhand"}.{" "}
+            <button type="button" className="outline-button" onClick={retry}>Try again</button>
+          </div>
+        ) : (
         <ListingResults
-          listings={listings}
           results={results}
           heading={`${
             category?.name || "All listings"
-          } in ${district}`}
+          } in ${district || "Jharkhand"}`}
           search={search}
         />
+        )}
       </section>
     </main>
   );

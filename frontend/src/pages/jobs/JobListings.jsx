@@ -172,7 +172,7 @@ export default function JobListings() {
 
           <p>
             Browse employment information across
-            Palamu and Garhwa.
+            Jharkhand.
           </p>
 
         </div>

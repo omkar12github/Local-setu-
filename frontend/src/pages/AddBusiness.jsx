@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -189,8 +190,7 @@ export default function AddBusiness({ district }) {
           <h1>List your local business</h1>
 
           <p>
-            Connect with customers across Palamu
-            and Garhwa with LocalSetu.
+            Connect with customers across Jharkhand with LocalSetu.
           </p>
 
         </div>
@@ -327,12 +327,11 @@ export default function AddBusiness({ district }) {
                       <select
                         id="business-district"
                         name="district"
-                        defaultValue={district || "Palamu"}
+                        defaultValue={district || ""}
                         required
                       >
 
-                        <option>Palamu</option>
-                        <option>Garhwa</option>
+                        <option value="">Choose district</option>{areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                       </select>
 

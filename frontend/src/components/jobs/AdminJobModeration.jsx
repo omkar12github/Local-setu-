@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useCallback, useState } from "react";
 
 import adminJobsApi from "../../services/adminJobsApi";
@@ -451,8 +452,7 @@ export default function AdminJobModeration() {
             }}
           >
             <option value="all">All districts</option>
-            <option value="Palamu">Palamu</option>
-            <option value="Garhwa">Garhwa</option>
+            {areas.map(d => <option key={d} value={d}>{d}</option>)}
           </select>
 
           <button type="submit" className="ls-ej-primary">

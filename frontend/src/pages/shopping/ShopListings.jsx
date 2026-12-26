@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import {
   useEffect,
   useMemo,
@@ -68,11 +69,7 @@ function readFilters(query, mode) {
     }
   });
 
-  const districts = [
-    "all",
-    "Palamu",
-    "Garhwa",
-  ];
+  const districts = ["all", ...areas];
 
   if (!districts.includes(filters.district)) {
     filters.district = "all";
@@ -227,7 +224,7 @@ export default function ShopListings({
 
   const description = isProducts
     ? "Browse product catalogues, compare prices and discover local deals."
-    : "Find approved retail shops across Palamu and Garhwa.";
+    : "Find approved retail shops across Jharkhand.";
 
 
   // ========================================

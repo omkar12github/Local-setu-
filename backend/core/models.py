@@ -22,6 +22,8 @@ from django.utils import timezone
 # CUSTOM USER MANAGER
 # ==========================================
 
+from .districts import JHARKHAND_DISTRICTS
+
 class UserManager(BaseUserManager):
 
     def create_user(self, email, password=None, **extra_fields):
@@ -78,10 +80,7 @@ class User(AbstractUser):
         ("admin", "Administrator"),
     ]
 
-    DISTRICT_CHOICES = [
-        ("Palamu", "Palamu"),
-        ("Garhwa", "Garhwa"),
-    ]
+    DISTRICT_CHOICES = [(name, name) for name in JHARKHAND_DISTRICTS]
 
     username = None
 
@@ -148,10 +147,7 @@ class Business(models.Model):
         ("Property", "Property"),
     ]
 
-    DISTRICT_CHOICES = [
-        ("Palamu", "Palamu"),
-        ("Garhwa", "Garhwa"),
-    ]
+    DISTRICT_CHOICES = [(name, name) for name in JHARKHAND_DISTRICTS]
 
     STATUS_CHOICES = [
         ("pending", "Pending"),

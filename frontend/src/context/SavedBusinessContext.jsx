@@ -541,16 +541,11 @@ function SavedBusinessSession({
 
       total: savedBusinesses.length,
 
-      palamu: savedBusinesses.filter(
-        (item) =>
-          item.business?.district === "Palamu"
-      ).length,
-
-      garhwa: savedBusinesses.filter(
-        (item) =>
-          item.business?.district === "Garhwa"
-      ).length,
-
+      byDistrict: savedBusinesses.reduce((counts, item) => {
+        const name = item.business?.district;
+        if (name) counts[name] = (counts[name] || 0) + 1;
+        return counts;
+      }, {}),
     };
 
   }, [savedBusinesses]);

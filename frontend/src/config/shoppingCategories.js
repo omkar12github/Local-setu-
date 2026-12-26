@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 // ==========================================
 // LOCALSETU SHOPPING & RETAIL
 // CATEGORY CONFIGURATION
@@ -94,10 +95,7 @@ export const shoppingCategories = [
 // SUPPORTED DISTRICTS
 // ==========================================
 
-export const shoppingDistricts = [
-  "Palamu",
-  "Garhwa",
-];
+export const shoppingDistricts = [...areas];
 
 
 // ==========================================

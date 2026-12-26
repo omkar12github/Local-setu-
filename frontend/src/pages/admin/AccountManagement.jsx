@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 
 import { useEffect, useState } from "react";
 
@@ -377,8 +378,7 @@ export default function AccountManagement() {
               }
             >
               <option value="all">All Districts</option>
-              <option value="Palamu">Palamu</option>
-              <option value="Garhwa">Garhwa</option>
+              {areas.map(d => <option key={d} value={d}>{d}</option>)}
             </select>
 
             <select

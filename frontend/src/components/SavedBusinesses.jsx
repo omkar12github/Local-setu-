@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -321,7 +322,7 @@ export default function SavedBusinesses() {
 
           <p>
             Manage your favourite businesses across
-            Palamu and Garhwa.
+            Jharkhand.
           </p>
 
         </div>
@@ -406,40 +407,15 @@ export default function SavedBusinesses() {
           <div>
             <p>Total Saved</p>
             <h2>{loaded ? savedCount : "—"}</h2>
-            <small>Across both districts</small>
+            <small>Across Jharkhand</small>
           </div>
 
         </article>
 
 
-        <article className="sb-stat-card">
-
-          <div className="sb-stat-icon">📍</div>
-
-          <div>
-            <p>Palamu</p>
-            <h2>{loaded ? stats.palamu : "—"}</h2>
-            <small>Saved businesses</small>
-          </div>
-
-        </article>
-
-
-        <article className="sb-stat-card">
-
-          <div className="sb-stat-icon">📍</div>
-
-          <div>
-            <p>Garhwa</p>
-            <h2>{loaded ? stats.garhwa : "—"}</h2>
-            <small>Saved businesses</small>
-          </div>
-
-        </article>
-
+        {Object.entries(stats?.byDistrict || {}).map(([name,count]) =>
+          <article className="sb-stat-card" key={name}><div><p>{name}</p><h2>{count}</h2></div></article>)}
       </div>
-
-
       {/* ===================================
                 SEARCH AND FILTERS
       =================================== */}
@@ -479,8 +455,7 @@ export default function SavedBusinesses() {
             }
           >
             <option value="all">All Districts</option>
-            <option value="Palamu">Palamu</option>
-            <option value="Garhwa">Garhwa</option>
+            {areas.map(d => <option key={d} value={d}>{d}</option>)}
           </select>
 
         </div>

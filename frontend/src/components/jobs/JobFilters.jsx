@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useState } from "react";
 
 
@@ -198,8 +199,7 @@ export default function JobFilters({
         name="district"
         value={draft.district}
         options={[
-          ["Palamu", "Palamu"],
-          ["Garhwa", "Garhwa"],
+          ...areas.map(d=>[d,d]),
         ]}
         onChange={handleChange}
       />

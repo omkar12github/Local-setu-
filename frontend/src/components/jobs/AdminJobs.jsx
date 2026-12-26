@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useCallback, useState } from "react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -125,7 +126,7 @@ function DistrictStatistics({ districts }) {
 
   }
 
-  const rows = ["Palamu", "Garhwa"].map((name) => ({
+  const rows = areas.map((name) => ({
     name,
     count: Number(countFor(name)) || 0,
   }));

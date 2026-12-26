@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 import { useState } from "react";
 
 import {
@@ -197,7 +198,7 @@ export default function Register() {
 
         <p>
           Create your account and become part of
-          the Palamu and Garhwa digital community.
+          the Jharkhand digital community.
         </p>
 
         <div className="ls-district-tags">
@@ -366,13 +367,7 @@ export default function Register() {
               Choose District
             </option>
 
-            <option value="Palamu">
-              Palamu
-            </option>
-
-            <option value="Garhwa">
-              Garhwa
-            </option>
+            {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
           </select>
 

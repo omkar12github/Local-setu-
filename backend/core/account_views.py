@@ -1,3 +1,4 @@
+from .districts import JHARKHAND_DISTRICTS
 
 from django.db import transaction
 from django.db.models import Q
@@ -73,7 +74,7 @@ class AccountListView(generics.ListAPIView):
         if role in ["user", "business"]:
             queryset = queryset.filter(role=role)
 
-        if district in ["Palamu", "Garhwa"]:
+        if district in list(JHARKHAND_DISTRICTS):
             queryset = queryset.filter(district=district)
 
         if account_status == "active":

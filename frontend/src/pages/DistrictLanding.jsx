@@ -7,9 +7,7 @@ export default function DistrictLanding({
 }) {
   const district = encodeURIComponent(name);
 
-  const introduction = name === "Palamu"
-    ? "Explore businesses, shopping and employment opportunities in Medininagar and across Palamu."
-    : "Discover businesses, shops and employment opportunities in Garhwa town and across Garhwa district.";
+  const introduction = `Explore shops, jobs and local services across ${name}, Jharkhand.`;
 
   return (
     <main className="container section directory-page">

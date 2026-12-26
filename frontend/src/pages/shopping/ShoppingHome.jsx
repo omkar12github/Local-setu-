@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useEffect, useState } from "react";
 
 import shoppingApi from "../../services/shoppingApi";
@@ -19,10 +20,7 @@ function getInitialDistrict() {
     localStorage.getItem("localsetu-district") || ""
   ).toLowerCase();
 
-  if (saved === "palamu") return "Palamu";
-  if (saved === "garhwa") return "Garhwa";
-
-  return "all";
+  return areas.find(d => d.toLowerCase() === saved) || "all";
 }
 
 function emptyResult() {
@@ -367,7 +365,7 @@ export default function ShoppingHome() {
             <p>
               Explore local stores, discover products
               and find exciting offers across
-              Palamu and Garhwa.
+              Jharkhand.
             </p>
 
             <form
@@ -459,30 +457,11 @@ export default function ShoppingHome() {
             <h2>Discover what's near you</h2>
           </div>
 
-          <div
-            className="ls-shop-districts"
-            role="group"
-            aria-label="Filter shopping district"
-          >
-            {[
-              ["all", "All districts"],
-              ["Palamu", "Palamu"],
-              ["Garhwa", "Garhwa"],
-            ].map(([value, label]) => (
-              <button
-                type="button"
-                key={value}
-                aria-pressed={district === value}
-                className={
-                  district === value
-                    ? "is-selected"
-                    : ""
-                }
-                onClick={() => setDistrict(value)}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="ls-shop-districts">
+            <select aria-label="Filter shopping district" value={district} onChange={e=>setDistrict(e.target.value)}>
+              <option value="all">All districts</option>
+              {areas.map(d=><option key={d}>{d}</option>)}
+            </select>
           </div>
         </section>
 

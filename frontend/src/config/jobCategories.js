@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 export const JOB_MODULE_NAME = "Jobs & Employment";
 
 export const JOB_MODULE_SLUG = "jobs";
@@ -84,10 +85,7 @@ export const jobCategories = [
 ];
 
 
-export const jobDistricts = [
-  "Palamu",
-  "Garhwa",
-];
+export const jobDistricts = [...areas];
 
 
 export function getJobCategory(slug) {

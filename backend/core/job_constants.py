@@ -1,3 +1,4 @@
+from .districts import JHARKHAND_DISTRICTS
 from django.db import models
 
 
@@ -5,10 +6,7 @@ from django.db import models
 # SUPPORTED DISTRICTS
 # ==========================================
 
-JOB_DISTRICTS = [
-    ("Palamu", "Palamu"),
-    ("Garhwa", "Garhwa"),
-]
+JOB_DISTRICTS = [(name, name) for name in JHARKHAND_DISTRICTS]
 
 
 # ==========================================

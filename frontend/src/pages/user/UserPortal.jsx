@@ -1,3 +1,4 @@
+import {districts as areas} from "../../state/districts.js";
 import { useState } from "react";
 
 import {
@@ -90,7 +91,7 @@ const menuItems = [
 export default function UserPortal({
   categories = [],
   listings = [],
-  district = "Palamu",
+  district = "",
   changeDistrict,
 }) {
 
@@ -159,7 +160,7 @@ export default function UserPortal({
   // ========================================
 
   const localListings = listings.filter(
-    (item) => item.district === district
+    (item) => !district || item.district === district
   );
 
   const recommendations =
@@ -481,7 +482,7 @@ export default function UserPortal({
 
           <div className="up-location">
 
-            📍 {district}, Jharkhand
+            📍 {district || "Jharkhand"}
 
           </div>
 
@@ -549,7 +550,7 @@ export default function UserPortal({
 
               <Link to="/explore">
 
-                Explore {district} →
+                Explore {district || "Jharkhand"} →
 
               </Link>
 
@@ -631,7 +632,7 @@ export default function UserPortal({
 
                 <h2>{localListings.length}</h2>
 
-                <small>In {district}</small>
+                <small>In {district || "Jharkhand"}</small>
 
               </article>
 
@@ -676,7 +677,7 @@ export default function UserPortal({
                   <p>
 
                     Your favourite businesses
-                    across both districts.
+                    across Jharkhand.
 
                   </p>
 
@@ -704,62 +705,9 @@ export default function UserPortal({
               <div className="up-stats">
 
 
-                {/* PALAMU SAVED BUSINESSES */}
-
-                <article className="up-stat-card">
-
-                  <div className="up-stat-icon">
-                    📍
-                  </div>
-
-                  <p>Palamu Favourites</p>
-
-                  <h2>
-
-                    {savedBusinessesLoaded
-                      ? savedBusinessStats?.palamu ?? "—"
-                      : "—"}
-
-                  </h2>
-
-                  <small>
-
-                    Saved businesses in Palamu
-
-                  </small>
-
-                </article>
-
-
-                {/* GARHWA SAVED BUSINESSES */}
-
-                <article className="up-stat-card">
-
-                  <div className="up-stat-icon">
-                    📍
-                  </div>
-
-                  <p>Garhwa Favourites</p>
-
-                  <h2>
-
-                    {savedBusinessesLoaded
-                      ? savedBusinessStats?.garhwa ?? "—"
-                      : "—"}
-
-                  </h2>
-
-                  <small>
-
-                    Saved businesses in Garhwa
-
-                  </small>
-
-                </article>
-
+                {Object.entries(savedBusinessStats?.byDistrict || {}).map(([name,count]) =>
+                  <article key={name} className="up-stat-card"><p>{name} Favourites</p><h2>{count}</h2></article>)}
               </div>
-
-
               {savedBusinessesLoaded &&
                 savedCount === 0 && (
 
@@ -950,7 +898,7 @@ export default function UserPortal({
 
                   <h2>
 
-                    Discover {district}
+                    Discover {district || "Jharkhand"}
 
                   </h2>
 
@@ -1277,17 +1225,7 @@ export default function UserPortal({
 
                   </option>
 
-                  <option value="Palamu">
-
-                    Palamu
-
-                  </option>
-
-                  <option value="Garhwa">
-
-                    Garhwa
-
-                  </option>
+                  {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                 </select>
 

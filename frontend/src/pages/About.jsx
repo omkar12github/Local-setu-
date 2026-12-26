@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 
 import React from "react";
 import { Link } from "react-router-dom";
@@ -26,7 +27,7 @@ export default function About() {
           <p>
             LocalSetu is a hyperlocal digital platform
             designed to connect people, businesses and
-            services in Palamu and Garhwa, Jharkhand.
+            services in Jharkhand.
           </p>
 
           <h2>Our Mission</h2>
@@ -40,17 +41,8 @@ export default function About() {
           <h2>Our Districts</h2>
 
           <div className="about-districts">
-            <div>
-              <h3>📍 Palamu</h3>
-              <p>Jharkhand, India</p>
-            </div>
-
-            <div>
-              <h3>📍 Garhwa</h3>
-              <p>Jharkhand, India</p>
-            </div>
+            {areas.map(d=><Link key={d} to={"/district/"+d.toLowerCase().replaceAll(" ","-")}>{d}</Link>)}
           </div>
-
           <Link
             to="/explore"
             className="primary-button"

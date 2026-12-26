@@ -146,9 +146,9 @@ export default function Login() {
 
         <div className="ls-district-tags">
 
-          <span>Palamu</span>
+          <span>Jharkhand</span>
 
-          <span>Garhwa</span>
+          <span>24 districts</span>
 
         </div>
 

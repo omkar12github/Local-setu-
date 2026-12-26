@@ -1,3 +1,4 @@
+import {districts as areas} from "./state/districts.js";
 import BrandLogo from "./components/BrandLogo.jsx";
 import DistrictLanding from "./pages/DistrictLanding.jsx";
 import React, { useState, useEffect } from "react";
@@ -392,13 +393,13 @@ export default function App() {
         "localsetu-district"
       );
 
-      return ["Palamu", "Garhwa"].includes(saved)
+      return ["", ...areas].includes(saved)
         ? saved
-        : "Palamu";
+        : "";
 
     } catch {
 
-      return "Palamu";
+      return "";
 
     }
 
@@ -422,7 +423,7 @@ export default function App() {
 
   function changeDistrict(name) {
 
-    if (!["Palamu", "Garhwa"].includes(name)) {
+    if (!["", ...areas].includes(name)) {
       return;
     }
 
@@ -502,6 +503,7 @@ export default function App() {
           <div className="header-actions">
 
             <select
+              style={location.pathname === "/" ? {display:"none"} : undefined}
               className="district-select"
               aria-label="Choose district"
               value={district}
@@ -510,13 +512,7 @@ export default function App() {
               }
             >
 
-              <option value="Palamu">
-                📍 Palamu
-              </option>
-
-              <option value="Garhwa">
-                📍 Garhwa
-              </option>
+              <option value="">All districts</option>{areas.map(d => <option key={d} value={d}>{d}</option>)}
 
             </select>
 
@@ -534,16 +530,10 @@ export default function App() {
       ================================== */}
 
       <Routes>
-        <Route
-          path="/district/palamu"
-          element={<DistrictLanding name="Palamu" changeDistrict={changeDistrict} />}
-        />
-        <Route
-          path="/district/garhwa"
-          element={<DistrictLanding name="Garhwa" changeDistrict={changeDistrict} />}
-        />
-
-
+        {areas.map(name => <Route key={name}
+          path={"/district/"+name.toLowerCase().replaceAll(" ","-")}
+          element={<DistrictLanding name={name} changeDistrict={changeDistrict} />}
+        />)}
 
         {/* ==================================
                     HOMEPAGE
@@ -553,7 +543,6 @@ export default function App() {
           path="/"
           element={
             <Home
-              key={district}
               district={district}
               changeDistrict={changeDistrict}
               categories={categories}
@@ -974,8 +963,7 @@ export default function App() {
   <p>
     Your district. Everything local.
     Connecting people, businesses and
-    communities across Palamu and Garhwa,
-    Jharkhand.
+    communities across Jharkhand.
   </p>
 
 </div>
@@ -1056,25 +1044,10 @@ export default function App() {
           <div>
 
             <h3>Our Districts</h3>
-
-            <Link
-              to="/explore"
-              onClick={() =>
-                changeDistrict("Palamu")
-              }
-            >
-              Palamu
-            </Link>
-
-            <Link
-              to="/explore"
-              onClick={() =>
-                changeDistrict("Garhwa")
-              }
-            >
-              Garhwa
-            </Link>
-
+            <select aria-label="Explore a district" defaultValue="" onChange={e=>{if(e.target.value){changeDistrict(e.target.value);window.location.assign("/district/"+e.target.value.toLowerCase().replaceAll(" ","-"));}}}>
+              <option value="">Explore Jharkhand</option>
+              {areas.map(d=><option key={d}>{d}</option>)}
+            </select>
           </div>
 
 

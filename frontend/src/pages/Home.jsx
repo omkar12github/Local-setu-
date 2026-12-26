@@ -1,3 +1,6 @@
+import {districts as areas} from "../state/districts.js";
+import useDirectory from "./useDirectory.js";
+import {matches} from "./directory.mjs";
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -7,28 +10,12 @@ export default function Home({
   district,
   changeDistrict,
   categories,
-  listings,
 }) {
   const [search, setSearch] = useState("");
-  const query = search.trim().toLowerCase();
-
-  const results = listings.filter((listing) => {
-    if (listing.district !== district) return false;
-
-    if (!query) {
-      return listing.category === "Businesses";
-    }
-
-    return [
-      listing.name,
-      listing.category,
-      listing.location,
-      listing.details,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(query);
-  });
+  const { rows, loading, error, retry } = useDirectory(district);
+  const query = search.trim();
+  const results = matches(rows, query);
+  const label = district || "Jharkhand";
 
   return (
     <main>
@@ -46,7 +33,7 @@ export default function Home({
 
           <p>
             Find businesses, jobs, properties, services
-            and everything you need in Palamu and Garhwa.
+            and everything you need in Jharkhand.
           </p>
 
           <form
@@ -63,8 +50,8 @@ export default function Home({
 
             <input
               type="search"
-              aria-label={`Search in ${district}`}
-              placeholder="Search shops, rooms, food..."
+              aria-label={`Search in ${label}`}
+              placeholder="Search businesses, towns and services"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -73,18 +60,11 @@ export default function Home({
           </form>
 
           <div className="district-buttons">
-            {["Palamu", "Garhwa"].map((name) => (
-              <button
-                key={name}
-                aria-pressed={district === name}
-                className={
-                  district === name ? "active" : ""
-                }
-                onClick={() => changeDistrict(name)}
-              >
-                📍 {name}
-              </button>
-            ))}
+            <select aria-label="Search district" className="district-select" value={district}
+              onChange={e=>changeDistrict(e.target.value)}>
+              <option value="">All districts</option>
+              {areas.map(d=><option key={d}>{d}</option>)}
+            </select>
           </div>
         </div>
       </section>
@@ -92,7 +72,7 @@ export default function Home({
       <section className="stats-section">
         <div className="container stats-grid">
           <div>
-            <strong>2</strong>
+            <strong>{areas.length}</strong>
             <p>Districts</p>
           </div>
 
@@ -102,8 +82,8 @@ export default function Home({
           </div>
 
           <div>
-            <strong>{listings.length}</strong>
-            <p>Sample Listings</p>
+            <strong>{loading || error ? "—" : rows.length}</strong>
+            <p>Businesses</p>
           </div>
 
           <div>
@@ -120,7 +100,7 @@ export default function Home({
         <div className="section-heading">
           <span>DISCOVER LOCAL</span>
           <h2>Explore by category</h2>
-          <p>Everything you need in {district}.</p>
+          <p>Everything you need in {label}.</p>
         </div>
 
         <div className="category-grid">
@@ -142,16 +122,17 @@ export default function Home({
       </section>
 
       <div className="container section" id="listings">
-        <ListingResults
-          listings={listings}
+        {loading ? <p role="status">Loading businesses…</p> :
+         error ? <div role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
+         <ListingResults
           results={results}
           heading={
             query
-              ? `Search results in ${district}`
-              : `Local businesses in ${district}`
+              ? `Search results in ${label}`
+              : `Local businesses in ${label}`
           }
           search={search}
-        />
+        />}
       </div>
 
       <section className="container section">
@@ -163,7 +144,7 @@ export default function Home({
 
             <p>
               Connecting businesses with their
-              communities in Palamu and Garhwa.
+              communities in Jharkhand.
             </p>
 
             <Link

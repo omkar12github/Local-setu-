@@ -1,3 +1,4 @@
+import {districts as areas} from "../state/districts.js";
 const DOMAIN = "https://localsetu.in";
 const SCHEMA_ID = "localsetu-breadcrumb-schema";
 
@@ -31,12 +32,10 @@ const navigation = {
     ["Jobs", "/jobs"],
     ["Job Listings", "/jobs/listings"]
   ],
-  "/district/palamu": [
-    ["Palamu", "/district/palamu"]
-  ],
-  "/district/garhwa": [
-    ["Garhwa", "/district/garhwa"]
-  ],
+  ...Object.fromEntries(areas.map(d=>{
+    const url="/district/"+d.toLowerCase().replaceAll(" ","-");
+    return [url, [[d,url]]];
+  })),
   "/about": [
     ["About Us", "/about"]
   ]

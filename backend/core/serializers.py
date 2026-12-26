@@ -1,3 +1,4 @@
+from .districts import JHARKHAND_DISTRICTS
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.password_validation import validate_password
@@ -68,7 +69,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     )
 
     district = serializers.ChoiceField(
-        choices=["Palamu", "Garhwa"]
+        choices=list(JHARKHAND_DISTRICTS)
     )
 
     businessName = serializers.CharField(
@@ -210,7 +211,7 @@ class ProfileUpdateSerializer(serializers.ModelSerializer):
     )
 
     district = serializers.ChoiceField(
-        choices=["Palamu", "Garhwa"]
+        choices=list(JHARKHAND_DISTRICTS)
     )
 
     class Meta:
