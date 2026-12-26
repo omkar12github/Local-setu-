@@ -1,162 +1,96 @@
-import {districts as areas} from "../state/districts.js";
-import useDirectory from "./useDirectory.js";
-import {matches} from "./directory.mjs";
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { districts } from "../state/districts.js";
+import useDirectory from "./useDirectory.js";
+import { matches } from "./directory.mjs";
 import ListingResults from "../components/ListingResults.jsx";
+import "../state/home.css";
 
-export default function Home({
-  district,
-  changeDistrict,
-  categories,
-}) {
+const top = ["shopping", "jobs", "property", "food", "services", "healthcare"];
+const featured = ["Ranchi", "East Singhbhum", "Deoghar", "Palamu"];
+const names = { shopping: "Shops", services: "Services" };
+const places = [...featured, ...districts.filter(d => !featured.includes(d))];
+
+export default function Home({ district, changeDistrict, categories }) {
   const [search, setSearch] = useState("");
+  const [more, setMore] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const { rows, loading, error, retry } = useDirectory(district);
-  const query = search.trim();
-  const results = matches(rows, query);
   const label = district || "Jharkhand";
+  const ordered = [
+    ...top.map(slug => categories.find(item => item.slug === slug)).filter(Boolean),
+    ...categories.filter(item => !top.includes(item.slug))
+  ];
+  const suffix = district ? "?district=" + encodeURIComponent(district) : "";
+  const routes = { shopping: "/shopping/shops" + suffix, jobs: "/jobs/listings" + suffix };
 
   return (
-    <main>
-      <section className="hero">
-        <div className="container hero-content">
-          <div className="hero-label">
-            YOUR DISTRICT. YOUR COMMUNITY.
-          </div>
-
-          <h1>
-            Discover everything
-            <br />
-            <span>local.</span>
-          </h1>
-
-          <p>
-            Find businesses, jobs, properties, services
-            and everything you need in Jharkhand.
-          </p>
-
-          <form
-            className="search-box"
-            onSubmit={(e) => {
-              e.preventDefault();
-
-              document
-                .getElementById("listings")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-          >
-            <span>🔍</span>
-
-            <input
-              type="search"
-              aria-label={`Search in ${label}`}
-              placeholder="Search businesses, towns and services"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            <button type="submit">Search</button>
-          </form>
-
-          <div className="district-buttons">
-            <select aria-label="Search district" className="district-select" value={district}
-              onChange={e=>changeDistrict(e.target.value)}>
-              <option value="">All districts</option>
-              {areas.map(d=><option key={d}>{d}</option>)}
-            </select>
-          </div>
-        </div>
+    <main className="jh-home">
+      <section className="jh-land">
+        <div className="jh-welcome"><span aria-hidden="true">🙏</span>JOHAR<br/>JHARKHAND</div>
+        <h1>Discover<br/><span>{label}.</span></h1>
+        <p>Find local shops, jobs, homes and services.</p>
+        <form role="search" onSubmit={event => {
+          event.preventDefault();
+          document.getElementById("listings")?.scrollIntoView();
+        }}>
+          <select aria-label="Search district" value={district}
+            onChange={event => changeDistrict(event.target.value)}>
+            <option value="">All districts</option>
+            {districts.map(d => <option key={d}>{d}</option>)}
+          </select>
+          <input type="search" aria-label={"Search businesses in " + label}
+            placeholder="Search businesses, towns or services" value={search}
+            onChange={event => setSearch(event.target.value)}/>
+          <button type="submit">Search</button>
+        </form>
       </section>
-
-      <section className="stats-section">
-        <div className="container stats-grid">
-          <div>
-            <strong>{areas.length}</strong>
-            <p>Districts</p>
+      <div className="jh-body">
+        <section id="categories">
+          <div className="jh-bar">
+            <h2>Browse categories</h2>
+            <button aria-expanded={more} aria-controls="jh-cats" onClick={() => setMore(!more)}>
+              {more ? "Show less ↑" : "View all →"}
+            </button>
           </div>
-
-          <div>
-            <strong>{categories.length}</strong>
-            <p>Categories</p>
+          <div id="jh-cats" className="jh-choices">
+            {ordered.slice(0, more ? ordered.length : 6).map(({slug, name, icon}) => {
+              const i = top.indexOf(slug);
+              return <Link key={slug} to={routes[slug] || "/explore/" + slug}>
+                {i < 0 ? <span aria-hidden="true">{icon}</span> :
+                  <i aria-hidden="true" style={{backgroundPosition:
+                    (([161,409,650,894,1137,1379][i]-75)/1386*100)+"% 69%"}}/>}
+                {names[slug] || name}
+              </Link>;
+            })}
           </div>
-
-          <div>
-            <strong>{loading || error ? "—" : rows.length}</strong>
-            <p>Businesses</p>
+        </section>
+        <section>
+          <div className="jh-bar">
+            <h2>Explore by district</h2>
+            <button aria-expanded={expanded} aria-controls="jh-places"
+              onClick={() => setExpanded(!expanded)}>
+              {expanded ? "Show less ↑" : "View all districts →"}
+            </button>
           </div>
-
-          <div>
-            <strong>Free</strong>
-            <p>Local Discovery</p>
+          <div className="jh-places" id="jh-places">
+            {places.slice(0, expanded ? places.length : 4).map((d,i) =>
+              <Link key={d} to={"/district/" + d.toLowerCase().replaceAll(" ", "-")}
+                onClick={() => changeDistrict(d)}>
+                {i < 4 && <i aria-hidden="true" style={{backgroundPosition:
+                  [3.5,35,66.5,97][i]+"% 94.9%"}}/>}
+                <strong>{d}</strong>
+              </Link>
+            )}
           </div>
-        </div>
-      </section>
-
-      <section
-        className="container section"
-        id="categories"
-      >
-        <div className="section-heading">
-          <span>DISCOVER LOCAL</span>
-          <h2>Explore by category</h2>
-          <p>Everything you need in {label}.</p>
-        </div>
-
-        <div className="category-grid">
-          {categories.map((item) => (
-            <Link
-              key={item.slug}
-              to={`/explore/${item.slug}`}
-              className="category-card"
-            >
-              <div className="category-icon">
-                {item.icon}
-              </div>
-
-              <strong>{item.name}</strong>
-              <small>Explore now →</small>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <div className="container section" id="listings">
-        {loading ? <p role="status">Loading businesses…</p> :
-         error ? <div role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
-         <ListingResults
-          results={results}
-          heading={
-            query
-              ? `Search results in ${label}`
-              : `Local businesses in ${label}`
-          }
-          search={search}
-        />}
+        </section>
       </div>
-
-      <section className="container section">
-        <div className="business-banner">
-          <div>
-            <span>SUPPORT LOCAL BUSINESSES</span>
-
-            <h2>Grow together with LocalSetu.</h2>
-
-            <p>
-              Connecting businesses with their
-              communities in Jharkhand.
-            </p>
-
-            <Link
-              to="/explore/businesses"
-              className="banner-button"
-            >
-              Explore Businesses →
-            </Link>
-          </div>
-
-          <div className="banner-icon">🏪</div>
-        </div>
+      <section className="container section" id="listings">
+        {loading ? <p role="status">Loading businesses…</p> :
+          error ? <div role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
+          <ListingResults results={matches(rows, search)} search={search}
+            heading={(search.trim() ? "Search results in " : "Local businesses in ") + label}/>}
+        <Link className="outline-button" to="/explore/businesses">Explore businesses →</Link>
       </section>
     </main>
   );

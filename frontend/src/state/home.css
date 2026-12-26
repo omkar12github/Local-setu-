@@ -1,0 +1,53 @@
+.jh-home {background:white;color:#111c16}
+.jh-land {position:relative;padding:5vw 4%;background:linear-gradient(90deg,#001e0cf2,transparent 76%),url(./hero.webp) center/cover;color:white}
+.jh-land h1 {margin:0;max-width:68%;color:white;font:900 clamp(46px,5.4vw,98px)/1.02 Arial;letter-spacing:-.055em;overflow-wrap:anywhere}
+.jh-land h1 span {color:#e1ff70}
+.jh-land p {font:bold clamp(17px,1.7vw,32px)/1.35 Arial;color:white;margin:12px 0 25px}
+.jh-welcome {position:absolute;right:3%;top:8%;display:flex;align-items:center;font:1000 3vw/.97 Arial;letter-spacing:-.05em;color:#002811;text-shadow:0 0 16px #fffbbf,0 0 5px #fff}
+.jh-welcome span {font-size:5vw;margin-right:12px}
+.jh-land form {display:flex;background:white;padding:7px;border-radius:15px;width:min(720px,76%);box-shadow:0 7px 28px #0002}
+.jh-land select,.jh-land input {border:0;background:white;color:#18221c;font:600 16px Arial;padding:12px;min-width:0;width:auto}
+.jh-land input {flex:1;border-left:1px solid #ddd;border-radius:0}
+.jh-land button {color:white;background:#005727;padding:15px 25px;border-radius:10px;border:none;font:bold 16px Arial;cursor:pointer}
+.jh-body {padding:0 3% 26px}
+.jh-bar {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 20px}
+.jh-bar h2 {font:800 clamp(21px,2.3vw,42px) Arial;letter-spacing:-.04em;margin:0}
+.jh-bar button {background:none;border:0;font:700 clamp(13px,1.2vw,20px) Arial;color:#005329;cursor:pointer}
+.jh-choices,.jh-places {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1vw}
+.jh-choices a,.jh-places a {text-align:center;text-decoration:none;border-radius:17px;background:#e8f8ee;color:#0c1811;font:bold clamp(16px,1.55vw,30px) Arial;padding:8px 0 15px;transition:transform .25s,box-shadow .25s}
+.jh-choices a:hover,.jh-places a:hover {transform:translateY(-4px);box-shadow:0 10px 25px #02372225}
+.jh-choices a:nth-child(2) {background:#fff1da}
+.jh-choices a:nth-child(3) {background:#dfedff}
+.jh-choices a:nth-child(4) {background:#ffe7ec}
+.jh-choices a:nth-child(5) {background:#eee9ff}
+.jh-choices a:nth-child(6) {background:#fff5cc}
+.jh-body i,.jh-choices span {display:grid;place-items:center;margin:auto;width:66%;aspect-ratio:150/136;font-size:4vw}
+.jh-body i {background:url(./tiles.webp) no-repeat;background-size:1024% auto;mix-blend-mode:multiply}
+.jh-places {grid-template-columns:repeat(4,minmax(0,1fr))}
+.jh-places a {padding:0;overflow:hidden;position:relative}
+.jh-places i {width:100%;aspect-ratio:3.6;background-size:446.5% auto;mix-blend-mode:normal}
+.jh-places strong {display:block;background:#073e27;color:white;text-align:left;padding:10px 14px}
+.jh-places a:nth-child(n+5) strong {background:#e8f8ee;color:#074124}
+.jh-home #listings {scroll-margin-top:100px}
+@media(max-width:850px){
+ .jh-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .jh-places {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jh-land form {width:100%}
+ .jh-choices span {font-size:11vw}
+}
+@media(max-width:620px){
+ .jh-land {padding:24px 5%;background-position:62% center}
+ .jh-welcome {position:static;justify-content:flex-end;font-size:19px;margin-bottom:24px;color:white;text-shadow:0 1px 5px #032}
+ .jh-welcome span {font-size:34px}
+ .jh-land h1 {font-size:11vw;max-width:100%}
+ .jh-land form {display:grid;grid-template-columns:1fr auto}
+ .jh-land select {grid-column:1/-1;border-bottom:1px solid #ddd}
+ .jh-land input {border:0;width:100%}
+ .jh-land button {padding:10px}
+ .jh-choices,.jh-places {gap:7px}
+ .jh-choices a {font-size:14px;overflow-wrap:anywhere}
+ .jh-places strong {font-size:15px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .jh-body a:hover {transform:none;transition:none}
+}
