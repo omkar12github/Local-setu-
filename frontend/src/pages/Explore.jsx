@@ -1,3 +1,4 @@
+import BusinessSkeleton from "../components/BusinessSkeleton.jsx";
 import useDirectory from "./useDirectory.js";
 import { matches } from "./directory.mjs";
 
@@ -107,7 +108,7 @@ export default function Explore({
         </div>
 
         {loading ? (
-          <p role="status">Loading businesses in {district || "Jharkhand"}…</p>
+          <BusinessSkeleton count={6} />
         ) : error ? (
           <div role="alert">
             Couldn’t load businesses in {district || "Jharkhand"}.{" "}

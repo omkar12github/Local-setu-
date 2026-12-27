@@ -1,0 +1,146 @@
+/* LocalSetu Phase 07 - Customer Contact Actions */
+
+.ls-business-contact {
+  width: 100%;
+  margin: 15px 0 5px;
+}
+
+.ls-contact-buttons {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+  gap: 9px;
+}
+
+.ls-contact-buttons .ls-quick-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 8px;
+  min-height: 45px;
+  min-width: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    box-shadow .22s ease;
+}
+
+.ls-quick-action svg {
+  flex-shrink: 0;
+}
+
+.ls-contact-buttons .ls-action-call {
+  background: linear-gradient(135deg,#087952,#054d35);
+  border: 1px solid #086342;
+  color: #fff;
+  box-shadow: 0 5px 12px #08634220;
+}
+
+.ls-contact-buttons .ls-action-whatsapp {
+  background: #e6faee;
+  color: #08783e;
+  border: 1px solid #b8e9c9;
+}
+
+.ls-contact-buttons .ls-action-directions {
+  background: #eaf3ff;
+  color: #1859ae;
+  border: 1px solid #c9ddf7;
+}
+
+.ls-contact-buttons .ls-action-share {
+  background: #f4f5f7;
+  color: #435368;
+  border: 1px solid #dfe5ec;
+}
+
+@media (hover:hover) and (pointer:fine) {
+
+  .ls-contact-buttons .ls-quick-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px #0b392016;
+  }
+
+  .ls-contact-buttons .ls-action-whatsapp:hover {
+    color: #fff;
+    background: #08783e;
+  }
+
+  .ls-contact-buttons .ls-action-directions:hover {
+    color: #fff;
+    background: #1859ae;
+  }
+
+  .ls-contact-buttons .ls-action-share:hover {
+    color: #fff;
+    background: #435368;
+  }
+
+}
+
+.ls-contact-buttons .ls-quick-action:active {
+  transform: scale(.97);
+}
+
+.ls-contact-buttons .ls-quick-action:focus-visible {
+  outline: 3px solid #d99b18;
+  outline-offset: 3px;
+}
+
+.ls-business-contact .ls-share-message {
+  margin: 9px 0 0;
+  color: #086044;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ls-business-contact .ls-share-link {
+  width: 100%;
+  padding: 10px;
+  margin-top: 7px;
+  border-radius: 9px;
+  border: 1px solid #bad9ca;
+  background: #f5faf7;
+}
+
+@media (min-width: 900px) {
+
+  .ls-list .ls-contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .ls-list .ls-quick-action {
+    padding: 12px 18px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ls-contact-buttons {
+    gap: 8px;
+  }
+
+  .ls-contact-buttons .ls-quick-action {
+    min-height: 46px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-contact-buttons .ls-quick-action {
+    transition: none;
+    transform: none !important;
+  }
+}

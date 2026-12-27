@@ -195,6 +195,30 @@ class Business(models.Model):
         ]
     )
 
+    show_public_phone = models.BooleanField(
+        default=False
+    )
+
+    whatsapp_number = models.CharField(
+        max_length=10,
+        blank=True,
+        default="",
+        validators=[
+            RegexValidator(
+                regex=r"^[6-9][0-9]{9}$",
+                message="Enter a valid WhatsApp number."
+            )
+        ]
+    )
+
+    show_public_whatsapp = models.BooleanField(
+        default=False
+    )
+
+    show_public_address = models.BooleanField(
+        default=False
+    )
+
     email = models.EmailField(blank=True)
 
     address = models.TextField(max_length=500)

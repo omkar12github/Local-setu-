@@ -1,0 +1,164 @@
+
+/* LocalSetu Business Contact Management */
+
+.ls-contact-settings {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 25px;
+  margin: 14px 0;
+  border-radius: 22px;
+  border: 1px solid #d5e9de;
+  background: linear-gradient(145deg,#f1faf5,#fff);
+  box-shadow: 0 10px 30px #064e3b08;
+}
+
+.ls-contact-settings * {
+  box-sizing: border-box;
+}
+
+.ls-contact-intro > span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #08744d;
+}
+
+.ls-contact-intro h3 {
+  margin: 8px 0;
+  font-size: 22px;
+  color: #0e4232;
+}
+
+.ls-contact-intro p {
+  color: #526b60;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ls-contact-options {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.ls-contact-settings .ls-contact-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #dce9e2;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  margin: 0;
+}
+
+.ls-contact-option:hover {
+  border-color: #65b794;
+}
+
+.ls-contact-option:has(input:checked) {
+  background: #ebfaf1;
+  border-color: #5bb98a;
+}
+
+.ls-contact-settings .ls-contact-option input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  flex: 0 0 22px;
+  margin: 0;
+  padding: 0;
+  accent-color: #08774e;
+  cursor: pointer;
+}
+
+.ls-contact-option strong {
+  display: block;
+  color: #124b38;
+  font-size: 15px;
+}
+
+.ls-contact-settings small {
+  display: block;
+  color: #576e64;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+.ls-whatsapp-field {
+  padding: 5px 16px 12px;
+}
+
+.ls-whatsapp-field label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #164b39;
+}
+
+.ls-phone-input {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #c9ded3;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.ls-phone-input > span {
+  padding: 15px;
+  background: #e8f5ed;
+  color: #126142;
+  font-weight: 700;
+}
+
+.ls-contact-settings .ls-phone-input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: white;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.ls-phone-input:focus-within {
+  outline: 2px solid #148659;
+}
+
+.ls-contact-privacy {
+  padding: 14px 17px;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #fff8e7;
+  border: 1px solid #f3e3b9;
+  color: #79561a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .ls-contact-settings {
+    padding: 16px;
+  }
+
+  .ls-contact-intro h3 {
+    font-size: 19px;
+  }
+
+  .ls-contact-settings .ls-contact-option {
+    padding: 14px;
+    gap: 11px;
+  }
+
+  .ls-whatsapp-field {
+    padding: 5px 0 10px;
+  }
+}

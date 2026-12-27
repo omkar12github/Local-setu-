@@ -1,0 +1,82 @@
+/* LocalSetu customer ratings */
+
+.ls-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 5px 0 12px;
+}
+
+.ls-rating-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 39px;
+  padding: 5px 8px;
+  background: linear-gradient(135deg,#087952,#075137);
+  color: white;
+  font-size: 14px;
+  font-weight: 750;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px #08795220;
+}
+
+.ls-rating-stars {
+  display: inline-flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.ls-rating-star {
+  display: inline-block;
+  position: relative;
+  color: #dce2df;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+.ls-rating-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e9a20b;
+}
+
+.ls-rating-count {
+  color: #586d64;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ls-rating-empty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #61736b;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 5px 0 12px;
+}
+
+.ls-rating-empty > span {
+  font-size: 20px;
+  color: #a4771b;
+}
+
+@media (max-width: 480px) {
+  .ls-rating {
+    gap: 6px;
+  }
+
+  .ls-rating-star {
+    font-size: 17px;
+  }
+
+  .ls-rating-count {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,185 @@
+/* LocalSetu premium skeleton loading */
+
+.ls-skeleton-section {
+  position: relative;
+  width: 100%;
+  margin: 24px 0;
+}
+
+.ls-skeleton-section * {
+  box-sizing: border-box;
+}
+
+.ls-skeleton-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ls-skeleton-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 17px;
+  border-radius: 18px;
+  background: #f7faf8;
+  border: 1px solid #e5eee9;
+}
+
+.ls-skeleton-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill,minmax(min(100%,310px),1fr));
+  gap: 26px;
+}
+
+.ls-skeleton-card {
+  overflow: hidden;
+  border: 1px solid #e4ede7;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 12px 30px #0b382507;
+}
+
+.ls-skeleton-shine {
+  position: relative;
+  overflow: hidden;
+  background: #e7efea;
+  border-radius: 9px;
+}
+
+.ls-skeleton-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255,255,255,.8) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: lsSkeletonShimmer 1.65s ease-in-out infinite;
+}
+
+@keyframes lsSkeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ls-sk-heading {
+  width: 36%;
+  height: 24px;
+}
+
+.ls-sk-toggle {
+  width: 145px;
+  max-width: 40%;
+  height: 43px;
+  border-radius: 12px;
+}
+
+.ls-sk-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.ls-sk-body {
+  padding: 0 22px 22px;
+}
+
+.ls-sk-identity {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: -28px;
+  margin-bottom: 18px;
+}
+
+.ls-sk-logo {
+  width: 72px;
+  height: 72px;
+  border: 4px solid white;
+  border-radius: 19px;
+}
+
+.ls-sk-badge {
+  height: 25px;
+  width: 85px;
+  border-radius: 25px;
+}
+
+.ls-sk-category {
+  width: 32%;
+  height: 22px;
+  margin-bottom: 15px;
+}
+
+.ls-sk-title {
+  width: 85%;
+  height: 25px;
+  margin-bottom: 15px;
+}
+
+.ls-sk-rating {
+  width: 58%;
+  height: 19px;
+  margin-bottom: 13px;
+}
+
+.ls-sk-location {
+  width: 72%;
+  height: 17px;
+  margin-bottom: 13px;
+}
+
+.ls-sk-hours {
+  width: 48%;
+  height: 20px;
+  margin-bottom: 20px;
+}
+
+.ls-sk-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ls-sk-actions > div {
+  height: 44px;
+  border-radius: 12px;
+}
+
+.ls-sk-footer {
+  width: 100%;
+  height: 46px;
+  border-radius: 13px;
+}
+
+@media (max-width: 600px) {
+  .ls-skeleton-grid {
+    gap: 17px;
+  }
+
+  .ls-skeleton-card {
+    border-radius: 19px;
+  }
+
+  .ls-sk-body {
+    padding: 0 17px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-skeleton-shine::after {
+    animation: none;
+    display: none;
+  }
+}

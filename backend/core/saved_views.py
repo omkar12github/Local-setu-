@@ -1,3 +1,5 @@
+from django.db.models import Prefetch
+from .public_business import public_businesses
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
@@ -85,15 +87,11 @@ def available_saved_businesses(user):
 
         business__owner__is_active=True
 
-    ).select_related(
-
-        "business",
-        "business__owner"
-
     ).prefetch_related(
-
-        "business__images"
-
+        Prefetch(
+            "business",
+            queryset=public_businesses()
+        )
     ).order_by(
 
         "-created_at",
@@ -189,6 +187,12 @@ class SavedBusinessListCreateView(
             )
         )
 
+
+        # Retrieve current public ratings and contact preferences.
+
+        saved_business = available_saved_businesses(
+            request.user
+        ).get(pk=saved_business.pk)
 
         # Serialize saved business details.
 
@@ -342,4 +346,3 @@ class SavedBusinessDeleteView(
             },
             status=status.HTTP_200_OK
         )
-    

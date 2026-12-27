@@ -1,3 +1,4 @@
+import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import {districts as areas} from "../state/districts.js";
 import { useState, useEffect } from "react";
 
@@ -335,6 +336,19 @@ export default function BusinessDashboard() {
       pincode: form.get("pincode"),
 
       phone: form.get("phone"),
+
+      show_public_phone:
+        form.get("show_public_phone") === "on",
+
+      whatsapp_number:
+        String(form.get("whatsapp_number") || "").trim(),
+
+      show_public_whatsapp:
+        form.get("show_public_whatsapp") === "on",
+
+      show_public_address:
+        form.get("show_public_address") === "on",
+
 
       email: form.get("email"),
 
@@ -1311,6 +1325,10 @@ export default function BusinessDashboard() {
 
               </div>
 
+
+              <BusinessContactSettings
+                business={editing}
+              />
 
               {/* BUSINESS ADDRESS */}
 

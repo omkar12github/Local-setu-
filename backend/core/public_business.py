@@ -1,5 +1,5 @@
-
 from django.urls import reverse
+from django.db.models import Avg, Count, Q
 
 from rest_framework import serializers, generics
 from rest_framework.permissions import AllowAny
@@ -16,6 +16,19 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
 
     images = serializers.SerializerMethodField()
 
+    contact_phone = serializers.SerializerMethodField()
+    contact_whatsapp = serializers.SerializerMethodField()
+    contact_address = serializers.SerializerMethodField()
+
+    average_rating = serializers.FloatField(
+        read_only=True,
+        allow_null=True
+    )
+
+    review_count = serializers.IntegerField(
+        read_only=True
+    )
+
     class Meta:
 
         model = Business
@@ -30,9 +43,32 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
             "opening_time",
             "closing_time",
             "images",
+            "contact_phone",
+            "contact_whatsapp",
+            "contact_address",
+            "average_rating",
+            "review_count",
         ]
 
         read_only_fields = fields
+
+    def get_contact_phone(self, business):
+        if business.show_public_phone:
+            return business.phone
+        return None
+
+    def get_contact_whatsapp(self, business):
+        if (
+            business.show_public_whatsapp
+            and business.whatsapp_number
+        ):
+            return business.whatsapp_number
+        return None
+
+    def get_contact_address(self, business):
+        if business.show_public_address:
+            return business.address
+        return None
 
     def get_images(self, business):
 
@@ -57,6 +93,24 @@ def public_businesses():
     return Business.objects.filter(
         status="approved",
         owner__is_active=True
+    ).annotate(
+        average_rating=Avg(
+            "reviews__rating",
+            filter=Q(
+                reviews__status="approved",
+                reviews__user__is_active=True,
+                reviews__user__role="user",
+            ),
+        ),
+        review_count=Count(
+            "reviews",
+            filter=Q(
+                reviews__status="approved",
+                reviews__user__is_active=True,
+                reviews__user__role="user",
+            ),
+            distinct=True,
+        ),
     ).prefetch_related("images")
 
 

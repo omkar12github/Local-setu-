@@ -17,6 +17,10 @@ class BusinessSerializer(serializers.ModelSerializer):
             "town",
             "pincode",
             "phone",
+            "show_public_phone",
+            "whatsapp_number",
+            "show_public_whatsapp",
+            "show_public_address",
             "email",
             "address",
             "description",
@@ -54,6 +58,22 @@ class BusinessSerializer(serializers.ModelSerializer):
                     "Provide both opening and closing times, "
                     "or leave both empty."
                 )
+            })
+
+        whatsapp = attrs.get(
+            "whatsapp_number",
+            getattr(self.instance, "whatsapp_number", "")
+        )
+
+        visible = attrs.get(
+            "show_public_whatsapp",
+            getattr(self.instance, "show_public_whatsapp", False)
+        )
+
+        if visible and not whatsapp:
+            raise serializers.ValidationError({
+                "whatsapp_number":
+                    "Enter a WhatsApp number before enabling it."
             })
 
         return attrs

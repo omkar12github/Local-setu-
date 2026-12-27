@@ -1,3 +1,4 @@
+from .public_business import PublicBusinessSerializer
 from rest_framework import serializers
 from django.urls import reverse
 
@@ -59,7 +60,7 @@ class SavedBusinessSerializer(
     serializers.ModelSerializer
 ):
 
-    business = SavedBusinessDetailsSerializer(
+    business = PublicBusinessSerializer(
         read_only=True
     )
 

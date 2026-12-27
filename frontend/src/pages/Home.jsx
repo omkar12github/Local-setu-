@@ -1,3 +1,4 @@
+import BusinessSkeleton from "../components/BusinessSkeleton.jsx";
 import SearchHistory from "../components/SearchHistory.jsx";
 import AdvancedSearch from "../components/AdvancedSearch.jsx";
 import React, { useState } from "react";
@@ -318,7 +319,7 @@ export default function Home({
             resultCount={count}
           />
         )}
-        {loading ? <p role="status">Loading businesses…</p> :
+        {loading ? <BusinessSkeleton count={6} /> :
           error ? <div role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
           <ListingResults
             district={district}

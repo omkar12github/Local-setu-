@@ -1,3 +1,4 @@
+import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import {districts as areas} from "../state/districts.js";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -38,6 +39,19 @@ export default function AddBusiness({ district }) {
       town: form.get("town").trim(),
       pincode: form.get("pincode").trim(),
       phone: form.get("phone").trim(),
+
+      show_public_phone:
+        form.get("show_public_phone") === "on",
+
+      whatsapp_number:
+        String(form.get("whatsapp_number") || "").trim(),
+
+      show_public_whatsapp:
+        form.get("show_public_whatsapp") === "on",
+
+      show_public_address:
+        form.get("show_public_address") === "on",
+
       email: form.get("email").trim(),
       address: form.get("address").trim(),
       description: form.get("description").trim(),
@@ -382,7 +396,7 @@ export default function AddBusiness({ district }) {
                     <div className="form-group">
 
                       <label htmlFor="business-phone">
-                        Public Business Phone *
+                        Business Phone *
                       </label>
 
                       <input
@@ -452,12 +466,14 @@ export default function AddBusiness({ district }) {
                   </div>
 
 
+                  <BusinessContactSettings />
+
                   {/* BUSINESS ADDRESS */}
 
                   <div className="form-group">
 
                     <label htmlFor="business-address">
-                      Public Business Address *
+                      Business Address *
                     </label>
 
                     <textarea
