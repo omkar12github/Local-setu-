@@ -1,3 +1,7 @@
+import JobRecommendations from "../../components/jobs/JobRecommendations";
+import { rememberSearch } from "../../services/jobHistory";
+import { useAuth as useHistoryAuth } from "../../context/AuthContext.jsx";
+
 import {districts as areas} from "../../state/districts.js";
 import {
   useEffect,
@@ -14,6 +18,8 @@ import JobCard from "../../components/jobs/JobCard";
 
 import "../../styles/jobs.css";
 import "../../styles/jobDetails.css";
+import "../../styles/premiumJobs.css";
+import "../../styles/premiumJobStates.css";
 
 
 // ==========================================
@@ -76,6 +82,11 @@ function StatCard({ icon, label, value }) {
 // ==========================================
 
 export default function JobsHome() {
+
+  const {
+    user: historyUser,
+    loading: historyLoading
+  } = useHistoryAuth();
 
   // ========================================
   // PAGE DATA
@@ -306,6 +317,14 @@ export default function JobsHome() {
 
   function handleSearch(event) {
 
+    if (!historyLoading) {
+      rememberSearch(historyUser?.id, {
+        search: search.trim(),
+        district,
+        category: filters.category,
+      });
+    }
+
     event.preventDefault();
 
     setPage(1);
@@ -489,9 +508,9 @@ export default function JobsHome() {
 
             <h1>
 
-              Local opportunities.
+              Find Your Next Job
 
-              <span> New possibilities.</span>
+              <span> In Jharkhand.</span>
 
             </h1>
 
@@ -711,6 +730,9 @@ export default function JobsHome() {
         </div>
 
       </section>
+
+      <JobRecommendations />
+
 
 
       <div className="ls-jobs-container">

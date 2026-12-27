@@ -1,0 +1,277 @@
+/* LOCALSETU PHASE 10 - APPLICATION DASHBOARD */
+
+.ls-application-premium {
+    background: #f5f8f7;
+    min-height: 100vh;
+}
+
+.ls-application-premium .ls-job-inner-hero {
+    padding: 55px 0 65px;
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            #21765d,
+            transparent 50%
+        ),
+        linear-gradient(
+            120deg,
+            #062c24,
+            #084b39,
+            #11684e
+        );
+}
+
+.ls-application-premium .ls-job-inner-hero h1 {
+    color: #ffffff;
+    font-size: clamp(34px,4vw,54px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 15px 0;
+    line-height: 1.15;
+}
+
+.ls-application-premium .ls-jobs-eyebrow {
+    color: #f4cd79;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    font-size: 12px;
+}
+
+.ls-application-description {
+    color: #d7ece4;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.ls-application-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.ls-application-primary,
+.ls-application-secondary,
+.ls-application-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    min-height: 48px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.ls-application-primary {
+    background: #f5c76b;
+    color: #143b2e;
+    border: 1px solid #f5c76b;
+}
+
+.ls-application-primary:hover {
+    background: #ffda8c;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.ls-application-secondary {
+    background: rgba(255,255,255,.08);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.38);
+}
+
+.ls-application-secondary:hover {
+    background: rgba(255,255,255,.18);
+}
+
+.ls-application-content {
+    padding-top: 35px;
+    padding-bottom: 80px;
+}
+
+.ls-application-account {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 55px 25px;
+    border: 1px solid #dce9e3;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(15,65,46,.05);
+}
+
+.ls-application-icon {
+    width: 78px;
+    height: 78px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    background: #e5f5eb;
+    color: #08734f;
+}
+
+.ls-application-account h2 {
+    color: #103c2f;
+    font-size: 26px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.ls-application-account p {
+    color: #577267;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.ls-application-login {
+    background: linear-gradient(
+        120deg,
+        #075c46,
+        #11805b
+    );
+    color: #ffffff;
+}
+
+.ls-application-premium .ls-ej-panel {
+    background: #ffffff;
+    padding: 26px;
+    border: 1px solid #dce9e3;
+    border-radius: 22px;
+    box-shadow: 0 6px 25px rgba(15,65,46,.05);
+    min-width: 0;
+}
+
+.ls-application-premium .ls-ej-panel h3 {
+    color: #123e30;
+    font-weight: 750;
+    font-size: 21px;
+    letter-spacing: -.4px;
+}
+
+.ls-application-premium .ls-ej-field select {
+    width: 100%;
+    max-width: 360px;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #f6faf8;
+    border: 1px solid #d1e5da;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #174b39;
+}
+
+.ls-application-premium .ls-ej-field select:focus {
+    outline: 3px solid rgba(17,128,92,.15);
+    border-color: #11805c;
+}
+
+.ls-application-premium .ls-ej-table-wrapper {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.ls-application-premium .ls-ej-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 760px;
+}
+
+.ls-application-premium .ls-ej-table th {
+    background: #edf6f0;
+    color: #245842;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    padding: 18px 16px;
+    text-align: left;
+}
+
+.ls-application-premium .ls-ej-table td {
+    padding: 20px 16px;
+    font-size: 14px;
+    color: #304d40;
+    border-bottom: 1px solid #e8efeb;
+    vertical-align: middle;
+}
+
+.ls-application-premium .ls-ej-table tbody tr:hover {
+    background: #f6fbf8;
+}
+
+.ls-application-premium .ls-ej-secondary {
+    background: #edf7f1;
+    border: 1px solid #c6e3d3;
+    border-radius: 10px;
+    color: #075c46;
+    padding: 11px 16px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-application-premium .ls-ej-secondary:hover {
+    background: #075c46;
+    color: #ffffff;
+}
+
+.ls-application-premium .ls-ej-success {
+    background: #eaf8ef;
+    color: #116748;
+    border: 1px solid #c6e9d3;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.ls-application-premium .ls-ej-error {
+    background: #fff0f0;
+    color: #ad3434;
+    border: 1px solid #f4cece;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+@media (max-width: 768px) {
+
+    .ls-application-premium .ls-job-inner-hero {
+        padding: 40px 0;
+    }
+
+    .ls-application-description {
+        font-size: 15px;
+    }
+
+    .ls-application-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .ls-application-primary,
+    .ls-application-secondary {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .ls-application-premium .ls-ej-panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .ls-application-content {
+        padding-top: 20px;
+    }
+
+    .ls-application-account {
+        padding: 35px 18px;
+    }
+
+    .ls-application-premium .ls-ej-field select {
+        max-width: 100%;
+    }
+}

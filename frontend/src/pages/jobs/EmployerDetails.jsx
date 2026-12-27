@@ -1,3 +1,7 @@
+import EmployerActions, {
+  employerInitials,
+} from "../../components/jobs/EmployerActions";
+
 import { useCallback } from "react";
 
 import {
@@ -21,6 +25,9 @@ import {
 
 import "../../styles/jobs.css";
 import "../../styles/jobDetails.css";
+import "../../styles/premiumJobs.css";
+import "../../styles/premiumEmployer.css";
+import "../../styles/premiumJobStates.css";
 
 
 const PAGE_SIZE = 12;
@@ -30,6 +37,30 @@ export default function EmployerDetails() {
   const { employerId } = useParams();
 
   const [params, setParams] = useSearchParams();
+
+  const sortOptions = [
+    "newest",
+    "oldest",
+    "salary_high",
+    "salary_low",
+    "deadline",
+    "title_asc",
+  ];
+
+  const requestedSort = params.get("sort");
+
+  const jobSort = sortOptions.includes(requestedSort)
+    ? requestedSort
+    : "newest";
+
+  function changeJobSort(event) {
+    const next = new URLSearchParams(params);
+
+    next.set("sort", event.target.value);
+    next.delete("page");
+
+    setParams(next);
+  }
 
   const rawPage = Number(params.get("page") || 1);
 
@@ -61,10 +92,10 @@ export default function EmployerDetails() {
       jobsApi.getEmployerJobs(employerId, {
         page,
         pageSize: PAGE_SIZE,
-        sort: "newest",
+        sort: jobSort,
         signal,
       }),
-    [employerId, page]
+    [employerId, page, jobSort]
   );
 
   const jobsState = useJobData(loadJobs);
@@ -99,7 +130,7 @@ export default function EmployerDetails() {
     (employer && String(employer.id) !== employerId)
   ) {
     return (
-      <main className="ls-jobs-page">
+      <main className="ls-jobs-page ls-employer-premium">
         <div className="ls-jobs-container ls-job-inner-content">
           <JobLoading count={2} />
         </div>
@@ -110,7 +141,7 @@ export default function EmployerDetails() {
 
   if (employerState.error || !employer) {
     return (
-      <main className="ls-jobs-page">
+      <main className="ls-jobs-page ls-employer-premium">
         <div className="ls-jobs-container ls-job-inner-content">
 
           <JobError
@@ -135,7 +166,7 @@ export default function EmployerDetails() {
 
 
   return (
-    <main className="ls-jobs-page">
+    <main className="ls-jobs-page ls-employer-premium">
 
       <section className="ls-job-inner-hero">
         <div className="ls-jobs-container">
@@ -150,13 +181,11 @@ export default function EmployerDetails() {
 
           <div className="ls-job-employer-hero">
 
-            <div className="ls-job-employer-symbol">
-              🏢
-            </div>
+            <div className="ls-job-employer-symbol">{employerInitials(employer.business_name)}</div>
 
             <div>
               <span className="ls-jobs-eyebrow">
-                LOCAL EMPLOYER DIRECTORY
+                EMPLOYER PROFILE
               </span>
 
               <h1>{employer.business_name}</h1>
@@ -180,7 +209,7 @@ export default function EmployerDetails() {
 
           <section className="ls-job-detail-panel">
 
-            <h2>About the employer</h2>
+            <h2>About the Company</h2>
 
             <p className="ls-job-detail-description">
               {employer.company_overview ||
@@ -230,7 +259,7 @@ export default function EmployerDetails() {
           <aside className="ls-job-detail-panel">
 
             <span className="ls-jobs-kicker">
-              EMPLOYER STATISTICS
+              CAREER OPPORTUNITIES
             </span>
 
             <div className="ls-job-employer-count">
@@ -238,6 +267,11 @@ export default function EmployerDetails() {
             </div>
 
             <h3>Published listings</h3>
+
+            <EmployerActions
+              employer={employer}
+              count={employerState.data?.open_job_count}
+            />
 
             <p className="ls-job-muted">
               Currently available records in
@@ -249,7 +283,49 @@ export default function EmployerDetails() {
         </div>
 
 
-        <section className="ls-jobs-section">
+        <section
+          className="ls-jobs-section"
+          id="employer-vacancies"
+          tabIndex={-1}
+        >
+
+          <div className="ls-employer-sort">
+
+            <label htmlFor="employer-job-sort">
+              Sort opportunities
+            </label>
+
+            <select
+              id="employer-job-sort"
+              value={jobSort}
+              onChange={changeJobSort}
+            >
+              <option value="newest">
+                Newest First
+              </option>
+
+              <option value="oldest">
+                Oldest First
+              </option>
+
+              <option value="salary_high">
+                Salary: High to Low
+              </option>
+
+              <option value="salary_low">
+                Salary: Low to High
+              </option>
+
+              <option value="deadline">
+                Application Deadline
+              </option>
+
+              <option value="title_asc">
+                Job Title: A to Z
+              </option>
+            </select>
+
+          </div>
 
           <div className="ls-jobs-section-heading">
             <div>
@@ -257,7 +333,7 @@ export default function EmployerDetails() {
                 COMPANY LISTINGS
               </span>
 
-              <h2>Published vacancies</h2>
+              <h2>Current Job Opportunities</h2>
 
               <p>
                 {jobsState.loading

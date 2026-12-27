@@ -1,0 +1,311 @@
+/* LOCALSETU PHASE 10 - PREMIUM UI STATES */
+
+/* LOADING SKELETONS */
+
+.ls-jobs-page .ls-job-card-skeleton {
+    position: relative;
+    overflow: hidden;
+    min-height: 375px;
+    border: 1px solid #e0ebe5;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(#e6efea 0 0)
+            24px 25px / 54px 54px,
+
+        linear-gradient(#e6efea 0 0)
+            95px 30px / 42% 14px,
+
+        linear-gradient(#edf3ef 0 0)
+            95px 55px / 30% 12px,
+
+        linear-gradient(#e5eee9 0 0)
+            24px 105px / 75% 22px,
+
+        linear-gradient(#edf3ef 0 0)
+            24px 145px / 55% 14px,
+
+        linear-gradient(#e6efea 0 0)
+            24px 182px / 28% 28px,
+
+        linear-gradient(#e6efea 0 0)
+            55% 182px / 24% 28px,
+
+        linear-gradient(#edf4ef 0 0)
+            center 233px / 86% 65px,
+
+        linear-gradient(#e1eee7 0 0)
+            center 320px / 86% 36px,
+
+        #ffffff;
+
+    background-repeat: no-repeat;
+    animation: none;
+    box-shadow: 0 5px 22px rgba(15,65,46,.04);
+}
+
+.ls-jobs-page .ls-job-card-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        105deg,
+        transparent 25%,
+        rgba(255,255,255,.8) 50%,
+        transparent 75%
+    );
+
+    transform: translateX(-100%);
+    animation: ls-premium-shimmer 1.6s infinite;
+}
+
+@keyframes ls-premium-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* CATEGORY LOADING */
+
+.ls-jobs-page .ls-job-category-skeleton {
+    border-radius: 20px;
+    min-height: 155px;
+    border: 1px solid #e1ece5;
+}
+
+/* EMPTY STATES */
+
+.ls-jobs-page .ls-job-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #f5faf7
+    );
+
+    padding: 60px 28px;
+    border: 1px solid #d9e9e0;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 8px 28px rgba(15,65,46,.04);
+}
+
+.ls-jobs-page .ls-job-empty-icon {
+    width: 86px;
+    height: 86px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    border-radius: 26px;
+
+    background: linear-gradient(
+        135deg,
+        #e5f5eb,
+        #d5ecdf
+    );
+
+    border: 1px solid #cfe8da;
+    font-size: 36px;
+}
+
+.ls-jobs-page .ls-job-empty h3 {
+    font-size: 24px;
+    font-weight: 750;
+    color: #103c2f;
+    letter-spacing: -.5px;
+    margin: 0 0 12px;
+}
+
+.ls-jobs-page .ls-job-empty p {
+    max-width: 460px;
+    color: #526c62;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+    overflow-wrap: anywhere;
+}
+
+/* ERROR STATES */
+
+.ls-jobs-page .ls-job-empty[role="alert"] {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff7f5
+    );
+    border-color: #f0d7d1;
+}
+
+.ls-jobs-page .ls-job-empty[role="alert"]
+.ls-job-empty-icon {
+    background: #ffede8;
+    color: #b33c2d;
+    border-color: #f6d2ca;
+}
+
+.ls-jobs-page .ls-job-empty[role="alert"] h3 {
+    color: #983528;
+}
+
+.ls-jobs-page .ls-job-error {
+    background: #fff4f1;
+    border: 1px solid #f0d5cf;
+    border-radius: 16px;
+    padding: 20px;
+    color: #a03c30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* RETRY AND ACTION BUTTONS */
+
+.ls-jobs-page .ls-job-empty .ls-jobs-primary-button,
+.ls-jobs-page .ls-job-error button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 13px 26px;
+
+    background: linear-gradient(
+        120deg,
+        #075c46,
+        #11805b
+    );
+
+    color: #ffffff;
+    border: 0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-jobs-page .ls-job-empty
+.ls-jobs-primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(7,92,70,.22);
+}
+
+/* PAGINATION */
+
+.ls-jobs-page .ls-job-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e0ebe5;
+    border-radius: 16px;
+}
+
+.ls-jobs-page .ls-job-pagination button {
+    min-height: 44px;
+    padding: 10px 18px;
+    background: #edf7f1;
+    border: 1px solid #c6e3d3;
+    border-radius: 12px;
+    color: #075c46;
+    font-family: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.ls-jobs-page .ls-job-pagination
+button:not(:disabled):hover {
+    background: #075c46;
+    color: #ffffff;
+}
+
+.ls-jobs-page button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* ACCESSIBILITY */
+
+.ls-jobs-page button:focus-visible,
+.ls-jobs-page a:focus-visible,
+.ls-jobs-page input:focus-visible,
+.ls-jobs-page select:focus-visible,
+.ls-career-navigation a:focus-visible {
+    outline: 3px solid #c7932c;
+    outline-offset: 4px;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+
+    .ls-jobs-page .ls-job-empty {
+        padding: 38px 18px;
+        border-radius: 18px;
+    }
+
+    .ls-jobs-page .ls-job-empty-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 30px;
+        border-radius: 20px;
+    }
+
+    .ls-jobs-page .ls-job-empty h3 {
+        font-size: 21px;
+    }
+
+    .ls-jobs-page .ls-job-empty p {
+        font-size: 14px;
+    }
+
+    .ls-jobs-page .ls-job-error {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ls-jobs-page .ls-job-error button {
+        width: 100%;
+    }
+
+    .ls-jobs-page .ls-job-pagination {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .ls-jobs-page .ls-job-pagination button {
+        font-size: 13px;
+        padding: 10px 13px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ls-jobs-page *,
+    .ls-jobs-page *::before,
+    .ls-jobs-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .ls-jobs-page .ls-job-card:hover,
+    .ls-jobs-page .ls-quick-chip:hover {
+        transform: none;
+    }
+}

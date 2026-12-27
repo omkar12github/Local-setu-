@@ -42,6 +42,9 @@ import ShopListings from "./pages/shopping/ShopListings.jsx";
 // JOBS & EMPLOYMENT PAGES
 // ==========================================
 
+import JobsLayout from "./pages/jobs/JobsLayout.jsx";
+import MyApplicationsPage from "./pages/jobs/MyApplicationsPage.jsx";
+import SavedJobsPage from "./pages/jobs/SavedJobsPage.jsx";
 import JobsHome from "./pages/jobs/JobsHome.jsx";
 import JobListings from "./pages/jobs/JobListings.jsx";
 import JobDetails from "./pages/jobs/JobDetails.jsx";
@@ -596,7 +599,14 @@ export default function App() {
               JOBS & EMPLOYMENT HOMEPAGE
         ================================== */}
 
-        <Route
+        <Route element={<JobsLayout />}>
+
+          <Route
+            path="/jobs/applications"
+            element={<MyApplicationsPage />}
+          />
+
+          <Route
           path="/jobs"
           element={<JobsHome />}
         />
@@ -650,6 +660,13 @@ export default function App() {
               key={location.pathname}
             />
           }
+        />
+
+        </Route>
+
+        <Route
+          path="/jobs/saved"
+          element={<SavedJobsPage />}
         />
 
 

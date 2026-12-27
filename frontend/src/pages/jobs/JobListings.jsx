@@ -1,3 +1,7 @@
+import { rememberSearch } from "../../services/jobHistory";
+import { useAuth as useHistoryAuth } from "../../context/AuthContext.jsx";
+
+import JobQuickFilters from "../../components/jobs/JobQuickFilters";
 import { useCallback } from "react";
 
 import {
@@ -25,6 +29,8 @@ import {
 
 import "../../styles/jobs.css";
 import "../../styles/jobDetails.css";
+import "../../styles/premiumJobs.css";
+import "../../styles/premiumJobStates.css";
 
 
 const PAGE_SIZE = 12;
@@ -43,6 +49,11 @@ function readFilters(params) {
 
 
 export default function JobListings() {
+
+  const {
+    user: historyUser,
+    loading: historyLoading
+  } = useHistoryAuth();
   const [params, setParams] = useSearchParams();
 
   const query = params.toString();
@@ -107,6 +118,10 @@ export default function JobListings() {
   // ========================================
 
   function updateFilters(values) {
+
+    if (!historyLoading) {
+      rememberSearch(historyUser?.id, values);
+    }
     const next = new URLSearchParams();
 
     Object.entries(DEFAULT_JOB_FILTERS).forEach(
@@ -208,6 +223,12 @@ export default function JobListings() {
           {/* MAIN LISTINGS */}
 
           <section className="ls-job-directory-main">
+
+            <JobQuickFilters
+              filters={filters}
+              onChange={updateFilters}
+              onReset={resetFilters}
+            />
 
             <div className="ls-job-results-toolbar">
 

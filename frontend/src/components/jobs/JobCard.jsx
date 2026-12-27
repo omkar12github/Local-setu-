@@ -1,3 +1,5 @@
+import SaveJobButton from "./SaveJobButton";
+import JobHighlights from "./JobHighlights";
 import { Link } from "react-router-dom";
 
 
@@ -279,6 +281,10 @@ export default function JobCard({ job }) {
                   DEADLINE AND STATUS
       ================================== */}
 
+      <JobHighlights job={job} />
+
+      <SaveJobButton jobId={job.id} />
+
       <div className="ls-job-card-footer">
 
         <span>
@@ -308,7 +314,7 @@ export default function JobCard({ job }) {
           className="ls-job-card-link"
         >
 
-          View Listing Details →
+          View Job Details →
 
         </Link>
 

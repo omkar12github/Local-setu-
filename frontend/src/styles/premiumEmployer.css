@@ -1,0 +1,257 @@
+/* LOCALSETU PHASE 10 - PREMIUM EMPLOYER */
+
+.ls-employer-premium {
+    background: #f5f8f7;
+}
+
+.ls-employer-premium .ls-job-inner-hero {
+    padding: 48px 0 65px;
+    background:
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(68,166,128,.38),
+            transparent 40%
+        ),
+        linear-gradient(
+            120deg,
+            #062c24,
+            #0a503d,
+            #126c50
+        );
+}
+
+.ls-employer-premium .ls-job-employer-hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 28px;
+}
+
+.ls-employer-premium .ls-job-employer-symbol {
+    display: grid;
+    place-items: center;
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #e2f4e9
+    );
+    color: #075c46;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    border: 3px solid rgba(255,255,255,.5);
+    box-shadow: 0 14px 35px rgba(0,0,0,.17);
+}
+
+.ls-employer-premium .ls-job-employer-hero h1 {
+    font-size: clamp(32px,4vw,52px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    margin: 10px 0;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.ls-employer-premium .ls-job-employer-hero p {
+    color: #d7ede3;
+    font-size: 16px;
+}
+
+.ls-employer-premium .ls-jobs-eyebrow {
+    color: #f6cf7e;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ls-employer-premium .ls-job-detail-panel {
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #dce9e3;
+    padding: 28px;
+    box-shadow: 0 8px 32px rgba(14,66,46,.05);
+}
+
+.ls-employer-premium .ls-job-detail-panel h2 {
+    font-size: 24px;
+    font-weight: 750;
+    color: #103c2f;
+    margin-bottom: 18px;
+}
+
+.ls-employer-premium .ls-job-detail-description {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #526c62;
+    overflow-wrap: anywhere;
+}
+
+.ls-employer-premium .ls-job-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.ls-employer-premium .ls-job-detail-item {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #deece4;
+    background: linear-gradient(
+        135deg,
+        #f1f8f4,
+        #fbfdfc
+    );
+    transition: border-color .2s ease;
+}
+
+.ls-employer-premium .ls-job-detail-item:hover {
+    border-color: #72b297;
+}
+
+.ls-employer-premium .ls-job-detail-item span {
+    display: block;
+    color: #567568;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.ls-employer-premium .ls-job-detail-item strong {
+    color: #103c2f;
+    font-size: 16px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.ls-employer-premium .ls-job-employer-count {
+    font-size: 64px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #087453;
+    margin: 20px 0 12px;
+}
+
+.ls-company-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ls-company-primary,
+.ls-company-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 14px 20px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-company-primary {
+    background: linear-gradient(
+        115deg,
+        #075c46,
+        #11805b
+    );
+    border: 1px solid #075c46;
+    color: #ffffff;
+}
+
+.ls-company-primary:hover {
+    box-shadow: 0 8px 20px rgba(7,92,70,.23);
+}
+
+.ls-company-secondary {
+    background: #f3f9f6;
+    border: 1px solid #badacb;
+    color: #075c46;
+}
+
+.ls-company-secondary:hover {
+    background: #e1f3e9;
+}
+
+.ls-company-message {
+    color: #126848;
+    background: #eef8f2;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ls-employer-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #dce9e3;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+
+.ls-employer-sort label {
+    font-size: 15px;
+    color: #174b39;
+    font-weight: 700;
+}
+
+.ls-employer-sort select {
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #f6faf8;
+    color: #174b39;
+    border-radius: 10px;
+    border: 1px solid #d1e5da;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#employer-vacancies {
+    scroll-margin-top: 110px;
+}
+
+@media (max-width: 768px) {
+    .ls-employer-premium .ls-job-employer-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .ls-employer-premium .ls-job-employer-symbol {
+        width: 85px;
+        height: 85px;
+        font-size: 30px;
+        border-radius: 20px;
+    }
+
+    .ls-employer-premium .ls-job-detail-panel {
+        padding: 18px;
+    }
+
+    .ls-employer-premium .ls-job-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ls-employer-sort select {
+        width: 100%;
+    }
+
+    .ls-employer-premium .ls-job-employer-count {
+        font-size: 48px;
+    }
+}

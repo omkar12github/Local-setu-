@@ -1,0 +1,138 @@
+/* LOCALSETU PHASE 10 - SAVED JOBS */
+
+.ls-save-job-wrapper {
+    width: 100%;
+    margin: 16px 0;
+}
+
+.ls-save-job-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    box-sizing: border-box;
+    background: #ffffff;
+    color: #075c46;
+    border: 1px solid #bcdacb;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-save-job-button:hover {
+    background: #edf8f2;
+    border-color: #087653;
+    box-shadow: 0 5px 15px rgba(7,92,70,.08);
+}
+
+.ls-save-job-button.saved {
+    background: #e6f6ed;
+    color: #08734f;
+    border-color: #97cfb3;
+}
+
+.ls-save-job-button.saved:hover {
+    background: #fff1ef;
+    border-color: #efbbb5;
+    color: #b33b30;
+}
+
+.ls-save-job-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.ls-save-job-button:focus-visible {
+    outline: 3px solid #d5a94c;
+    outline-offset: 3px;
+}
+
+.ls-save-job-error {
+    margin: 8px 0;
+    padding: 10px;
+    background: #fff0ef;
+    color: #af352c;
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ls-career-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #ffffff;
+    padding: 15px 5%;
+    border-bottom: 1px solid #e0ebe5;
+}
+
+.ls-career-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    color: #174b39;
+    transition: all .2s ease;
+}
+
+.ls-career-navigation a:hover {
+    background: #eaf5ef;
+}
+
+.ls-career-navigation a.active {
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #075c46,
+        #12805b
+    );
+    box-shadow: 0 5px 16px rgba(7,92,70,.16);
+}
+
+.ls-saved-career-content {
+    padding-top: 35px;
+    padding-bottom: 70px;
+}
+
+.ls-saved-career-content .ls-ej-panel {
+    background: #ffffff;
+    border-radius: 20px;
+    border: 1px solid #dce9e3;
+    padding: 24px;
+    box-shadow: 0 8px 28px rgba(15,65,46,.05);
+}
+
+@media (max-width: 600px) {
+    .ls-career-navigation {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .ls-career-navigation a {
+        font-size: 13px;
+        padding: 12px 6px;
+    }
+
+    .ls-saved-career-content {
+        padding-top: 20px;
+    }
+
+    .ls-saved-career-content .ls-ej-panel {
+        padding: 16px;
+    }
+}

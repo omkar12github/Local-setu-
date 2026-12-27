@@ -1,3 +1,9 @@
+import { useEffect as useHistoryEffect } from "react";
+import { useAuth as useHistoryAuth } from "../../context/AuthContext.jsx";
+import { rememberJob } from "../../services/jobHistory";
+
+import SaveJobButton from "../../components/jobs/SaveJobButton";
+import JobHighlights from "../../components/jobs/JobHighlights";
 import { useCallback } from "react";
 
 import {
@@ -38,8 +44,10 @@ import ReportJobForm from "../../components/jobs/ReportJobForm";
 
 import "../../styles/jobs.css";
 import "../../styles/jobDetails.css";
+import "../../styles/premiumJobs.css";
 import "../../styles/employerDashboard.css";
 import "../../styles/jobSeekerDashboard.css";
+import "../../styles/premiumJobStates.css";
 
 
 // ==========================================
@@ -120,6 +128,28 @@ export default function JobDetails() {
   const employer = data?.employer;
 
   const relatedJobs = data?.related_jobs || [];
+
+  const {
+    user: historyUser,
+    loading: historyLoading
+  } = useHistoryAuth();
+
+  useHistoryEffect(() => {
+
+    if (
+      !historyLoading &&
+      job?.id &&
+      String(job.id) === String(jobId)
+    ) {
+      rememberJob(historyUser?.id, job);
+    }
+
+  }, [
+    job,
+    jobId,
+    historyUser?.id,
+    historyLoading
+  ]);
 
 
   // ========================================
@@ -452,6 +482,20 @@ export default function JobDetails() {
 
               </p>
 
+
+              <JobHighlights
+                job={job}
+                detailed={true}
+              />
+
+              <SaveJobButton jobId={job.id} />
+
+              <Link
+                to="/jobs/applications"
+                className="ls-job-secondary-button"
+              >
+                Track My Applications
+              </Link>
 
               {/* APPLICATION AVAILABILITY */}
 

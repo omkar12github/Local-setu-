@@ -1,0 +1,527 @@
+/* LOCALSETU PHASE 10 - PREMIUM JOBS */
+
+.ls-jobs-page {
+    --career-green: #075c46;
+    --career-dark: #062f27;
+    --career-gold: #f5c76b;
+    --career-border: #dce9e3;
+    background: #f5f8f7;
+}
+
+.ls-jobs-page .ls-jobs-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 80px 0;
+    background:
+        radial-gradient(
+            ellipse at 85% 15%,
+            #21765d 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            120deg,
+            #062c24 0%,
+            #084b39 60%,
+            #11684e 100%
+        );
+}
+
+.ls-jobs-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(
+            rgba(255,255,255,.14) 1px,
+            transparent 1px
+        );
+    background-size: 26px 26px;
+    opacity: .45;
+}
+
+.ls-jobs-page .ls-jobs-hero h1 {
+    font-size: clamp(38px, 5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 20px 0;
+}
+
+.ls-jobs-page .ls-jobs-hero h1 span {
+    display: block;
+    color: #f5c76b;
+}
+
+.ls-jobs-page .ls-jobs-hero-description {
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 620px;
+    color: #d7ece4;
+}
+
+.ls-jobs-page .ls-jobs-hero-panel {
+    border-radius: 26px;
+    box-shadow: 0 24px 65px rgba(0,0,0,.17);
+    border: 1px solid rgba(255,255,255,.25);
+}
+
+.ls-jobs-page .ls-job-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #dce9e3;
+    border-radius: 22px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(15,65,46,.05);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.ls-jobs-page .ls-job-card:hover {
+    transform: translateY(-5px);
+    border-color: #78b69c;
+    box-shadow: 0 18px 38px rgba(15,65,46,.12);
+}
+
+.ls-jobs-page .ls-job-card-title {
+    color: #103c2f;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.ls-jobs-page .ls-job-card-location {
+    color: #526c62;
+    font-size: 14px;
+}
+
+.ls-jobs-page .ls-job-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ls-jobs-page .ls-job-card-tags span {
+    background: #edf7f2;
+    color: #176448;
+    border: 1px solid #d7ebe1;
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ls-jobs-page .ls-job-card-salary {
+    background: linear-gradient(
+        110deg,
+        #e9f6ef,
+        #f5faf7
+    );
+    border: 1px solid #dcece3;
+    border-radius: 14px;
+    padding: 16px;
+    color: #075c46;
+}
+
+.ls-jobs-page .ls-job-card-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    background: linear-gradient(
+        110deg,
+        #075c46,
+        #11805c
+    );
+    border-radius: 12px;
+    color: white;
+    font-weight: 650;
+    text-decoration: none;
+    transition: box-shadow .2s ease;
+}
+
+.ls-jobs-page .ls-job-card-link:hover {
+    box-shadow: 0 8px 20px rgba(7,92,70,.23);
+    color: white;
+}
+
+.ls-jobs-page .ls-job-inner-hero {
+    background: linear-gradient(
+        120deg,
+        #062f27,
+        #11684e
+    );
+    padding: 55px 0;
+}
+
+.ls-jobs-page .ls-job-detail-panel {
+    border-radius: 22px;
+    border: 1px solid #dce9e3;
+    box-shadow: 0 8px 28px rgba(15,65,46,.05);
+}
+
+.ls-jobs-page .ls-job-filter-sidebar {
+    border-radius: 18px;
+}
+
+.ls-jobs-page input:focus,
+.ls-jobs-page select:focus {
+    outline: 3px solid rgba(17,128,92,.18);
+    border-color: #11805c;
+}
+
+@media (max-width: 768px) {
+    .ls-jobs-page .ls-jobs-hero {
+        padding: 45px 0;
+    }
+
+    .ls-jobs-page .ls-jobs-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1px;
+    }
+
+    .ls-jobs-page .ls-jobs-hero-description {
+        font-size: 15px;
+    }
+
+    .ls-jobs-page .ls-job-card {
+        padding: 18px;
+        border-radius: 17px;
+    }
+
+    .ls-jobs-page .ls-job-card-title {
+        font-size: 18px;
+    }
+
+    .ls-jobs-page .ls-job-inner-hero {
+        padding: 35px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ls-jobs-page .ls-job-card {
+        transition: none;
+    }
+
+    .ls-jobs-page .ls-job-card:hover {
+        transform: none;
+    }
+}
+/* PHASE 10 - ADVANCED QUICK FILTERS */
+
+.ls-quick-filter-panel {
+    background: #ffffff;
+    border: 1px solid #dce9e3;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 24px rgba(15,65,46,.05);
+}
+
+.ls-quick-filter-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.ls-quick-filter-eyebrow {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: #167353;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.ls-quick-filter-heading h3 {
+    margin: 0;
+    font-size: 21px;
+    color: #103c2f;
+    font-weight: 750;
+}
+
+.ls-quick-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.ls-quick-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    min-height: 44px;
+    background: #f7faf8;
+    color: #244b3c;
+    border: 1px solid #dce9e3;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-quick-chip:hover {
+    background: #e7f5ed;
+    border-color: #16835c;
+    transform: translateY(-2px);
+}
+
+.ls-quick-chip.active {
+    background: linear-gradient(
+        120deg,
+        #075c46,
+        #127a58
+    );
+    border-color: #075c46;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(7,92,70,.20);
+}
+
+.ls-quick-chip:focus-visible {
+    outline: 3px solid #d8a545;
+    outline-offset: 3px;
+}
+
+.ls-quick-clear {
+    background: #fff1ef;
+    border: 1px solid #f5d9d5;
+    color: #b13d32;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.ls-quick-clear:hover {
+    background: #ffe4df;
+}
+
+@media (max-width: 600px) {
+    .ls-quick-filter-panel {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .ls-quick-filter-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .ls-quick-chip {
+        padding: 11px 6px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .ls-quick-filter-heading h3 {
+        font-size: 18px;
+    }
+}
+
+/* PHASE 10 - PREMIUM JOB DETAILS */
+
+.ls-career-highlights {
+    margin: 18px 0;
+}
+
+.ls-career-highlight-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.ls-career-vacancy,
+.ls-career-deadline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 8px 13px;
+    border-radius: 50px;
+}
+
+.ls-career-vacancy {
+    color: #185bb0;
+    background: #edf5ff;
+    border: 1px solid #d7e7fc;
+}
+
+.ls-career-deadline {
+    color: #116748;
+    background: #e9f8ef;
+    border: 1px solid #caebd8;
+}
+
+.ls-career-deadline.urgent {
+    color: #9c5109;
+    background: #fff4de;
+    border-color: #f6dab0;
+}
+
+.ls-career-deadline.expired {
+    color: #b63232;
+    background: #fff0f0;
+    border-color: #f5d0d0;
+}
+
+.ls-career-share-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ls-career-share,
+.ls-career-copy {
+    min-height: 48px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ls-career-share {
+    background: linear-gradient(
+        120deg,
+        #075c46,
+        #13805b
+    );
+    color: #ffffff;
+    border: 1px solid #075c46;
+}
+
+.ls-career-share:hover {
+    box-shadow: 0 8px 20px rgba(7,92,70,.22);
+    transform: translateY(-2px);
+}
+
+.ls-career-copy {
+    background: #ffffff;
+    color: #075c46;
+    border: 1px solid #a9d2bf;
+}
+
+.ls-career-copy:hover {
+    background: #eaf7ef;
+}
+
+.ls-career-message {
+    margin-top: 12px;
+    padding: 12px;
+    background: #edf8f1;
+    color: #116748;
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.ls-jobs-page .ls-job-detail-salary {
+    font-size: clamp(24px, 3vw, 32px);
+    color: #075c46;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.ls-jobs-page .ls-job-detail-item {
+    background: #f6faf8;
+    border: 1px solid #e1ece6;
+    border-radius: 15px;
+    padding: 18px;
+}
+
+.ls-jobs-page .ls-job-detail-panel {
+    background: #ffffff;
+    padding: 28px;
+}
+
+.ls-jobs-page .ls-job-detail-panel h2 {
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.ls-jobs-page .ls-job-employer-symbol {
+    background: linear-gradient(
+        135deg,
+        #e8f6ed,
+        #d4eee0
+    );
+    color: #075c46;
+    border-radius: 18px;
+    border: 1px solid #cce5d6;
+}
+
+.ls-jobs-page .ls-job-secondary-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    border-radius: 12px;
+    background: #f0f8f4;
+    border: 1px solid #b8d9c8;
+    color: #075c46;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.ls-jobs-page .ls-job-secondary-button:hover {
+    background: #075c46;
+    color: #ffffff;
+}
+
+.ls-jobs-page .ls-job-card-category {
+    color: #08734f;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+.ls-jobs-page .ls-job-card-company p {
+    color: #526c62;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .ls-jobs-page .ls-job-detail-panel {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .ls-jobs-page .ls-job-detail-item {
+        padding: 14px;
+    }
+
+    .ls-career-share-panel {
+        gap: 8px;
+    }
+
+    .ls-career-highlight-row {
+        gap: 7px;
+    }
+
+    .ls-career-vacancy,
+    .ls-career-deadline {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+}
