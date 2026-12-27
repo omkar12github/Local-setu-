@@ -1,3 +1,4 @@
+import BusinessPhotoViewer from "./BusinessPhotoViewer.jsx";
 
 import { useState } from "react";
 
@@ -179,29 +180,11 @@ export default function BusinessPhotos({
 
       {/* GALLERY GRID */}
 
-      <div className="bi-gallery-grid">
-
-        {gallery.map((image) => (
-
-          <a
-            key={image.id}
-            href={image.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${businessName} photograph ${image.id}`}
-          >
-
-            <BusinessPhoto
-              key={image.url}
-              src={image.url}
-              alt={`${businessName} gallery photograph ${image.id}`}
-            />
-
-          </a>
-
-        ))}
-
-      </div>
+      <BusinessPhotoViewer
+        key={gallery.map(image => image.url).join("|")}
+        images={gallery}
+        businessName={businessName}
+      />
 
     </section>
 

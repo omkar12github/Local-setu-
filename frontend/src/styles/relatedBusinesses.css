@@ -1,0 +1,259 @@
+
+/* Phase 08.5 - Smart Business Recommendations */
+
+.ls-related-section {
+  margin: 42px 0;
+  padding: clamp(18px,3vw,32px);
+  border: 1px solid #dcece2;
+  border-radius: 27px;
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      #e1f5e9,
+      transparent 40%
+    ),
+    linear-gradient(145deg,#f5fbf7,#fff);
+}
+
+.ls-related-section .bd-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.ls-related-section .bd-section-heading h2 {
+  color: #0a4533;
+  font-size: clamp(23px,3vw,32px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+}
+
+.ls-related-section .bd-eyebrow {
+  color: #08764f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.ls-related-section .bd-related-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(min(100%,245px),1fr));
+  gap: 21px;
+}
+
+.ls-related-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid #dfece4;
+  background: white;
+  box-shadow: 0 10px 25px #063b2d09;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+
+  .ls-related-card:hover {
+    transform: perspective(1000px)
+      translateY(-6px) rotateX(1deg);
+    border-color: #aad6bd;
+    box-shadow: 0 19px 36px #063b2d17;
+  }
+
+  .ls-related-card:hover .ls-related-cover img {
+    transform: scale(1.07);
+  }
+}
+
+.ls-related-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #e6f5eb;
+  text-decoration: none;
+}
+
+.ls-related-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+
+.ls-related-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 15%,#fff,transparent 50%),
+    linear-gradient(145deg,#d8f3e4,#b6e4cc);
+}
+
+.ls-related-placeholder span {
+  font-size: 55px;
+  filter: drop-shadow(0 10px 10px #064c3425);
+}
+
+.ls-related-badge {
+  position: absolute;
+  left: 13px;
+  bottom: 13px;
+  padding: 7px 12px;
+  background: rgba(5,63,44,.92);
+  color: white;
+  border: 1px solid #ffffff45;
+  backdrop-filter: blur(8px);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ls-related-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 19px;
+}
+
+.ls-related-category {
+  align-self: flex-start;
+  padding: 6px 10px;
+  background: #fff4da;
+  color: #835510;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ls-related-body h3 {
+  margin: 13px 0 10px;
+  font-size: 19px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.ls-related-body h3 a {
+  color: #103e31;
+  text-decoration: none;
+}
+
+.ls-related-body h3 a:hover {
+  color: #087952;
+  text-decoration: underline;
+}
+
+.ls-related-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #557064;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.ls-related-location svg {
+  flex-shrink: 0;
+  color: #087952;
+}
+
+.ls-related-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: #52695e;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 8px 0 19px;
+}
+
+.ls-related-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  min-height: 46px;
+  padding: 13px 17px;
+  border-radius: 13px;
+  background: linear-gradient(135deg,#087952,#064b35);
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 14px #064b3518;
+}
+
+.ls-related-button:hover {
+  background: #05432f;
+}
+
+.ls-related-button svg {
+  transition: transform .2s ease;
+}
+
+.ls-related-button:hover svg {
+  transform: translateX(4px);
+}
+
+.ls-related-section a:focus-visible {
+  outline: 3px solid #d69d24;
+  outline-offset: 3px;
+}
+
+.ls-related-section .bd-empty {
+  padding: 35px 20px;
+  background: #fff;
+  border: 1px dashed #bedccc;
+  border-radius: 18px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+
+  .ls-related-section {
+    margin: 28px 0;
+    padding: 15px;
+    border-radius: 21px;
+  }
+
+  .ls-related-section .bd-related-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 17px;
+  }
+
+  .ls-related-body {
+    padding: 17px;
+  }
+
+  .ls-related-card {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ls-related-card,
+  .ls-related-cover img,
+  .ls-related-button svg {
+    transition: none;
+    transform: none !important;
+  }
+}

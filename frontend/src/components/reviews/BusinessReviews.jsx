@@ -17,6 +17,7 @@ import ReviewList from "./ReviewList.jsx";
 import ReportReviewModal from "./ReportReviewModal.jsx";
 
 import "../../styles/reviews.css";
+import "../../styles/premiumReviews.css";
 
 
 // ==========================================

@@ -1,5 +1,8 @@
 from django.urls import reverse
-from django.db.models import Avg, Count, Q
+from django.db.models import (
+    Avg, Count, Q, Case, When,
+    Value, IntegerField, F
+)
 
 from rest_framework import serializers, generics
 from rest_framework.permissions import AllowAny
@@ -314,10 +317,26 @@ class PublicBusinessDetailView(
             public_businesses()
             .filter(
                 district=business.district,
-                category=business.category
+                category=business.category,
             )
             .exclude(pk=business.pk)
-            .order_by("-created_at", "-id")[:4]
+            .annotate(
+                recommendation_priority=Case(
+                    When(
+                        town__iexact=business.town,
+                        then=Value(0),
+                    ),
+                    default=Value(1),
+                    output_field=IntegerField(),
+                )
+            )
+            .order_by(
+                "recommendation_priority",
+                F("average_rating").desc(nulls_last=True),
+                "-review_count",
+                "-created_at",
+                "-id",
+            )[:4]
         )
 
         return Response({

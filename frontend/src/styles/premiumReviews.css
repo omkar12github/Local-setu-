@@ -1,0 +1,559 @@
+
+/* LocalSetu Phase 08.4 - Premium Customer Reviews */
+
+.ls-business-reviews {
+  --review-green: #086044;
+  --review-dark: #093d2e;
+  --review-border: #dceae2;
+  --review-gold: #e9a315;
+  --review-muted: #587066;
+  margin-top: 38px;
+  margin-bottom: 35px;
+  color: var(--review-dark);
+  min-width: 0;
+}
+
+.ls-business-reviews * {
+  box-sizing: border-box;
+}
+
+/* Rating dashboard */
+
+.ls-business-reviews .ls-rating-summary {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(20px,3vw,34px);
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      #e6f7ed,
+      transparent 38%
+    ),
+    linear-gradient(145deg,#ffffff,#fbfefc);
+  border: 1px solid var(--review-border);
+  border-radius: 26px;
+  box-shadow:
+    0 5px 12px #053b2b05,
+    0 18px 40px #053b2b09;
+}
+
+.ls-business-reviews .ls-rating-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2eee6;
+}
+
+.ls-business-reviews .ls-rating-summary-header h2 {
+  color: var(--review-dark);
+  font-size: clamp(23px,3vw,31px);
+  font-weight: 800;
+  letter-spacing: -.7px;
+  margin: 6px 0;
+}
+
+.ls-business-reviews .ls-rating-eyebrow,
+.ls-business-reviews .ls-review-eyebrow {
+  color: #08734d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.ls-business-reviews .ls-rating-header-icon {
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+  height: 54px;
+  background: #fff3d4;
+  color: #b87700;
+  border-radius: 17px;
+  border: 1px solid #f4dfaa;
+}
+
+.ls-business-reviews .ls-rating-summary-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(185px, .85fr)
+    minmax(0, 1.65fr);
+  gap: 32px;
+  align-items: center;
+}
+
+/* Overall customer rating */
+
+.ls-business-reviews .ls-rating-overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  min-height: 215px;
+  padding: 25px 18px;
+  background: linear-gradient(145deg,#eaf8ef,#f7fcf9);
+  border: 1px solid #d6ecde;
+  border-radius: 22px;
+  box-shadow: inset 0 1px 2px #ffffff;
+}
+
+.ls-business-reviews .ls-rating-overview strong {
+  color: #07543a;
+}
+
+.ls-business-reviews .ls-rating-overview p {
+  color: #4c695b;
+  font-size: 14px;
+}
+
+/* Rating distribution */
+
+.ls-business-reviews .ls-rating-distribution {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.ls-business-reviews .ls-rating-row-label {
+  color: #183f31;
+  font-weight: 750;
+}
+
+.ls-business-reviews .ls-rating-small-star {
+  color: #e7a018;
+}
+
+.ls-business-reviews .ls-rating-track {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 12px;
+  overflow: hidden;
+  background: #e7efea;
+  border-radius: 30px;
+  box-shadow: inset 0 1px 3px #073b2c0c;
+}
+
+.ls-business-reviews .ls-rating-track .ls-rating-fill {
+  position: relative;
+  display: block;
+  top: auto;
+  left: auto;
+  height: 100%;
+  max-width: 100%;
+  background: linear-gradient(
+    90deg,
+    #087c52,
+    #29b779
+  );
+  border-radius: 30px;
+  transform-origin: left;
+  animation: lsRatingGrow .65s ease-out;
+  transition: width .4s ease;
+}
+
+@keyframes lsRatingGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.ls-business-reviews .ls-rating-percentage {
+  color: #164937;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.ls-business-reviews .ls-rating-distribution .ls-rating-count {
+  color: #63796e;
+  font-size: 12px;
+}
+
+.ls-business-reviews .ls-rating-summary-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 23px;
+  padding: 15px 17px;
+  border: 1px solid #d7ecdf;
+  border-radius: 14px;
+  background: #f0faf4;
+  color: #32634d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ls-business-reviews .ls-rating-summary-footer svg {
+  flex-shrink: 0;
+  color: #08764d;
+}
+
+/* First review invitation */
+
+.ls-business-reviews .ls-rating-summary .ls-rating-empty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px dashed #d9be78;
+  background: #fffaed;
+  border-radius: 17px;
+}
+
+.ls-business-reviews .ls-rating-empty-icon {
+  font-size: 40px;
+  color: #c88d16;
+}
+
+.ls-business-reviews .ls-rating-empty strong {
+  color: #72500f;
+  font-size: 16px;
+}
+
+.ls-business-reviews .ls-rating-empty p {
+  margin: 5px 0 0;
+  color: #786238;
+  line-height: 1.6;
+}
+
+/* Customer review cards */
+
+.ls-business-reviews .ls-review-card {
+  position: relative;
+  padding: clamp(19px,2.5vw,27px);
+  margin-bottom: 19px;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border: 1px solid var(--review-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px #063b2d07;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .ls-business-reviews .ls-review-card:hover {
+    transform: translateY(-3px);
+    border-color: #b6d9c7;
+    box-shadow: 0 15px 32px #063b2d13;
+  }
+}
+
+.ls-business-reviews .ls-review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ls-business-reviews .ls-review-author {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.ls-business-reviews .ls-review-avatar {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#0c8055,#064631);
+  color: white;
+  font-size: 18px;
+  font-weight: 750;
+  box-shadow: 0 6px 15px #07543c22;
+}
+
+.ls-business-reviews .ls-review-author-info {
+  min-width: 0;
+}
+
+.ls-business-reviews .ls-review-author-info strong {
+  color: #103e31;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.ls-business-reviews .ls-review-comment {
+  margin: 18px 0;
+  color: #385346;
+  line-height: 1.85;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Business owner response */
+
+.ls-business-reviews .ls-review-owner-reply {
+  position: relative;
+  margin-top: 18px;
+  padding: 19px 21px;
+  border: 1px solid #d5eadf;
+  border-left: 4px solid #118359;
+  background: linear-gradient(135deg,#edf9f2,#f8fcfa);
+  border-radius: 0 17px 17px 0;
+}
+
+.ls-business-reviews .ls-review-reply-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 10px;
+}
+
+.ls-business-reviews .ls-review-reply-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  background: #d6f0e1;
+  border-radius: 11px;
+  color: #086044;
+}
+
+.ls-business-reviews .ls-review-owner-reply p {
+  color: #315746;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* Review submission */
+
+.ls-business-reviews .ls-review-form {
+  padding: clamp(20px,3vw,32px);
+  margin: 25px 0;
+  background: #fff;
+  border: 1px solid #dceae2;
+  border-radius: 23px;
+  box-shadow: 0 12px 30px #063b2d09;
+}
+
+.ls-business-reviews .ls-review-section-heading h2,
+.ls-business-reviews .ls-review-section-heading h3 {
+  color: #0a4532;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.4px;
+}
+
+.ls-business-reviews .ls-review-field {
+  margin-bottom: 20px;
+}
+
+.ls-business-reviews .ls-review-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #173f31;
+  font-weight: 700;
+}
+
+.ls-business-reviews .ls-review-form textarea {
+  width: 100%;
+  min-height: 145px;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid #cde0d5;
+  border-radius: 15px;
+  background: #fbfdfc;
+  color: #173f31;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  transition: box-shadow .2s,border-color .2s;
+}
+
+.ls-business-reviews .ls-review-form textarea:focus {
+  outline: none;
+  border-color: #139463;
+  background: white;
+  box-shadow: 0 0 0 4px #13946315;
+}
+
+.ls-business-reviews .ls-review-notice {
+  padding: 15px 17px;
+  background: #fff8e8;
+  border: 1px solid #f1e0b5;
+  color: #76561c;
+  border-radius: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ls-business-reviews .ls-review-actions,
+.ls-business-reviews .ls-review-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ls-business-reviews .ls-review-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 13px 22px;
+  border-radius: 13px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .2s,box-shadow .2s;
+}
+
+.ls-business-reviews .ls-review-btn--primary {
+  color: white;
+  border: 1px solid #086044;
+  background: linear-gradient(135deg,#087952,#064931);
+  box-shadow: 0 6px 14px #07543c20;
+}
+
+.ls-business-reviews .ls-review-btn--outline {
+  background: white;
+  border: 1px solid #bdd8c9;
+  color: #086044;
+}
+
+.ls-business-reviews .ls-review-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 18px #07543c20;
+}
+
+.ls-business-reviews .ls-review-btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.ls-business-reviews .ls-review-text-btn {
+  color: #08734d;
+  font-weight: 650;
+}
+
+.ls-business-reviews .ls-review-text-btn--danger {
+  color: #b4232b;
+}
+
+/* Review access and moderation messages */
+
+.ls-business-reviews .ls-business-review-access,
+.ls-business-reviews .ls-business-own-review {
+  padding: 22px;
+  margin: 22px 0;
+  border-radius: 19px;
+  background: #f4faf6;
+  border: 1px solid #dcece2;
+}
+
+.ls-business-reviews .ls-review-alert {
+  padding: 15px 18px;
+  margin-bottom: 17px;
+  border-radius: 14px;
+  line-height: 1.6;
+}
+
+.ls-business-reviews .ls-review-alert--success {
+  color: #09603e;
+  background: #e9f9ef;
+  border: 1px solid #bde8cc;
+}
+
+.ls-business-reviews .ls-review-alert--error {
+  color: #a32626;
+  background: #fff1f1;
+  border: 1px solid #f5cccc;
+}
+
+.ls-business-reviews button:focus-visible,
+.ls-business-reviews a:focus-visible {
+  outline: 3px solid #dca52e;
+  outline-offset: 4px;
+}
+
+/* Mobile responsive reviews */
+
+@media (max-width: 760px) {
+
+  .ls-business-reviews {
+    margin-top: 25px;
+  }
+
+  .ls-business-reviews .ls-rating-summary {
+    border-radius: 20px;
+    padding: 18px;
+  }
+
+  .ls-business-reviews .ls-rating-summary-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 23px;
+  }
+
+  .ls-business-reviews .ls-rating-overview {
+    min-height: 165px;
+    padding: 20px;
+  }
+
+  .ls-business-reviews .ls-rating-distribution {
+    gap: 13px;
+  }
+
+  .ls-business-reviews .ls-rating-track {
+    height: 10px;
+  }
+
+  .ls-business-reviews .ls-review-card {
+    padding: 17px;
+    border-radius: 18px;
+  }
+
+  .ls-business-reviews .ls-review-avatar {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+    font-size: 16px;
+  }
+
+  .ls-business-reviews .ls-review-comment {
+    font-size: 14px;
+  }
+
+  .ls-business-reviews .ls-review-owner-reply {
+    padding: 15px;
+  }
+
+  .ls-business-reviews .ls-review-form {
+    padding: 18px;
+    border-radius: 19px;
+  }
+
+  .ls-business-reviews .ls-review-actions .ls-review-btn {
+    flex: 1 1 130px;
+  }
+
+  .ls-business-reviews .ls-rating-summary .ls-rating-empty {
+    padding: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-business-reviews *,
+  .ls-business-reviews *::before,
+  .ls-business-reviews *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

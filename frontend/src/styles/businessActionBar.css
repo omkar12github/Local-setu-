@@ -1,0 +1,221 @@
+/* LocalSetu Phase 08.3 - Business Contact Panel */
+
+.ls-profile-contact {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.ls-profile-contact * {
+  box-sizing: border-box;
+}
+
+.ls-desktop-contact {
+  position: relative;
+  margin: 24px 0;
+  padding: 26px 30px;
+  overflow: hidden;
+  border: 1px solid #dbece2;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      #dff5e9,
+      transparent 40%
+    ),
+    linear-gradient(125deg,#ffffff,#f7fcf9);
+  box-shadow: 0 12px 32px #064e3b09;
+}
+
+.ls-contact-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ls-contact-heading > div:first-child {
+  min-width: 0;
+}
+
+.ls-contact-heading span {
+  color: #087952;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.ls-contact-heading h2 {
+  margin: 7px 0;
+  color: #103e31;
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+}
+
+.ls-contact-heading p {
+  color: #526e61;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ls-contact-brand {
+  padding: 10px 17px;
+  color: #086141;
+  background: #e2f5ea;
+  border: 1px solid #ccebd9;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ls-desktop-contact .ls-business-contact {
+  margin: 22px 0 0;
+}
+
+.ls-desktop-contact .ls-contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.ls-desktop-contact .ls-quick-action {
+  min-width: 145px;
+  min-height: 51px;
+  padding: 15px 23px;
+  font-size: 15px;
+  border-radius: 15px;
+  font-weight: 700;
+}
+
+.ls-desktop-contact .ls-quick-action svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ls-desktop-contact .ls-action-call {
+  box-shadow: 0 8px 18px #08604425;
+}
+
+.ls-mobile-contact {
+  display: none;
+}
+
+/* Mobile sticky action bar */
+
+@media (max-width: 760px) {
+
+  .ls-desktop-contact {
+    display: none;
+  }
+
+  .ls-mobile-contact {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 40;
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px 10px;
+    padding-bottom: max(12px,env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97);
+    border: 1px solid #d9e9df;
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -10px 35px #06382718;
+    backdrop-filter: blur(16px);
+  }
+
+  .ls-mobile-contact .ls-business-contact {
+    margin: 0;
+  }
+
+  .ls-mobile-contact .ls-contact-buttons {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .ls-mobile-contact .ls-quick-action {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 61px;
+    padding: 9px 3px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .ls-mobile-contact .ls-quick-action svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ls-mobile-contact .ls-action-call {
+    color: #fff;
+    background: linear-gradient(135deg,#087952,#064c36);
+  }
+
+  .ls-mobile-contact .ls-action-whatsapp {
+    color: #086438;
+    background: #e4f9ec;
+  }
+
+  .ls-mobile-contact .ls-action-directions {
+    background: #eaf3ff;
+    color: #1656a5;
+  }
+
+  .ls-mobile-contact .ls-action-share {
+    background: #f1f3f6;
+    color: #3d5068;
+  }
+
+  .ls-mobile-contact .ls-quick-action:only-child {
+    flex-direction: row;
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .ls-mobile-contact .ls-share-message {
+    margin: 9px 0 0;
+    text-align: center;
+    color: #086044;
+    font-size: 13px;
+  }
+
+  .bd-container:has(.ls-mobile-contact) {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .ls-mobile-contact {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .ls-mobile-contact .ls-contact-buttons {
+    gap: 4px;
+  }
+
+  .ls-mobile-contact .ls-quick-action {
+    font-size: 10px;
+    border-radius: 11px;
+  }
+}
+
+@media print {
+  .ls-profile-contact {
+    display: none;
+  }
+}

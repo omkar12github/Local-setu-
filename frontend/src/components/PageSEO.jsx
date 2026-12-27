@@ -1,3 +1,5 @@
+import { applyBusinessSEO } from "./businessSEO.js";
+import { getPublicBusiness } from "../services/publicApi.js";
 import {districts as areas} from "../state/districts.js";
 import { clearBreadcrumbSEO, setBreadcrumbSEO } from "./BreadcrumbSEO.js";
 import { useEffect } from "react";
@@ -118,13 +120,20 @@ export default function PageSEO() {
       const id = path.match(route.pattern)[1];
       const controller = new AbortController();
 
-      fetch(`${route.endpoint}${id}/`, {
-        signal: controller.signal
-      })
-        .then(response => {
-          if (!response.ok) throw new Error("Listing unavailable");
-          return response.json();
-        })
+      let cleanupBusinessSEO = null;
+
+      const request = route.key === "business"
+        ? getPublicBusiness(id, controller.signal)
+        : fetch(`${route.endpoint}${id}/`, {
+            signal: controller.signal
+          }).then(response => {
+            if (!response.ok) {
+              throw new Error("Listing unavailable");
+            }
+            return response.json();
+          });
+
+      request
         .then(data => {
           if (controller.signal.aborted) return;
 
@@ -169,12 +178,25 @@ export default function PageSEO() {
 
           link.href = url;
           setBreadcrumbSEO(path, name);
+
+          if (route.key === "business") {
+            cleanupBusinessSEO = applyBusinessSEO(
+              item,
+              url
+            );
+          }
         })
         .catch(() => {
           // Unavailable listings remain noindex.
         });
 
-      return () => controller.abort();
+      return () => {
+        controller.abort();
+
+        if (cleanupBusinessSEO) {
+          cleanupBusinessSEO();
+        }
+      };
 
     }
   }, [pathname]);

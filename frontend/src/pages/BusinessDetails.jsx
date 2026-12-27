@@ -1,3 +1,4 @@
+import RelatedBusinessCard from "../components/RelatedBusinessCard.jsx";
 import BusinessReviews from "../components/reviews/BusinessReviews.jsx";
 import { useEffect, useState } from "react";
 
@@ -14,6 +15,11 @@ import {
 } from "../context/SavedBusinessContext.jsx";
 
 import "../styles/businessDetails.css";
+import BusinessRating from "../components/BusinessRating.jsx";
+import BusinessStatus from "../components/BusinessStatus.jsx";
+import "../styles/premiumBusinessDetails.css";
+import BusinessContactActions from "../components/BusinessContactActions.jsx";
+import "../styles/businessActionBar.css";
 
 
 // ==========================================
@@ -97,7 +103,7 @@ export default function BusinessDetails({
 
   const [revision, setRevision] = useState(0);
 
-  const [shareMessage, setShareMessage] = useState("");
+
 
 
 // ==========================================
@@ -137,7 +143,7 @@ export default function BusinessDetails({
 
     setError(null);
 
-    setShareMessage("");
+
 
 
     getPublicBusiness(id, controller.signal)
@@ -341,61 +347,6 @@ export default function BusinessDetails({
 // SHARE BUSINESS
 // ==========================================
 
-  async function shareBusiness() {
-
-    const url = window.location.href;
-
-    setShareMessage("");
-
-    try {
-
-      if (navigator.share) {
-
-        await navigator.share({
-
-          title:
-            `${business.business_name} | LocalSetu`,
-
-          text:
-            `Discover ${business.business_name} on LocalSetu.`,
-
-          url,
-
-        });
-
-      } else if (
-        navigator.clipboard?.writeText
-      ) {
-
-        await navigator.clipboard.writeText(url);
-
-        setShareMessage(
-          "Business link copied successfully."
-        );
-
-      } else {
-
-        setShareMessage(
-          "Copy the business URL from your browser address bar."
-        );
-
-      }
-
-    } catch (err) {
-
-      if (err.name !== "AbortError") {
-
-        setShareMessage(
-          "Unable to share automatically. Copy the browser URL."
-        );
-
-      }
-
-    }
-
-  }
-
-
 // ==========================================
 // MAIN BUSINESS DETAILS PAGE
 // ==========================================
@@ -470,7 +421,7 @@ export default function BusinessDetails({
                   BUSINESS PROFILE HERO
       =================================== */}
 
-      <section className="bd-hero">
+      <section className="bd-hero ls-profile-hero">
 
         <div className="bd-hero-main">
 
@@ -508,6 +459,34 @@ export default function BusinessDetails({
             </p>
 
 
+            <div className="ls-profile-highlights">
+
+              {business.review_count != null && (
+                <div className="ls-profile-metric">
+                  <span className="ls-profile-label">
+                    CUSTOMER RATING
+                  </span>
+
+                  <BusinessRating
+                    average={business.average_rating}
+                    count={business.review_count}
+                  />
+                </div>
+              )}
+
+              <div className="ls-profile-metric">
+                <span className="ls-profile-label">
+                  BUSINESS AVAILABILITY
+                </span>
+
+                <BusinessStatus
+                  opening={business.opening_time}
+                  closing={business.closing_time}
+                />
+              </div>
+
+            </div>
+
             {/* BUSINESS ACTION BUTTONS */}
 
             <div className="bd-actions">
@@ -526,17 +505,7 @@ export default function BusinessDetails({
               </Link>
 
 
-              {/* SHARE BUSINESS */}
 
-              <button
-                type="button"
-                className="bd-share-button"
-                onClick={shareBusiness}
-              >
-
-                ↗ Share Business
-
-              </button>
 
 
               {/* DATABASE SAVE BUSINESS BUTTON */}
@@ -557,22 +526,42 @@ export default function BusinessDetails({
 
             {/* SHARE MESSAGE */}
 
-            {shareMessage && (
 
-              <p
-                className="bd-share-message"
-                role="status"
-              >
-
-                {shareMessage}
-
-              </p>
-
-            )}
 
           </div>
 
         </div>
+
+      </section>
+
+      <section
+        className="ls-profile-contact ls-desktop-contact"
+        aria-label="Contact this business"
+      >
+
+        <div className="ls-contact-heading">
+
+          <div>
+            <span>CONNECT LOCALLY</span>
+
+            <h2>Get in touch</h2>
+
+            <p>
+              {business.business_name} ? {business.town},{" "}
+              {business.district}
+            </p>
+          </div>
+
+          <div className="ls-contact-brand">
+            LocalSetu
+          </div>
+
+        </div>
+
+        <BusinessContactActions
+          key={business.id}
+          business={business}
+        />
 
       </section>
 
@@ -870,7 +859,7 @@ export default function BusinessDetails({
                    RELATED BUSINESSES
       =================================== */}
 
-      <section className="bd-related">
+      <section className="bd-related ls-related-section">
 
         <div className="bd-section-heading">
 
@@ -884,7 +873,7 @@ export default function BusinessDetails({
 
             <h2>
 
-              Related Businesses
+              Similar Businesses Near You
 
             </h2>
 
@@ -916,62 +905,13 @@ export default function BusinessDetails({
 
           <div className="bd-related-grid">
 
-            {related.map((item) => (
-
-              <article
+            {related.map(item => (
+              <RelatedBusinessCard
                 key={item.id}
-                className="bd-related-card"
-              >
-
-                <div className="bd-related-icon">
-
-                  {categoryConfig[item.category]?.icon ||
-                    category.icon}
-
-                </div>
-
-
-                <span className="bd-related-category">
-
-                  {item.category}
-
-                </span>
-
-
-                <h3>
-
-                  {item.business_name}
-
-                </h3>
-
-
-                <p className="bd-related-location">
-
-                  📍 {item.town}, {item.district}
-
-                </p>
-
-
-                <p className="bd-related-description">
-
-                  {item.description ||
-
-                    "View this business for more information."}
-
-                </p>
-
-
-                <Link
-                  className="bd-card-link"
-                  to={`/business/${item.id}`}
-                >
-
-                  View Details →
-
-                </Link>
-
-              </article>
-
+                business={item}
+                currentTown={business.town}
+                icon={categoryConfig[item.category]?.icon || category.icon}
+              />
             ))}
 
           </div>
@@ -1042,9 +982,19 @@ export default function BusinessDetails({
 
       </section>
 
+      <div
+        className="ls-profile-contact ls-mobile-contact"
+        role="group"
+        aria-label="Quick business actions"
+      >
+        <BusinessContactActions
+          key={business.id}
+          business={business}
+        />
+      </div>
+
     </main>
 
   );
 
 }
-

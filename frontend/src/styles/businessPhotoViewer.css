@@ -1,0 +1,367 @@
+/* LocalSetu Phase 08.2 - Interactive Gallery */
+
+.ls-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ls-photo-count-1 {
+  grid-template-columns: 1fr;
+}
+
+.ls-photo-count-3 .ls-photo-tile:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+
+.ls-photo-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #e5f0e9;
+  box-shadow: 0 10px 25px #063b2d12;
+  cursor: zoom-in;
+  transition: transform .3s ease,box-shadow .3s ease;
+}
+
+.ls-gallery-image {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s ease;
+}
+
+.ls-photo-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 18px;
+  background: linear-gradient(
+    180deg,
+    transparent 45%,
+    rgba(0,25,17,.65)
+  );
+  pointer-events: none;
+}
+
+.ls-photo-number {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.ls-photo-expand {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #ffffff2b;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff50;
+  border-radius: 12px;
+  color: white;
+}
+
+@media (hover:hover) {
+  .ls-photo-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px #063b2d22;
+  }
+
+  .ls-photo-tile:hover .ls-gallery-image {
+    transform: scale(1.08);
+  }
+}
+
+/* Fullscreen viewer */
+
+.ls-photo-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #07110ff7;
+  color: white;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ls-photo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: lsViewerOpen .24s ease;
+}
+
+.ls-photo-dialog::backdrop {
+  background: #020806ed;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes lsViewerOpen {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.ls-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 30px;
+  padding-top: max(20px,env(safe-area-inset-top));
+  border-bottom: 1px solid #ffffff19;
+}
+
+.ls-viewer-title {
+  min-width: 0;
+}
+
+.ls-viewer-title strong {
+  display: block;
+  color: white;
+  font-size: 19px;
+  max-width: 75vw;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ls-viewer-title span {
+  display: block;
+  margin-top: 5px;
+  color: #b6d1c5;
+  font-size: 13px;
+}
+
+.ls-viewer-close,
+.ls-viewer-nav {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid #ffffff35;
+  background: #ffffff15;
+  color: white;
+  cursor: pointer;
+  transition: background .2s,transform .2s;
+}
+
+.ls-viewer-close {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.ls-viewer-close:hover {
+  background: #ae3434;
+}
+
+.ls-viewer-stage {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 85px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.ls-viewer-main-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 13px;
+  user-select: none;
+  animation: lsPhotoReveal .25s ease;
+}
+
+@keyframes lsPhotoReveal {
+  from {
+    opacity: .4;
+    transform: scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ls-viewer-nav {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  font-size: 39px;
+  line-height: 1;
+  backdrop-filter: blur(10px);
+}
+
+.ls-viewer-nav:hover {
+  background: #08784f;
+}
+
+.ls-viewer-prev {
+  left: 22px;
+}
+
+.ls-viewer-next {
+  right: 22px;
+}
+
+.ls-viewer-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  padding-bottom: max(20px,env(safe-area-inset-bottom));
+  border-top: 1px solid #ffffff18;
+}
+
+.ls-viewer-thumbnail {
+  width: 90px;
+  height: 65px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #203a30;
+  opacity: .55;
+  cursor: pointer;
+  transition: opacity .2s,border-color .2s;
+}
+
+.ls-viewer-thumbnail[aria-pressed="true"] {
+  opacity: 1;
+  border-color: #f8c45c;
+  box-shadow: 0 0 0 3px #f8c45c20;
+}
+
+.ls-viewer-thumbnail:hover {
+  opacity: 1;
+}
+
+.ls-thumbnail-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ls-photo-unavailable {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 45px;
+  color: #d8ebe0;
+  background: #234438;
+  font-size: 13px;
+}
+
+.ls-photo-dialog button:focus-visible,
+.ls-photo-tile:focus-visible {
+  outline: 3px solid #f6c35a;
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .ls-photo-grid {
+    gap: 10px;
+  }
+
+  .ls-photo-tile {
+    border-radius: 15px;
+    aspect-ratio: 1.2;
+  }
+
+  .ls-photo-overlay {
+    padding: 10px;
+  }
+
+  .ls-photo-expand {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .ls-photo-number {
+    font-size: 13px;
+  }
+
+  .ls-viewer-header {
+    padding: 15px;
+    padding-top: max(15px,env(safe-area-inset-top));
+  }
+
+  .ls-viewer-title strong {
+    font-size: 16px;
+  }
+
+  .ls-viewer-stage {
+    padding: 10px;
+  }
+
+  .ls-viewer-nav {
+    width: 44px;
+    height: 44px;
+    font-size: 32px;
+    background: #061d19aa;
+  }
+
+  .ls-viewer-prev {
+    left: 12px;
+  }
+
+  .ls-viewer-next {
+    right: 12px;
+  }
+
+  .ls-viewer-thumbnail {
+    width: 65px;
+    height: 50px;
+    border-radius: 9px;
+  }
+
+  .ls-viewer-thumbnails {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-photo-dialog[open],
+  .ls-viewer-main-image,
+  .ls-gallery-image,
+  .ls-photo-tile {
+    animation: none;
+    transition: none;
+    transform: none !important;
+  }
+}
