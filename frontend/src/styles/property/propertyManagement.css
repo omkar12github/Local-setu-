@@ -1,0 +1,131 @@
+.pf-form {
+    max-width: 1050px;
+    padding-top: 35px;
+    padding-bottom: 65px;
+}
+
+.pf-fieldset {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.pf-form h2 {
+    color: #103c2f;
+    font-size: 23px;
+    font-weight: 750;
+    border-bottom: 1px solid #e1ece5;
+    padding-bottom: 18px;
+    margin: 0 0 16px;
+}
+
+.pf-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    column-gap: 22px;
+}
+
+.pf-amenities {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.pf-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #f4faf6;
+    border-radius: 12px;
+    border: 1px solid #dcebe2;
+    color: #174b39;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pf-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: #075c46;
+    flex-shrink: 0;
+}
+
+.pf-upload {
+    display: block;
+    width: 100%;
+    padding: 30px;
+    border: 2px dashed #9bc9af;
+    background: #f0f8f3;
+    color: #075c46;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.pf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.pf-inspection {
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #dce9e3;
+    overflow-wrap: anywhere;
+}
+
+.pf-images {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+    margin: 16px 0;
+}
+
+.pf-images img {
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+    background: #edf6f0;
+    border-radius: 12px;
+}
+
+.pf-form input:focus,
+.pf-form select:focus,
+.pf-form textarea:focus {
+    outline: 3px solid #08734f20;
+    border-color: #08734f;
+}
+
+.pf-fieldset:disabled {
+    opacity: .7;
+}
+
+@media(max-width:700px) {
+    .pf-grid,
+    .pf-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .pf-amenities {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 8px;
+    }
+
+    .pf-check {
+        font-size: 12px;
+        padding: 11px;
+    }
+
+    .pf-form h2 {
+        font-size: 19px;
+    }
+
+    .pf-upload {
+        padding: 18px;
+    }
+}

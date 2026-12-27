@@ -1573,3 +1573,19 @@ class DistrictProfile(models.Model):
 
     def __str__(self):
         return self.district
+
+
+# ==========================================
+# PHASE 11 - PROPERTY MARKETPLACE
+# ==========================================
+
+from .property_models import (
+    PropertyCategory,
+    PropertyAmenity,
+    PropertyListing,
+    PropertyImage,
+    PropertyEnquiry,
+    SavedProperty,
+    PropertyReport,
+    PropertyModerationLog,
+)

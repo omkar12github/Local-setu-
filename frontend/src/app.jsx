@@ -1,3 +1,10 @@
+import PropertyForm from "./pages/property/PropertyForm.jsx";
+import PropertyAdmin from "./pages/property/PropertyAdmin.jsx";
+
+import PropertyDashboard from "./pages/property/PropertyDashboard.jsx";
+import PropertyDetails from "./pages/property/PropertyDetails.jsx";
+import PropertyListings from "./pages/property/PropertyListings.jsx";
+import PropertyHome from "./pages/property/PropertyHome.jsx";
 import PremiumFooter from "./components/PremiumFooter.jsx";
 import PremiumNavbar from "./components/PremiumNavbar.jsx";
 import {districts as areas} from "./state/districts.js";
@@ -476,6 +483,73 @@ export default function App() {
       ================================== */}
 
       <Routes>
+
+        <Route
+          path="/property/owner/add"
+          element={<PropertyForm />}
+        />
+
+        <Route
+          path="/property/owner/edit/:propertyId"
+          element={<PropertyForm />}
+        />
+
+        <Route
+          path="/admin/properties"
+          element={<PropertyAdmin />}
+        />
+
+        <Route
+          path="/property/saved"
+          element={<PropertyDashboard mode="wishlist" />}
+        />
+
+        <Route
+          path="/property/enquiries"
+          element={<PropertyDashboard mode="enquiries" />}
+        />
+
+        <Route
+          path="/property/owner"
+          element={<PropertyDashboard mode="owner" />}
+        />
+
+        <Route
+          path="/property/owner/enquiries"
+          element={<PropertyDashboard mode="owner-enquiries" />}
+        />
+
+        <Route
+          path="/property/:propertyId"
+          element={<PropertyDetails />}
+        />
+
+        <Route
+          path="/property/listings"
+          element={<PropertyListings />}
+        />
+
+        {/* ==================================
+              PROPERTY MARKETPLACE
+        ================================== */}
+
+        <Route
+          path="/property"
+          element={
+            <PropertyHome
+              key={district}
+              district={district}
+            />
+          }
+        />
+
+        <Route
+          path="/explore/property"
+          element={
+            <Navigate to="/property" replace />
+          }
+        />
+
         {areas.map(name => <Route key={name}
           path={"/district/"+name.toLowerCase().replaceAll(" ","-")}
           element={<DistrictLanding

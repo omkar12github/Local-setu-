@@ -13,6 +13,26 @@ from .views import (
 
 urlpatterns = [
 
+    # ======================================
+    # ADMIN PROPERTY MANAGEMENT
+    # ======================================
+
+    path(
+        "admin/properties/",
+        include("core.property_admin_urls"),
+    ),
+
+
+    # ======================================
+    # PHASE 11 - PROPERTY MARKETPLACE
+    # ======================================
+
+    path(
+        "properties/",
+        include("core.property_urls"),
+    ),
+
+
     # PHASE 06 - DISTRICT MANAGEMENT
 
     path("", include("core.district_urls")),
