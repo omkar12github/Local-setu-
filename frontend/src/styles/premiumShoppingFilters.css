@@ -1,0 +1,257 @@
+
+/* LocalSetu Phase 09.4 - Advanced Shopping Filters */
+
+.ls-smart-shopping-filters {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  min-width: 0;
+}
+
+.ls-smart-shopping-filters * {
+  box-sizing: border-box;
+}
+
+.ls-filter-block {
+  min-width: 0;
+}
+
+.ls-filter-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.ls-filter-title strong {
+  font-size: 15px;
+  font-weight: 750;
+  color: #103f30;
+}
+
+.ls-budget-clear {
+  border: 0;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #e9f6ee;
+  color: #086044;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ls-budget-options {
+  display: grid;
+  gap: 9px;
+}
+
+.ls-budget-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #dce9e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #f9fcfa;
+  color: #345646;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    background .2s ease;
+}
+
+.ls-budget-option > span:last-child {
+  color: #087952;
+  font-size: 17px;
+}
+
+.ls-budget-option:hover {
+  background: #edf9f1;
+  border-color: #94c9ad;
+  transform: translateX(3px);
+}
+
+.ls-budget-option[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(135deg,#087952,#064b35);
+  border-color: #086044;
+  box-shadow: 0 5px 14px #08604420;
+}
+
+.ls-budget-option[aria-pressed="true"] > span:last-child {
+  color: #fff;
+}
+
+/* Discount control */
+
+.ls-smart-shopping-filters .ls-discount-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 12px;
+  background: linear-gradient(145deg,#fff7e7,#fffdf7);
+  border: 1px solid #f0dfb4;
+  border-radius: 15px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.ls-discount-filter:has(input:checked) {
+  background: #e9f9ef;
+  border-color: #70bb91;
+}
+
+.ls-smart-shopping-filters .ls-discount-filter input {
+  width: 19px;
+  height: 19px;
+  min-height: 19px;
+  flex: 0 0 19px;
+  padding: 0;
+  margin: 0;
+  accent-color: #087952;
+}
+
+.ls-discount-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#f9cc6a,#edab31);
+  color: #4d3504;
+  font-size: 19px;
+  font-weight: 850;
+  transform: rotate(-5deg);
+  box-shadow: 0 5px 12px #a9761515;
+}
+
+.ls-discount-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ls-discount-text strong {
+  font-size: 13px;
+  font-weight: 750;
+  color: #473c22;
+}
+
+.ls-discount-text small {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #6e6551;
+  font-weight: 500;
+}
+
+/* Existing input controls */
+
+.ls-listing-field input:not([type="checkbox"]),
+.ls-listing-field select {
+  min-height: 46px;
+  border: 1px solid #d3e5da;
+  border-radius: 12px;
+  padding: 12px 13px;
+  background: #fbfdfc;
+  color: #193f31;
+  font-size: 14px;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color .2s,box-shadow .2s;
+}
+
+.ls-listing-field input:focus,
+.ls-listing-field select:focus {
+  outline: none;
+  background: white;
+  border-color: #13835b;
+  box-shadow: 0 0 0 4px #13835b12;
+}
+
+.ls-listing-field > label {
+  font-size: 14px;
+  color: #163f31;
+  font-weight: 700;
+}
+
+.ls-listing-price-inputs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+}
+
+.ls-listing-price-inputs input {
+  width: 100%;
+  min-width: 0;
+}
+
+.ls-shop-active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.ls-shop-active-filters > span {
+  display: inline-flex;
+  align-items: center;
+  background: #e8f7ee;
+  border: 1px solid #c4e6d1;
+  color: #0b6946;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ls-smart-shopping-filters button:focus-visible {
+  outline: 3px solid #d49a22;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+
+  .ls-budget-options {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+  }
+
+  .ls-budget-option {
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+
+  .ls-discount-filter {
+    min-height: 65px;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .ls-budget-options {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ls-budget-option {
+    transition: none;
+  }
+
+  .ls-budget-option:hover {
+    transform: none;
+  }
+}

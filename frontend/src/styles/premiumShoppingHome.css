@@ -1,0 +1,655 @@
+
+/* LocalSetu Phase 09.1 - Premium Shopping Homepage */
+
+.ls-market-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 82% 40%,
+      #24835d 0%,
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 10% 100%,
+      #126248 0%,
+      transparent 43%
+    ),
+    linear-gradient(
+      125deg,
+      #042e25 0%,
+      #064432 48%,
+      #096346 100%
+    );
+}
+
+.ls-market-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .12;
+  background-image: radial-gradient(
+    #ffffff70 1px,
+    transparent 1px
+  );
+  background-size: 25px 25px;
+  mask-image: linear-gradient(
+    110deg,
+    transparent 15%,
+    black 100%
+  );
+}
+
+.ls-market-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -240px;
+  right: -100px;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  border: 1px solid #ffffff13;
+  box-shadow:
+    0 0 0 55px #ffffff04,
+    0 0 0 110px #ffffff03;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ls-market-hero .ls-shop-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,.95fr);
+  align-items: center;
+  min-height: 575px;
+  gap: 45px;
+  padding-block: 65px 105px;
+}
+
+.ls-market-hero .ls-shop-hero-content {
+  min-width: 0;
+  position: relative;
+  z-index: 3;
+}
+
+/* Johar greeting */
+
+.ls-market-greeting {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 18px 9px 12px;
+  margin-bottom: 20px;
+  background: #ffffff12;
+  border: 1px solid #ffffff32;
+  border-radius: 50px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px #001f1715;
+}
+
+.ls-market-greeting > span {
+  font-size: 29px;
+  line-height: 1.2;
+  filter: drop-shadow(0 4px 5px #001d1440);
+}
+
+.ls-market-greeting strong {
+  color: #ffdb8b;
+  font-size: clamp(17px,1.8vw,23px);
+  font-weight: 800;
+  letter-spacing: -.4px;
+  overflow-wrap: anywhere;
+}
+
+.ls-market-hero .ls-shop-hero-kicker {
+  display: block;
+  margin-bottom: 16px;
+  color: #b9e6cb;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 2.4px;
+}
+
+.ls-market-hero h1 {
+  color: #fff;
+  font-size: clamp(42px,5.1vw,76px);
+  line-height: 1.08;
+  letter-spacing: -2.8px;
+  font-weight: 850;
+  margin: 0;
+}
+
+.ls-market-hero h1 span {
+  color: #ffd074;
+  background: linear-gradient(
+    105deg,
+    #fff0bc,
+    #ffc453 75%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ls-market-hero .ls-shop-hero-content > p {
+  max-width: 540px;
+  margin: 23px 0 29px;
+  color: #d8eee2;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Shopping search */
+
+.ls-market-hero .ls-shop-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+  padding: 9px;
+  gap: 12px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #ffffff70;
+  border-radius: 20px;
+  box-shadow:
+    0 12px 30px #001c1730,
+    0 0 0 6px #ffffff0b;
+  transition: box-shadow .25s ease;
+}
+
+.ls-market-hero .ls-shop-search:focus-within {
+  outline: 3px solid #f8c560;
+  outline-offset: 4px;
+  box-shadow: 0 18px 40px #001d1735;
+}
+
+.ls-market-hero .ls-shop-search-icon {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  color: #0c6a49;
+}
+
+.ls-market-hero .ls-shop-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  background: transparent;
+  font-size: 15px;
+  color: #173c30;
+}
+
+.ls-market-hero .ls-shop-search input::placeholder {
+  color: #718479;
+}
+
+.ls-market-hero .ls-shop-search button {
+  position: relative;
+  padding: 16px 29px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#ffdc83,#efb338);
+  color: #332500;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 14px #d6a33a30;
+  transition: transform .25s,box-shadow .25s;
+}
+
+.ls-market-hero .ls-shop-search button:hover {
+  transform: translateY(-2px);
+  background: #ffcf60;
+  box-shadow: 0 9px 20px #d6a33a40;
+}
+
+/* Quick navigation */
+
+.ls-market-hero .ls-shop-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.ls-market-hero .ls-shop-hero-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  box-sizing: border-box;
+  color: #fff;
+  background: #ffffff10;
+  border: 1px solid #ffffff32;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .25s,transform .25s;
+}
+
+.ls-market-hero .ls-shop-hero-links a:hover {
+  background: #ffffff22;
+  color: #ffda85;
+  transform: translateY(-3px);
+}
+
+.ls-market-hero a:focus-visible,
+.ls-market-hero button:focus-visible {
+  outline: 3px solid #ffd377;
+  outline-offset: 4px;
+}
+
+/* Shopping artwork */
+
+.ls-market-hero .ls-shop-hero-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 410px;
+  perspective: 1100px;
+}
+
+.ls-market-hero .ls-shop-art-circle {
+  width: min(80%,345px);
+  height: auto;
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    #ffffff17,
+    #ffffff03
+  );
+  border: 1px solid #ffffff30;
+  box-shadow:
+    0 0 0 32px #ffffff05,
+    0 0 0 65px #ffffff04;
+}
+
+.ls-market-orbit {
+  position: absolute;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed #ffffff35;
+  pointer-events: none;
+}
+
+.ls-orbit-one {
+  transform: rotateX(64deg) rotateZ(-22deg);
+}
+
+.ls-orbit-two {
+  transform: rotateY(65deg) rotateZ(25deg);
+}
+
+.ls-market-hero .ls-shop-art-main {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 250px;
+  height: 270px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.ls-market-bag {
+  position: relative;
+  width: 165px;
+  height: 190px;
+  transform-style: preserve-3d;
+  animation: lsBagFloat 5s ease-in-out infinite;
+}
+
+.ls-market-bag-front {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9px 9px 19px 19px;
+  background: linear-gradient(
+    125deg,
+    #ffe5a0,
+    #ffc34e 55%,
+    #e49a1f
+  );
+  box-shadow:
+    inset 3px 4px 9px #fff4cc90,
+    inset -5px -7px 12px #b6751725,
+    0 22px 30px #012c2430;
+  border: 1px solid #ffdd86;
+  transform: translateZ(20px);
+}
+
+.ls-market-bag-side {
+  position: absolute;
+  top: 0;
+  right: -20px;
+  width: 40px;
+  height: 100%;
+  border-radius: 0 5px 13px 0;
+  background: linear-gradient(90deg,#c27e19,#efa526);
+  transform: rotateY(90deg);
+}
+
+.ls-market-handle {
+  position: absolute;
+  top: -54px;
+  left: 37px;
+  width: 91px;
+  height: 82px;
+  box-sizing: border-box;
+  border: 9px solid #ffe4a0;
+  border-bottom: 0;
+  border-radius: 70px 70px 0 0;
+  transform: translateZ(12px);
+  box-shadow: inset 3px 0 #b87825;
+}
+
+.ls-market-bag-logo {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  background: #07543c;
+  border: 2px solid #fff0bd;
+  border-radius: 19px;
+  color: #ffdb82;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  box-shadow: 0 8px 15px #713f1633;
+}
+
+.ls-market-bag-front strong {
+  color: #124330;
+  font-size: 23px;
+  letter-spacing: -.8px;
+  font-weight: 850;
+}
+
+.ls-market-bag-front small {
+  color: #614619;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ls-market-shadow {
+  position: absolute;
+  bottom: 4px;
+  width: 165px;
+  height: 24px;
+  border-radius: 50%;
+  background: #00291c55;
+  filter: blur(10px);
+  animation: lsBagShadow 5s ease-in-out infinite;
+}
+
+@keyframes lsBagFloat {
+  0%,100% {
+    transform: translateY(4px)
+      rotateX(-6deg)
+      rotateY(-18deg)
+      rotateZ(-5deg);
+  }
+
+  50% {
+    transform: translateY(-12px)
+      rotateX(-3deg)
+      rotateY(-10deg)
+      rotateZ(3deg);
+  }
+}
+
+@keyframes lsBagShadow {
+  0%,100% {
+    opacity: .8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .45;
+    transform: scale(.82);
+  }
+}
+
+/* Floating retail tiles */
+
+.ls-market-hero .ls-shop-art-tile {
+  width: 108px;
+  height: 100px;
+  z-index: 3;
+  border-radius: 21px;
+  background: #ffffffef;
+  border: 1px solid #ffffff90;
+  box-shadow:
+    0 16px 30px #002d222b,
+    inset 0 2px 3px #ffffff;
+  backdrop-filter: blur(13px);
+  animation: lsRetailFloat 5s ease-in-out infinite;
+}
+
+.ls-market-hero .ls-shop-art-tile span {
+  font-size: 36px;
+  filter: drop-shadow(0 5px 4px #063d3120);
+}
+
+.ls-market-hero .ls-shop-art-tile small {
+  font-size: 12px;
+  font-weight: 750;
+  color: #164732;
+}
+
+.ls-market-hero .tile-one {
+  animation-delay: -.5s;
+}
+
+.ls-market-hero .tile-two {
+  animation-delay: -2.2s;
+}
+
+.ls-market-hero .tile-three {
+  animation-delay: -3.3s;
+}
+
+.ls-market-hero .tile-four {
+  animation-delay: -1.4s;
+}
+
+@keyframes lsRetailFloat {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+
+.ls-market-spark {
+  position: absolute;
+  color: #ffd777;
+  font-size: 25px;
+  animation: lsSparkGlow 3s ease-in-out infinite;
+}
+
+.ls-spark-one {
+  top: 6%;
+  left: 44%;
+}
+
+.ls-spark-two {
+  right: 8%;
+  top: 48%;
+  animation-delay: -1.2s;
+}
+
+.ls-spark-three {
+  left: 10%;
+  bottom: 38%;
+  animation-delay: -2s;
+}
+
+@keyframes lsSparkGlow {
+  0%,100% {
+    opacity: .4;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+
+  .ls-market-hero .ls-shop-hero-inner {
+    gap: 20px;
+  }
+
+  .ls-market-hero .ls-shop-art-tile {
+    width: 88px;
+    height: 87px;
+  }
+
+  .ls-market-hero .ls-shop-art-tile span {
+    font-size: 29px;
+  }
+
+  .ls-market-hero h1 {
+    font-size: clamp(39px,5vw,54px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+
+  .ls-market-hero .ls-shop-hero-inner {
+    grid-template-columns: minmax(0,1fr);
+    min-height: auto;
+    gap: 24px;
+    padding-block: 38px 75px;
+  }
+
+  .ls-market-hero .ls-shop-hero-content {
+    text-align: center;
+  }
+
+  .ls-market-greeting {
+    margin: 0 auto 19px;
+  }
+
+  .ls-market-greeting strong {
+    font-size: 19px;
+  }
+
+  .ls-market-hero h1 {
+    font-size: clamp(36px,8.2vw,53px);
+    letter-spacing: -1.7px;
+  }
+
+  .ls-market-hero .ls-shop-hero-content > p {
+    margin: 18px auto 24px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .ls-market-hero .ls-shop-search {
+    margin-inline: auto;
+    gap: 7px;
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .ls-market-hero .ls-shop-search input {
+    font-size: 14px;
+  }
+
+  .ls-market-hero .ls-shop-search button {
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .ls-market-hero .ls-shop-hero-links {
+    justify-content: center;
+  }
+
+  .ls-market-hero .ls-shop-hero-art {
+    display: grid;
+    width: 100%;
+    max-width: 420px;
+    min-height: 320px;
+    margin: 15px auto 0;
+  }
+
+  .ls-market-hero .ls-shop-art-main {
+    transform: scale(.78);
+  }
+
+  .ls-market-hero .ls-shop-art-tile {
+    width: 82px;
+    height: 78px;
+    border-radius: 17px;
+  }
+
+  .ls-market-hero .ls-shop-art-tile span {
+    font-size: 27px;
+  }
+
+  .ls-market-hero .ls-shop-art-tile small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .ls-market-hero .ls-shop-search-icon {
+    display: none;
+  }
+
+  .ls-market-hero .ls-shop-search input {
+    padding-left: 7px;
+  }
+
+  .ls-market-hero .ls-shop-hero-links a {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .ls-market-hero .ls-shop-art-tile {
+    width: 73px;
+    height: 72px;
+  }
+
+  .ls-market-hero .ls-shop-art-main {
+    transform: scale(.66);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-market-hero *,
+  .ls-market-hero *::before,
+  .ls-market-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ls-market-bag {
+    transform: rotateY(-15deg) rotateZ(-5deg);
+  }
+}

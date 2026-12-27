@@ -1,3 +1,4 @@
+import "../../styles/premiumShoppingFilters.css";
 import {districts as areas} from "../../state/districts.js";
 import { useState } from "react";
 
@@ -11,6 +12,32 @@ export default function ShoppingFilters({
   const [error, setError] = useState("");
 
   const isProducts = mode === "products";
+
+  const priceRanges = [
+    { label: "Up to \\u20B9500", min: "", max: "500" },
+    { label: "\\u20B9500 - \\u20B91,000", min: "500", max: "1000" },
+    { label: "\\u20B91,000 - \\u20B95,000", min: "1000", max: "5000" },
+    { label: "\\u20B95,000 - \\u20B910,000", min: "5000", max: "10000" },
+    { label: "\\u20B910,000+", min: "10000", max: "" }
+  ];
+
+  const [minimum, setMinimum] = useState(
+    filters.min_price || ""
+  );
+
+  const [maximum, setMaximum] = useState(
+    filters.max_price || ""
+  );
+
+  function selectPriceRange(range) {
+    const selected =
+      minimum === range.min &&
+      maximum === range.max;
+
+    setMinimum(selected ? "" : range.min);
+    setMaximum(selected ? "" : range.max);
+    setError("");
+  }
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -154,6 +181,96 @@ export default function ShoppingFilters({
         />
       </div>
 
+      {/* PREMIUM PRODUCT FILTERS */}
+
+      {isProducts && (
+        <div className="ls-smart-shopping-filters">
+
+          <div className="ls-filter-block">
+
+            <div className="ls-filter-title">
+              <strong>Shop by budget</strong>
+
+              {(minimum || maximum) && (
+                <button
+                  type="button"
+                  className="ls-budget-clear"
+                  onClick={() => {
+                    setMinimum("");
+                    setMaximum("");
+                    setError("");
+                  }}
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div
+              className="ls-budget-options"
+              role="group"
+              aria-label="Quick price ranges"
+            >
+
+              {priceRanges.map(range => (
+
+                <button
+                  type="button"
+                  key={range.label}
+                  className="ls-budget-option"
+                  aria-pressed={
+                    minimum === range.min &&
+                    maximum === range.max
+                  }
+                  onClick={() => selectPriceRange(range)}
+                >
+
+                  <span>{range.label}</span>
+
+                  <span aria-hidden="true">
+                    {minimum === range.min &&
+                     maximum === range.max
+                      ? "\\u2713"
+                      : "\\u2192"}
+                  </span>
+
+                </button>
+
+              ))}
+
+            </div>
+
+          </div>
+
+          <div className="ls-filter-block">
+
+            <label className="ls-discount-filter">
+
+              <input
+                type="checkbox"
+                name="discount_only"
+                value="true"
+                defaultChecked={
+                  filters.discount_only === "true"
+                }
+              />
+
+              <span className="ls-discount-icon">
+                %
+              </span>
+
+              <span className="ls-discount-text">
+                <strong>Discounted only</strong>
+                <small>Show products with lower prices</small>
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+      )}
+
       {/* PRODUCT-SPECIFIC FILTERS */}
 
       {isProducts && (
@@ -176,7 +293,11 @@ export default function ShoppingFilters({
                   min="0"
                   max="9999999999.99"
                   step="0.01"
-                  defaultValue={filters.min_price || ""}
+                  value={minimum}
+                  onChange={event => {
+                    setMinimum(event.target.value);
+                    setError("");
+                  }}
                   placeholder="Min"
                 />
               </div>
@@ -193,7 +314,11 @@ export default function ShoppingFilters({
                   min="0"
                   max="9999999999.99"
                   step="0.01"
-                  defaultValue={filters.max_price || ""}
+                  value={maximum}
+                  onChange={event => {
+                    setMaximum(event.target.value);
+                    setError("");
+                  }}
                   placeholder="Max"
                 />
               </div>

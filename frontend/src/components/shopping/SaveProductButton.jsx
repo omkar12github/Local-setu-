@@ -1,132 +1,180 @@
-import {
-  useCallback,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-import { Link } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
-import shoppingApi from "../../services/shoppingApi";
+import { useAuth } from "../../context/AuthContext.jsx";
 
 import {
-  useShoppingResource,
-} from "./ShoppingDetailShared";
+  useProductWishlist
+} from "../../context/ProductWishlistContext.jsx";
 
-function CustomerSaveButton({ productId }) {
-  const [override, setOverride] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const lock = useRef(false);
+import "../../styles/productWishlist.css";
 
-  const load = useCallback(
-    () => shoppingApi.getSavedProductIds(),
-    []
-  );
-
-  const resource = useShoppingResource(load);
-
-  const ids = resource.data?.product_ids || [];
-
-  const saved =
-    override ??
-    ids.some((id) => String(id) === String(productId));
-
-  async function toggleSave() {
-    if (lock.current || resource.loading || resource.error) {
-      return;
-    }
-
-    lock.current = true;
-    setBusy(true);
-    setError("");
-
-    try {
-      if (saved) {
-        await shoppingApi.removeSavedProduct(productId);
-        setOverride(false);
-      } else {
-        await shoppingApi.saveProduct(productId);
-        setOverride(true);
-      }
-    } catch (error) {
-      setError(error.message || "Unable to update saved product.");
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
-  }
-
-  if (resource.error) {
-    return (
-      <div>
-        <p role="alert" className="ls-listing-error">
-          Could not load saved products.
-        </p>
-
-        <button
-          type="button"
-          className="ls-shop-outline-button"
-          onClick={resource.retry}
-        >
-          Retry
-        </button>
-      </div>
-    );
-  }
+function Heart({ filled = false }) {
 
   return (
-    <div className="ls-detail-save">
-      <button
-        type="button"
-        className={`ls-shop-outline-button ${
-          saved ? "ls-detail-saved" : ""
-        }`}
-        disabled={busy || resource.loading}
-        aria-pressed={saved}
-        onClick={toggleSave}
-      >
-        {resource.loading
-          ? "Checking favourites..."
-          : busy
-            ? "Updating..."
-            : saved
-              ? "♥ Remove from saved products"
-              : "♡ Save product"}
-      </button>
-
-      {error && (
-        <p className="ls-listing-error" role="alert">
-          {error}
-        </p>
-      )}
-    </div>
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill={filled ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
   );
 }
 
-export default function SaveProductButton({ productId }) {
+export default function SaveProductButton({
+  productId,
+  compact = false,
+  productName = "product"
+}) {
+
   const { user, loading } = useAuth();
 
-  if (loading) return null;
+  const location = useLocation();
+
+  const wishlist = useProductWishlist();
+
+  const [error, setError] = useState("");
+
+  const id = String(productId);
+
+  const saved = wishlist.ids.has(id);
+
+  const busy = wishlist.pending.has(id);
+
+  useEffect(() => {
+
+    if (
+      user?.role === "user" &&
+      !wishlist.loaded &&
+      !wishlist.error
+    ) {
+      wishlist.load();
+    }
+
+  }, [
+    user,
+    wishlist.load,
+    wishlist.loaded,
+    wishlist.error
+  ]);
+
+  async function handleSave() {
+
+    setError("");
+
+    try {
+      await wishlist.toggle(productId);
+    } catch (err) {
+      setError(
+        err.message || "Unable to update wishlist."
+      );
+    }
+  }
+
+  if (loading || productId == null) return null;
+
+  const className = [
+    "ls-wishlist-button",
+    compact
+      ? "ls-wishlist-compact"
+      : "ls-wishlist-full",
+    saved ? "ls-wishlist-selected" : ""
+  ].join(" ");
 
   if (!user) {
     return (
       <Link
         to="/login"
-        className="ls-shop-outline-button"
+        state={{
+          from: location.pathname + location.search
+        }}
+        className={className}
+        aria-label={`Log in to save ${productName}`}
+        title="Log in to save product"
       >
-        ♡ Log in to save product
+        <Heart />
+        {!compact && "Log in to save"}
       </Link>
     );
   }
 
-  if (user.role !== "user") {
-    return null;
+  if (user.role !== "user") return null;
+
+  if (wishlist.error) {
+    return (
+      <button
+        type="button"
+        className={className}
+        onClick={wishlist.load}
+        disabled={wishlist.loading}
+        aria-label="Retry loading wishlist"
+        title="Retry loading wishlist"
+      >
+        &#8635;
+        {!compact && " Retry wishlist"}
+      </button>
+    );
   }
 
   return (
-    <CustomerSaveButton
-      key={`${user.id}:${productId}`}
-      productId={productId}
-    />
+    <>
+      <button
+        type="button"
+        className={className}
+        disabled={busy || !wishlist.loaded}
+        aria-pressed={saved}
+        aria-busy={busy || wishlist.loading}
+        aria-label={
+          saved
+            ? `Remove ${productName} from wishlist`
+            : `Save ${productName} to wishlist`
+        }
+        title={
+          saved
+            ? "Remove from wishlist"
+            : "Save to wishlist"
+        }
+        onClick={handleSave}
+      >
+
+        {busy || !wishlist.loaded ? (
+          <span className="ls-wishlist-loader" />
+        ) : (
+          <Heart filled={saved} />
+        )}
+
+        {!compact && (
+          <span>
+            {!wishlist.loaded
+              ? "Checking wishlist..."
+              : busy
+                ? "Updating..."
+                : saved
+                  ? "Saved to Wishlist"
+                  : "Add to Wishlist"}
+          </span>
+        )}
+
+      </button>
+
+      {error && (
+        <div
+          role="alert"
+          className={
+            compact
+              ? "ls-wishlist-error ls-wishlist-card-error"
+              : "ls-wishlist-error"
+          }
+        >
+          {error}
+        </div>
+      )}
+    </>
   );
 }

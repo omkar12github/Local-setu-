@@ -143,6 +143,32 @@ class PublicShopSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    contact_whatsapp = serializers.SerializerMethodField()
+
+    def get_contact_whatsapp(self, shop):
+        business = shop.business
+
+        if (
+            business.show_public_whatsapp
+            and business.whatsapp_number
+        ):
+            return business.whatsapp_number
+
+        return None
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        business = instance.business
+
+        if not business.show_public_phone:
+            data["phone"] = None
+
+        if not business.show_public_address:
+            data["address"] = None
+
+        return data
+
     class Meta:
 
         model = ShopProfile
@@ -158,6 +184,7 @@ class PublicShopSerializer(serializers.ModelSerializer):
             "address",
             "description",
             "phone",
+            "contact_whatsapp",
             "opening_time",
             "closing_time",
             "tagline",
@@ -174,6 +201,23 @@ class PublicShopSerializer(serializers.ModelSerializer):
 # ==========================================
 
 class OwnerShopSerializer(PublicShopSerializer):
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+
+        if (
+            user
+            and user.is_authenticated
+            and user.pk == instance.business.owner_id
+        ):
+            data["phone"] = instance.business.phone
+            data["address"] = instance.business.address
+
+        return data
+
 
     business_status = serializers.CharField(
         source="business.status",

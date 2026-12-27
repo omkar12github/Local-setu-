@@ -1,0 +1,301 @@
+/* LocalSetu Phase 09.9 - Product Enquiries */
+
+.ls-product-whatsapp-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 21px;
+  margin: 23px 0;
+  border-radius: 21px;
+  border: 1px solid #c9ebd6;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      #cdf3dc,
+      transparent 48%
+    ),
+    linear-gradient(145deg,#f1fcf5,#ffffff);
+  box-shadow: 0 8px 24px #08795209;
+}
+
+.ls-product-whatsapp-panel * {
+  box-sizing: border-box;
+}
+
+.ls-whatsapp-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.ls-whatsapp-symbol {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  flex: 0 0 53px;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#159c56,#087b40);
+  color: white;
+  box-shadow: 0 7px 16px #08795222;
+}
+
+.ls-whatsapp-heading strong {
+  display: block;
+  color: #0b5135;
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.ls-whatsapp-heading p {
+  color: #4d6c5b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ls-product-whatsapp-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 52px;
+  padding: 15px 19px;
+  background: linear-gradient(135deg,#11874a,#086b39);
+  border: 1px solid #08713d;
+  border-radius: 15px;
+  color: white;
+  font-size: 15px;
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 8px 17px #08795223;
+  transition: transform .25s,box-shadow .25s;
+}
+
+.ls-product-whatsapp-button:hover {
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 13px 25px #08795232;
+}
+
+.ls-product-whatsapp-button > span {
+  font-size: 19px;
+}
+
+.ls-whatsapp-disclaimer {
+  display: block;
+  margin-top: 12px;
+  color: #547061;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Customer enquiry panel */
+
+.ls-detail-enquiry-section {
+  margin: 35px 0;
+  scroll-margin-top: 115px;
+}
+
+.ls-detail-enquiry-section .ls-detail-panel {
+  position: relative;
+  padding: clamp(21px,3vw,36px);
+  border: 1px solid #d7e9de;
+  border-radius: 25px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      #e5f7ed,
+      transparent 38%
+    ),
+    #fff;
+  box-shadow: 0 15px 38px #073b2c09;
+}
+
+.ls-detail-enquiry-section .ls-shop-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #08734e;
+}
+
+.ls-detail-enquiry-section h2 {
+  margin: 10px 0;
+  color: #0b4432;
+  font-size: clamp(23px,3vw,30px);
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+.ls-detail-enquiry-section .ls-detail-enquiry-form {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+  min-width: 0;
+}
+
+.ls-detail-enquiry-form .ls-listing-field {
+  margin: 0;
+  min-width: 0;
+}
+
+.ls-detail-enquiry-form label {
+  display: block;
+  margin-bottom: 9px;
+  color: #163f30;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ls-detail-enquiry-form input,
+.ls-detail-enquiry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cee2d6;
+  background: #fafdfb;
+  color: #173e31;
+  border-radius: 15px;
+  padding: 15px 17px;
+  font: inherit;
+  font-size: 15px;
+  transition: border-color .2s,box-shadow .2s;
+}
+
+.ls-detail-enquiry-form textarea {
+  min-height: 155px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.ls-detail-enquiry-form input:focus,
+.ls-detail-enquiry-form textarea:focus {
+  outline: none;
+  background: white;
+  border-color: #10855b;
+  box-shadow: 0 0 0 4px #10855b15;
+}
+
+.ls-detail-enquiry-form .ls-detail-note {
+  padding: 15px 17px;
+  border: 1px solid #f1dfb4;
+  border-radius: 14px;
+  background: #fff9eb;
+  color: #74551b;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.ls-detail-enquiry-form .ls-listing-primary {
+  justify-self: start;
+  min-width: 190px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 15px;
+  padding: 15px 25px;
+  background: linear-gradient(135deg,#087952,#064b35);
+  color: white;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #08604425;
+  transition: transform .25s,box-shadow .25s;
+}
+
+.ls-detail-enquiry-form .ls-listing-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px #08604430;
+}
+
+.ls-detail-enquiry-form .ls-listing-primary:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.ls-detail-enquiry-section .ls-detail-success {
+  padding: 16px 19px;
+  margin: 0;
+  color: #08603c;
+  background: #e6f8ed;
+  border: 1px solid #c6ead5;
+  border-radius: 13px;
+}
+
+.ls-detail-enquiry-section .ls-listing-error {
+  padding: 16px 19px;
+  margin: 0;
+  background: #fff1f1;
+  border: 1px solid #f6cccc;
+  color: #a92929;
+  border-radius: 13px;
+}
+
+.ls-detail-enquiry-section .ls-shop-outline-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 47px;
+  margin-top: 15px;
+  border-radius: 14px;
+  background: #e9f8ef;
+  color: #086044;
+  border: 1px solid #c6e7d4;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 13px 20px;
+}
+
+.ls-product-whatsapp-button:focus-visible,
+.ls-detail-enquiry-section button:focus-visible,
+.ls-detail-enquiry-section a:focus-visible {
+  outline: 3px solid #d6a02b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+
+  .ls-product-whatsapp-panel {
+    padding: 16px;
+    border-radius: 17px;
+  }
+
+  .ls-whatsapp-heading {
+    gap: 12px;
+  }
+
+  .ls-whatsapp-symbol {
+    width: 45px;
+    height: 45px;
+    flex-basis: 45px;
+  }
+
+  .ls-whatsapp-heading strong {
+    font-size: 15px;
+  }
+
+  .ls-product-whatsapp-button {
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  .ls-detail-enquiry-section .ls-detail-panel {
+    padding: 18px;
+    border-radius: 19px;
+  }
+
+  .ls-detail-enquiry-form .ls-listing-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ls-product-whatsapp-button,
+  .ls-detail-enquiry-form .ls-listing-primary {
+    transition: none;
+    transform: none !important;
+  }
+}

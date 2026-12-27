@@ -1,3 +1,6 @@
+import {
+  ProductWishlistProvider
+} from "./context/ProductWishlistContext.jsx";
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -38,7 +41,9 @@ ReactDOM.createRoot(
                 <SavedBusinessProvider>
 
                     <PageSEO />
-                    <App />
+                    <ProductWishlistProvider>
+                      <App />
+                    </ProductWishlistProvider>
 
                 </SavedBusinessProvider>
 

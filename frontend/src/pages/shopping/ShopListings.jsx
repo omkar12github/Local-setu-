@@ -34,6 +34,7 @@ const COMMON_FILTERS = [
 ];
 
 const PRODUCT_FILTERS = [
+  "discount_only",
   "min_price",
   "max_price",
   "stock_status",
@@ -447,6 +448,10 @@ export default function ShopListings({
   );
 
   const activeFilters = [
+
+    isProducts && filters.discount_only === "true"
+      ? "Discounted products"
+      : null,
     filters.district !== "all"
       ? filters.district
       : "",

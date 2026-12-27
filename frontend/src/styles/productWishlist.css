@@ -1,0 +1,149 @@
+/* LocalSetu Phase 09.8 - Product Wishlist */
+
+.ls-wishlist-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  color: #315948;
+  border: 1px solid #d6e7de;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    color .22s,
+    background .22s,
+    transform .22s,
+    box-shadow .22s;
+}
+
+.ls-wishlist-button svg {
+  flex-shrink: 0;
+}
+
+.ls-wishlist-compact {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 4;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fffffff5;
+  box-shadow: 0 6px 18px #073b2c1c;
+  backdrop-filter: blur(10px);
+}
+
+.ls-wishlist-full {
+  min-height: 49px;
+  padding: 13px 22px;
+  border-radius: 14px;
+}
+
+.ls-wishlist-button.ls-wishlist-selected {
+  color: #d52750;
+  background: #fff0f4;
+  border-color: #f6bdce;
+}
+
+.ls-wishlist-selected svg {
+  animation: lsHeartPop .35s ease;
+}
+
+@keyframes lsHeartPop {
+  0% {
+    transform: scale(.7);
+  }
+
+  55% {
+    transform: scale(1.24);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (hover:hover) {
+
+  .ls-wishlist-button:hover:not(:disabled) {
+    color: #d52750;
+    background: #fff1f5;
+    border-color: #f4b9ca;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px #c6275019;
+  }
+}
+
+.ls-wishlist-button:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.ls-wishlist-button:focus-visible {
+  outline: 3px solid #db9c25;
+  outline-offset: 4px;
+}
+
+.ls-wishlist-loader {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #d5e4db;
+  border-top-color: #087952;
+  animation: lsWishlistSpin .7s linear infinite;
+}
+
+@keyframes lsWishlistSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ls-wishlist-error {
+  padding: 10px 13px;
+  color: #a12525;
+  border: 1px solid #f3cccc;
+  background: #fff0f0;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ls-wishlist-card-error {
+  position: absolute;
+  z-index: 5;
+  top: 66px;
+  left: 12px;
+  right: 12px;
+}
+
+@media (max-width: 600px) {
+
+  .ls-wishlist-compact {
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .ls-wishlist-full {
+    min-height: 47px;
+    padding: 12px 17px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ls-wishlist-button,
+  .ls-wishlist-button * {
+    transition: none;
+    animation: none;
+  }
+}

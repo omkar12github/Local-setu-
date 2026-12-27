@@ -1,3 +1,5 @@
+import ProductWhatsApp from "../../components/shopping/ProductWhatsApp.jsx";
+import "../../styles/premiumProductEnquiry.css";
 import { useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -18,6 +20,9 @@ import {
 
 import "../../styles/shopping.css";
 import "../../styles/shoppingDetails.css";
+import "../../styles/premiumProductDetails.css";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 
 const stockLabels = {
@@ -37,6 +42,35 @@ function ProductProfile({ productId }) {
   const resource = useShoppingResource(loadProduct);
 
   const product = resource.data?.product;
+
+  const location = useLocation();
+
+  useEffect(() => {
+    if (
+      !product ||
+      resource.loading ||
+      resource.error ||
+      location.hash !== "#product-enquiry"
+    ) return;
+
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("product-enquiry")
+        ?.scrollIntoView({
+          behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches ? "auto" : "smooth",
+          block: "start"
+        });
+    });
+
+    return () => cancelAnimationFrame(frame);
+
+  }, [
+    product?.id,
+    location.hash,
+    resource.loading,
+    resource.error
+  ]);
 
   const relatedProducts =
     resource.data?.related_products || [];
@@ -100,7 +134,7 @@ function ProductProfile({ productId }) {
 
         {/* PRODUCT MAIN CONTENT */}
 
-        <section className="ls-detail-product-layout">
+        <section className="ls-detail-product-layout ls-premium-detail">
 
           {/* IMAGE GALLERY */}
 
@@ -120,6 +154,12 @@ function ProductProfile({ productId }) {
 
             <h1>{product.name}</h1>
 
+            {product.brand && (
+              <div className="ls-detail-brand">
+                Brand: {product.brand}
+              </div>
+            )}
+
             <Link
               to={`/shopping/shops/${product.shop_id}`}
               className="ls-detail-shop-link"
@@ -135,7 +175,11 @@ function ProductProfile({ productId }) {
 
             <div className="ls-detail-price">
               <strong>
-                {formatShoppingPrice(sellingPrice)}
+                {formatShoppingPrice(
+                product.selling_price ??
+                product.discounted_price ??
+                product.price
+              )}
               </strong>
 
               {hasDiscount && (
@@ -189,6 +233,11 @@ function ProductProfile({ productId }) {
               <dd>{product.shop_name}</dd>
             </dl>
 
+            <ProductWhatsApp
+              product={product}
+              phone={resource.data.contact_whatsapp}
+            />
+
             <div className="ls-detail-actions">
               <a
                 href="#product-enquiry"
@@ -207,6 +256,32 @@ function ProductProfile({ productId }) {
           </div>
         </section>
 
+
+        {/* MOBILE PRODUCT ACTIONS */}
+
+        <div className="ls-product-mobile-actions">
+
+          <div className="ls-mobile-product-price">
+            <small>Product price</small>
+
+            <strong>
+              {formatShoppingPrice(
+                product.selling_price ??
+                product.discounted_price ??
+                product.price
+              )}
+            </strong>
+          </div>
+
+          <a
+            href="#product-enquiry"
+            className="ls-mobile-product-enquire"
+          >
+            Send Enquiry
+            <span aria-hidden="true">&#8594;</span>
+          </a>
+
+        </div>
 
         {/* CUSTOMER ENQUIRY */}
 

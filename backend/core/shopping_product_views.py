@@ -1,3 +1,4 @@
+from django.db.models import F
 from decimal import Decimal
 
 from django.db import transaction
@@ -44,6 +45,11 @@ from core.shopping_views import (
 # ==========================================
 
 class PublicProductFilterSerializer(serializers.Serializer):
+
+    discount_only = serializers.BooleanField(
+        required=False,
+        default=False,
+    )
 
     district = serializers.ChoiceField(
         choices=[
@@ -247,6 +253,12 @@ def filter_public_products(queryset, request):
         )
 
     )
+
+    if data.get("discount_only"):
+        queryset = queryset.filter(
+            discounted_price__isnull=False,
+            discounted_price__lt=F("price"),
+        )
 
     min_price = data.get("min_price")
 
@@ -520,6 +532,15 @@ class PublicProductDetailView(ShoppingBaseView):
         return Response({
 
             "success": True,
+
+            "contact_whatsapp": (
+                product.shop.business.whatsapp_number
+                if (
+                    product.shop.business.show_public_whatsapp
+                    and product.shop.business.whatsapp_number
+                )
+                else None
+            ),
 
             "product": PublicShopProductSerializer(
                 product

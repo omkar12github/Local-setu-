@@ -16,6 +16,8 @@ import {
 
 import "../../styles/shopping.css";
 import "../../styles/shoppingDetails.css";
+import "../../styles/premiumShopProfiles.css";
+import BusinessStatus from "../../components/BusinessStatus.jsx";
 
 
 function ShopProfile({ shopId }) {
@@ -81,7 +83,7 @@ function ShopProfile({ shopId }) {
 
       {/* SHOP HERO */}
 
-      <section className="ls-detail-shop-hero">
+      <section className="ls-detail-shop-hero ls-storefront-hero">
         <div className="ls-shop-container">
 
           <nav
@@ -114,6 +116,13 @@ function ShopProfile({ shopId }) {
 
               <h1>{shop.business_name}</h1>
 
+              <div className="ls-storefront-status">
+                <BusinessStatus
+                  opening={shop.opening_time}
+                  closing={shop.closing_time}
+                />
+              </div>
+
               <p>
                 📍 {[shop.town, shop.district]
                   .filter(Boolean)
@@ -128,10 +137,158 @@ function ShopProfile({ shopId }) {
             </div>
           </div>
         </div>
+
+        <div className="ls-shop-container">
+
+          <div className="ls-storefront-actions">
+
+            <a
+              href="#shop-catalogue"
+              className="ls-storefront-primary"
+            >
+              &#128717; Browse Products
+            </a>
+
+            <a
+              href="#shop-offers"
+              className="ls-storefront-secondary"
+            >
+              &#127991; Current Offers
+            </a>
+
+            <a
+              href="#shop-enquiry"
+              className="ls-storefront-secondary"
+            >
+              Send Enquiry &#8594;
+            </a>
+
+          </div>
+
+          <div className="ls-storefront-stats">
+
+            <div>
+              <strong>
+                {products.loading || products.error
+                  ? "--"
+                  : products.data?.count ?? 0}
+              </strong>
+              <span>Products</span>
+            </div>
+
+            <div>
+              <strong>
+                {offers.loading || offers.error
+                  ? "--"
+                  : offers.data?.count ?? 0}
+              </strong>
+              <span>Active Offers</span>
+            </div>
+
+            <div>
+              <strong>
+                {shop.store_pickup_available
+                  ? "Available"
+                  : "Not listed"}
+              </strong>
+              <span>Store Pickup</span>
+            </div>
+
+            <div>
+              <strong>
+                {shop.home_delivery_available
+                  ? "Available"
+                  : "Not listed"}
+              </strong>
+              <span>Home Delivery</span>
+            </div>
+
+          </div>
+
+        </div>
+
       </section>
 
 
       <div className="ls-shop-container ls-detail-content">
+
+
+        <section
+          className="ls-storefront-contact"
+          aria-label="Retailer contact options"
+        >
+
+          <div className="ls-storefront-contact-title">
+
+            <span>CONNECT WITH THE RETAILER</span>
+
+            <h2>Contact this shop</h2>
+
+          </div>
+
+          <div className="ls-storefront-contact-buttons">
+
+            {shop.phone &&
+              /^[6-9][0-9]{9}$/.test(shop.phone) && (
+              <a
+                href={`tel:+91${shop.phone}`}
+                className="ls-store-call"
+              >
+                &#9742; Call Now
+              </a>
+            )}
+
+            {shop.contact_whatsapp &&
+              /^[6-9][0-9]{9}$/.test(shop.contact_whatsapp) && (
+              <a
+                href={
+                  `https://wa.me/91${shop.contact_whatsapp}?text=` +
+                  encodeURIComponent(
+                    `Johar! I found ${shop.business_name} on LocalSetu. ` +
+                    "I would like to enquire about your products."
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ls-store-whatsapp"
+              >
+                WhatsApp
+              </a>
+            )}
+
+            {shop.address && (
+              <a
+                href={
+                  "https://www.google.com/maps/dir/?api=1&destination=" +
+                  encodeURIComponent(
+                    [
+                      shop.business_name,
+                      shop.address,
+                      shop.town,
+                      shop.district,
+                      "Jharkhand",
+                      "India"
+                    ].filter(Boolean).join(", ")
+                  )
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ls-store-directions"
+              >
+                &#128205; Directions
+              </a>
+            )}
+
+            <a
+              href="#shop-enquiry"
+              className="ls-store-enquiry"
+            >
+              Send Enquiry &#8594;
+            </a>
+
+          </div>
+
+        </section>
 
         {/* SHOP INFORMATION */}
 
@@ -199,7 +356,7 @@ function ShopProfile({ shopId }) {
 
         {/* COMPLETE PRODUCT CATALOGUE */}
 
-        <section className="ls-shop-section">
+        <section id="shop-catalogue" className="ls-shop-section ls-storefront-section">
           <div className="ls-shop-section-heading">
             <div>
               <span className="ls-shop-eyebrow">
@@ -251,7 +408,7 @@ function ShopProfile({ shopId }) {
 
         {/* SHOP OFFERS */}
 
-        <section className="ls-shop-section">
+        <section id="shop-offers" className="ls-shop-section ls-storefront-section">
           <div className="ls-shop-section-heading">
             <div>
               <span className="ls-shop-eyebrow">
@@ -285,7 +442,7 @@ function ShopProfile({ shopId }) {
 
         {/* GENERAL SHOP ENQUIRY */}
 
-        <div className="ls-detail-enquiry-section">
+        <div id="shop-enquiry" className="ls-detail-enquiry-section">
           <EnquiryForm shopId={shop.id} />
         </div>
 

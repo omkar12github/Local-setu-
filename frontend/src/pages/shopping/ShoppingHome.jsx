@@ -9,6 +9,7 @@ import ProductCard from "../../components/shopping/ProductCard";
 import ShopOffers from "../../components/shopping/ShopOffers";
 
 import "../../styles/shopping.css";
+import "../../styles/premiumShoppingHome.css";
 
 
 // ==========================================
@@ -346,26 +347,36 @@ export default function ShoppingHome() {
           HERO SECTION
       ================================== */}
 
-      <section className="ls-shop-hero">
+      <section className="ls-shop-hero ls-market-hero">
         <div className="ls-shop-container ls-shop-hero-inner">
 
           <div className="ls-shop-hero-content">
+            <div className="ls-market-greeting">
+
+              <span aria-hidden="true">
+                &#128591;
+              </span>
+
+              <strong>
+                Johar {district === "all" ? "Jharkhand" : district}
+              </strong>
+
+            </div>
+
             <span className="ls-shop-hero-kicker">
-              LOCALSETU • SHOPPING & RETAIL
+              LOCALSETU &bull; SHOPPING &amp; RETAIL
             </span>
 
             <h1>
-              Great finds.
+              Shop local.
               <br />
-              Local shops.
-              <br />
-              <span>Closer to you.</span>
+              <span>Discover more.</span>
             </h1>
 
             <p>
-              Explore local stores, discover products
-              and find exciting offers across
-              Jharkhand.
+              Discover products, explore trusted local shops
+              and find exciting offers across{" "}
+              {district === "all" ? "Jharkhand" : district}.
             </p>
 
             <form
@@ -376,13 +387,24 @@ export default function ShoppingHome() {
                 className="ls-shop-search-icon"
                 aria-hidden="true"
               >
-                ⌕
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                >
+                  <circle cx="10.5" cy="10.5" r="7.5"/>
+                  <path d="M16 16l5 5"/>
+                </svg>
               </span>
 
               <input
                 type="search"
                 aria-label="Search shops and products"
-                placeholder="Search products, shops, offers..."
+                placeholder="Search products, shops and offers..."
                 value={searchInput}
                 maxLength={100}
                 onChange={(event) =>
@@ -412,8 +434,45 @@ export default function ShoppingHome() {
           >
             <div className="ls-shop-art-circle" />
 
+            <div className="ls-market-orbit ls-orbit-one" />
+            <div className="ls-market-orbit ls-orbit-two" />
+
+            <span className="ls-market-spark ls-spark-one">
+              &#10022;
+            </span>
+
+            <span className="ls-market-spark ls-spark-two">
+              &#10022;
+            </span>
+
+            <span className="ls-market-spark ls-spark-three">
+              &#10022;
+            </span>
+
             <div className="ls-shop-art-main">
-              🛍️
+
+              <div className="ls-market-bag">
+
+                <div className="ls-market-handle" />
+
+                <div className="ls-market-bag-side" />
+
+                <div className="ls-market-bag-front">
+
+                  <div className="ls-market-bag-logo">
+                    LS
+                  </div>
+
+                  <strong>LocalSetu</strong>
+
+                  <small>SHOP LOCAL</small>
+
+                </div>
+
+              </div>
+
+              <div className="ls-market-shadow" />
+
             </div>
 
             <div className="ls-shop-art-tile tile-one">
