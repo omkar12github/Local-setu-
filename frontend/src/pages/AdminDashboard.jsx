@@ -1,3 +1,4 @@
+import AdminDistricts from "../components/AdminDistricts.jsx";
 import {districts as areas} from "../state/districts.js";
 import { useState, useEffect } from "react";
 
@@ -50,6 +51,7 @@ const menu = [
   { id: "approved", icon: "✓", label: "Approved" },
   { id: "rejected", icon: "×", label: "Rejected" },
   { id: "reviews", icon: "★", label: "Ratings & Reviews" },
+  { id: "districts", icon: "\uD83D\uDCCD", label: "District Management" },
   { id: "shopping", icon: "🛒", label: "Shopping & Retail" },
   { id: "jobs", icon: "💼", label: "Jobs & Employment" },
   { id: "reports", icon: "📊", label: "Reports" },
@@ -83,6 +85,7 @@ export default function AdminDashboard() {
   // ========================================
 
   const independentWorkspace = [
+    "districts",
     "reviews",
     "shopping",
     "jobs",
@@ -271,7 +274,7 @@ export default function AdminDashboard() {
     }
 
     if (
-      ["accounts", "shopping", "jobs"].includes(activeTab) &&
+      ["accounts", "shopping", "jobs", "districts"].includes(activeTab) &&
       tab !== activeTab
     ) {
       setRevision((value) => value + 1);
@@ -757,7 +760,11 @@ export default function AdminDashboard() {
                   SHOPPING & RETAIL
         ================================== */}
 
-        {activeTab === "shopping" ? (
+        {activeTab === "districts" ? (
+
+          <AdminDistricts key={user.id} />
+
+        ) : activeTab === "shopping" ? (
 
           <AdminShopping key={user.id} />
 

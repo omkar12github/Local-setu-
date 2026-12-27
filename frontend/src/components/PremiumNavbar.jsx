@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import BrandLogo from "./BrandLogo.jsx";
 import { districts } from "../state/districts.js";
 import "../styles/premiumNavbar.css";
@@ -13,6 +13,7 @@ export default function PremiumNavbar({
   const [mobile, setMobile] = useState(false);
   const [explore, setExplore] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const header = useRef(null);
   const exploreButton = useRef(null);
 
@@ -157,7 +158,17 @@ export default function PremiumNavbar({
                 aria-label="Choose district"
                 value={district}
                 onChange={event => {
-                  changeDistrict(event.target.value);
+                  const next = event.target.value;
+
+                  changeDistrict(next);
+
+                  if (location.pathname.startsWith("/district/")) {
+                    navigate(
+                      next
+                        ? "/district/" + next.toLowerCase().replaceAll(" ", "-")
+                        : "/"
+                    );
+                  }
                   closeMenus();
                 }}
               >

@@ -8,14 +8,81 @@ import SearchPagination from "../components/SearchPagination.jsx";
 
 import ListingResults from "../components/ListingResults.jsx";
 import "../state/home.css";
+import districtApi, {
+  districtImageUrl
+} from "../services/districtApi.js";
 
 const top = ["shopping", "jobs", "property", "food", "services", "healthcare"];
 const featured = ["Ranchi", "East Singhbhum", "Deoghar", "Palamu"];
 const names = { shopping: "Shops", services: "Services" };
 const places = [...featured, ...districts.filter(d => !featured.includes(d))];
 
-export default function Home({ district, changeDistrict, categories }) {
+export default function Home({
+  district,
+  changeDistrict,
+  categories,
+  isDistrictPage = false,
+  children
+}) {
   const [search, setSearch] = useState("");
+
+  const [districtProfiles, setDistrictProfiles] = useState({});
+  const [loadedPhoto, setLoadedPhoto] = useState("");
+
+  React.useEffect(() => {
+    const controller = new AbortController();
+
+    districtApi.getAll(controller.signal)
+      .then(data => {
+        if (controller.signal.aborted) return;
+
+        const records = Array.isArray(data)
+          ? data
+          : data.results || [];
+
+        setDistrictProfiles(
+          Object.fromEntries(
+            records.map(item => [item.district, item])
+          )
+        );
+      })
+      .catch(error => {
+        if (!controller.signal.aborted) {
+          console.warn("District profiles unavailable", error);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const districtProfile = districtProfiles[district];
+
+  const districtPhoto = districtProfile?.image_url
+    ? districtImageUrl(districtProfile.image_url)
+    : "";
+
+  React.useEffect(() => {
+    setLoadedPhoto("");
+
+    if (!districtPhoto) return;
+
+    const image = new Image();
+    let active = true;
+
+    image.onload = () => {
+      if (active) setLoadedPhoto(districtPhoto);
+    };
+
+    image.onerror = () => {
+      if (active) setLoadedPhoto("");
+    };
+
+    image.src = districtPhoto;
+
+    return () => {
+      active = false;
+    };
+  }, [districtPhoto]);
 
   const [history, setHistory] = useState(() => {
     try {
@@ -127,10 +194,21 @@ export default function Home({ district, changeDistrict, categories }) {
 
   return (
     <main className="jh-home">
-      <section className="jh-land">
-        <div className="jh-welcome"><span aria-hidden="true">🙏</span>JOHAR<br/>JHARKHAND</div>
+      <section
+        className="jh-land"
+        style={loadedPhoto && loadedPhoto === districtPhoto ? {
+          backgroundImage:
+            `linear-gradient(90deg,rgba(0,30,12,.94),rgba(0,30,12,.25)),url(${JSON.stringify(loadedPhoto)})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center"
+        } : undefined}
+      >
+        <div className="jh-welcome"><span aria-hidden="true">🙏</span>JOHAR<br/>{label.toUpperCase()}</div>
         <h1>Discover<br/><span>{label}.</span></h1>
-        <p>Find local shops, jobs, homes and services.</p>
+        <p>
+          {districtProfile?.description ||
+            `Find local shops, jobs, homes and services in ${label}.`}
+        </p>
         <form role="search" onSubmit={event => {
           event.preventDefault();
           saveSearch(search);
@@ -185,8 +263,31 @@ export default function Home({ district, changeDistrict, categories }) {
             {places.slice(0, expanded ? places.length : 4).map((d,i) =>
               <Link key={d} to={"/district/" + d.toLowerCase().replaceAll(" ", "-")}
                 onClick={() => changeDistrict(d)}>
-                {i < 4 && <i aria-hidden="true" style={{backgroundPosition:
-                  [3.5,35,66.5,97][i]+"% 94.9%"}}/>}
+                {districtProfiles[d]?.image_url ? (
+                  <img
+                    src={districtImageUrl(districtProfiles[d].image_url)}
+                    alt={districtProfiles[d].image_alt || d}
+                    loading="lazy"
+                    decoding="async"
+                    style={{
+                      width: "100%",
+                      aspectRatio: "3.6",
+                      display: "block",
+                      objectFit: "cover"
+                    }}
+                    onError={event => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : i < 4 ? (
+                  <i
+                    aria-hidden="true"
+                    style={{
+                      backgroundPosition:
+                        [3.5,35,66.5,97][i] + "% 94.9%"
+                    }}
+                  />
+                ) : null}
                 <strong>{d}</strong>
               </Link>
             )}
@@ -243,6 +344,7 @@ export default function Home({ district, changeDistrict, categories }) {
 
         <Link className="outline-button" to="/explore/businesses">Explore businesses →</Link>
       </section>
+      {isDistrictPage && children}
     </main>
   );
 }

@@ -475,7 +475,12 @@ export default function App() {
       <Routes>
         {areas.map(name => <Route key={name}
           path={"/district/"+name.toLowerCase().replaceAll(" ","-")}
-          element={<DistrictLanding name={name} changeDistrict={changeDistrict} />}
+          element={<DistrictLanding
+            key={name}
+            name={name}
+            categories={categories}
+            changeDistrict={changeDistrict}
+          />}
         />)}
 
         {/* ==================================

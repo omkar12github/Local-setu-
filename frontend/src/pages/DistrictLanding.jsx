@@ -1,17 +1,40 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import Home from "./Home.jsx";
 
 export default function DistrictLanding({
   name,
+  categories,
   changeDistrict
 }) {
   const district = encodeURIComponent(name);
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    changeDistrict(name);
+  }, [name, changeDistrict]);
+
+  function selectDistrict(next) {
+    changeDistrict(next);
+
+    navigate(
+      next
+        ? "/district/" + next.toLowerCase().replaceAll(" ", "-")
+        : "/"
+    );
+  }
 
   const introduction = `Explore shops, jobs and local services across ${name}, Jharkhand.`;
 
   return (
-    <main className="container section directory-page">
-      <h1>Discover {name} with Local Setu</h1>
+    <Home
+      district={name}
+      changeDistrict={selectDistrict}
+      categories={categories}
+      isDistrictPage
+    >
+      <section className="container section directory-page">
+      <h2>More ways to explore {name}</h2>
 
       <p>{introduction}</p>
 
@@ -60,6 +83,7 @@ export default function DistrictLanding({
           Local Services
         </Link>
       </div>
-    </main>
+    </section>
+    </Home>
   );
 }

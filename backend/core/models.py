@@ -1486,3 +1486,66 @@ from .job_models import (
     SavedJob,
     JobReport,
 )
+
+
+# ==========================================
+# PHASE 06 - DISTRICT MANAGEMENT
+# ==========================================
+
+class DistrictProfile(models.Model):
+
+    DISTRICT_CHOICES = [
+        (name, name)
+        for name in JHARKHAND_DISTRICTS
+    ]
+
+    district = models.CharField(
+        max_length=50,
+        choices=DISTRICT_CHOICES,
+        unique=True
+    )
+
+    description = models.TextField(
+        max_length=1500,
+        blank=True,
+        default=""
+    )
+
+    image_data = models.BinaryField(
+        null=True,
+        blank=True,
+        editable=False
+    )
+
+    image_alt = models.CharField(
+        max_length=200,
+        blank=True,
+        default=""
+    )
+
+    image_version = models.PositiveIntegerField(
+        default=0
+    )
+
+    updated_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="district_updates"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+        db_table = "district_profiles"
+        ordering = ["district"]
+
+    def __str__(self):
+        return self.district

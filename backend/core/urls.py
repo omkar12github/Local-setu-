@@ -13,6 +13,10 @@ from .views import (
 
 urlpatterns = [
 
+    # PHASE 06 - DISTRICT MANAGEMENT
+
+    path("", include("core.district_urls")),
+
     # ==========================================
     # HEALTH CHECK
     # ==========================================
