@@ -1,3 +1,4 @@
+import { AdminOverview, DistrictReports } from "./admin/AdminOverview.jsx";
 import AdminDistricts from "../components/AdminDistricts.jsx";
 import {districts as areas} from "../state/districts.js";
 import { useState, useEffect } from "react";
@@ -212,6 +213,9 @@ export default function AdminDashboard() {
   const query = search.trim().toLowerCase();
 
 
+  const matchesDistrict = item => district === "all" ||
+    (district === "Unassigned" ? !areas.includes(item.district) : item.district === district);
+
   const filteredUsers = users.filter((item) => {
 
     const matchesSearch = [
@@ -226,7 +230,7 @@ export default function AdminDashboard() {
     return (
       matchesSearch &&
       (role === "all" || item.role === role) &&
-      (district === "all" || item.district === district)
+      matchesDistrict(item)
     );
 
   });
@@ -254,7 +258,7 @@ export default function AdminDashboard() {
 
     return (
       matchesSearch &&
-      (district === "all" || item.district === district) &&
+      matchesDistrict(item) &&
       (statusFilter === "all" || item.status === statusFilter)
     );
 
@@ -265,7 +269,7 @@ export default function AdminDashboard() {
   // NAVIGATION AND REFRESH
   // ========================================
 
-  function changeTab(tab) {
+  function changeTab(tab, nextDistrict = "all", nextRole = "all") {
 
     if (saving || signingOut) return;
 
@@ -281,8 +285,8 @@ export default function AdminDashboard() {
     }
 
     setSearch("");
-    setDistrict("all");
-    setRole("all");
+    setDistrict(nextDistrict);
+    setRole(nextRole);
 
     setSelected(null);
     setReviewNote("");
@@ -550,7 +554,7 @@ export default function AdminDashboard() {
 
   return (
 
-    <main className="up-layout ap-layout">
+    <main className="up-layout ap-layout ao-layout">
 
 
       {/* ==================================
@@ -639,6 +643,7 @@ export default function AdminDashboard() {
           ))}
 
 
+          <Link to="/admin/properties" className="up-menu-item">Property moderation</Link>
           <Link to="/support?view=inbox" className="up-menu-item">Support desk</Link>
           {/* WEBSITE HOME */}
 
@@ -842,330 +847,12 @@ export default function AdminDashboard() {
             ================================== */}
 
             {activeTab === "overview" && (
-
-              <>
-
-                <section className="up-welcome">
-
-                  <span>
-                    LOCALSETU ADMINISTRATION
-                  </span>
-
-                  <h1>
-
-                    Welcome, {user.name}!
-
-                  </h1>
-
-                  <p>
-
-                    Manage users, monitor platform activity
-                    and review local business submissions.
-
-                  </p>
-
-                  <button
-
-                    type="button"
-
-                    className="bp-gold-button"
-
-                    onClick={() => changeTab("pending")}
-
-                  >
-
-                    Review Pending Businesses →
-
-                  </button>
-
-                </section>
-
-
-                {/* DASHBOARD STATISTICS */}
-
-                <div className="up-stats ap-stats">
-
-                  {[
-
-                    [
-                      "👥",
-                      "Total Users",
-                      stats.users,
-                      "users",
-                    ],
-
-                    [
-                      "👤",
-                      "Individual Users",
-                      stats.individual,
-                      "users",
-                    ],
-
-                    [
-                      "🏪",
-                      "Business Owners",
-                      stats.owners,
-                      "users",
-                    ],
-
-                    [
-                      "▦",
-                      "Total Businesses",
-                      stats.businesses,
-                      "businesses",
-                    ],
-
-                    [
-                      "◷",
-                      "Pending Approvals",
-                      stats.pending,
-                      "pending",
-                    ],
-
-                    [
-                      "✓",
-                      "Approved",
-                      stats.approved,
-                      "approved",
-                    ],
-
-                    [
-                      "×",
-                      "Rejected",
-                      stats.rejected,
-                      "rejected",
-                    ],
-
-                    [
-                      "📍",
-                      "Supported Districts",
-                      2,
-                      "reports",
-                    ],
-
-                  ].map(([icon, label, value, tab]) => (
-
-                    <button
-
-                      type="button"
-
-                      className="up-stat-card ap-stat-button"
-
-                      key={label}
-
-                      onClick={() => changeTab(tab)}
-
-                    >
-
-                      <div className="up-stat-icon">
-                        {icon}
-                      </div>
-
-                      <p>{label}</p>
-
-                      <h2>{value}</h2>
-
-                      <small>View details →</small>
-
-                    </button>
-
-                  ))}
-
-                </div>
-
-
-                {/* ==================================
-                   PENDING BUSINESS APPROVALS
-                ================================== */}
-
-                <section className="up-section">
-
-                  <div className="up-section-heading">
-
-                    <div>
-
-                      <h2>Pending Business Approvals</h2>
-
-                      <p>
-                        Review newly submitted businesses.
-                      </p>
-
-                    </div>
-
-                    <button
-
-                      type="button"
-
-                      className="up-secondary"
-
-                      onClick={() => changeTab("pending")}
-
-                    >
-
-                      View All
-
-                    </button>
-
-                  </div>
-
-                  {businessTable(
-                    businesses
-                      .filter(
-                        (item) => item.status === "pending"
-                      )
-                      .slice(0, 5)
-                  )}
-
-                </section>
-
-
-                {/* ==================================
-                      JOBS QUICK ACCESS
-                      STEP 23.21 - NEW
-                ================================== */}
-
-                <section className="up-section">
-
-                  <div className="up-section-heading">
-
-                    <div>
-
-                      <h2>Jobs & Employment</h2>
-
-                      <p>
-
-                        Manage job categories, employer
-                        profiles, listing approvals and
-                        community safety reports.
-
-                      </p>
-
-                    </div>
-
-                    <button
-
-                      type="button"
-
-                      className="up-primary"
-
-                      onClick={() => changeTab("jobs")}
-
-                    >
-
-                      Manage Jobs →
-
-                    </button>
-
-                  </div>
-
-                  <div className="up-stats ap-stats">
-
-                    {[
-
-                      [
-                        "🗂️",
-                        "Job Categories",
-                        "Manage directory categories",
-                      ],
-
-                      [
-                        "🏢",
-                        "Employers",
-                        "Monitor employer profiles",
-                      ],
-
-                      [
-                        "💼",
-                        "Job Moderation",
-                        "Review listing submissions",
-                      ],
-
-                      [
-                        "⚑",
-                        "Community Reports",
-                        "Investigate reported listings",
-                      ],
-
-                    ].map(([icon, label, description]) => (
-
-                      <button
-
-                        type="button"
-
-                        key={label}
-
-                        className="up-stat-card ap-stat-button"
-
-                        onClick={() => changeTab("jobs")}
-
-                      >
-
-                        <div className="up-stat-icon">
-                          {icon}
-                        </div>
-
-                        <h3>{label}</h3>
-
-                        <p>{description}</p>
-
-                        <small>Open workspace →</small>
-
-                      </button>
-
-                    ))}
-
-                  </div>
-
-                </section>
-
-
-                {/* ==================================
-                      SHOPPING QUICK ACCESS
-                ================================== */}
-
-                <section className="up-section">
-
-                  <div className="up-section-heading">
-
-                    <div>
-
-                      <h2>Shopping & Retail</h2>
-
-                      <p>
-
-                        Manage shop profiles, product
-                        listings and retail moderation.
-
-                      </p>
-
-                    </div>
-
-                    <button
-
-                      type="button"
-
-                      className="up-primary"
-
-                      onClick={() => changeTab("shopping")}
-
-                    >
-
-                      Manage Shopping →
-
-                    </button>
-
-                  </div>
-
-                </section>
-
-              </>
-
+              <AdminOverview users={users} businesses={businesses} stats={stats} go={changeTab}>
+                {stats.pending > 0 && businessTable(
+                  businesses.filter(item => item.status === "pending").slice(0, 5)
+                )}
+              </AdminOverview>
             )}
-
-
-            {/* ==================================
-                    ACCOUNT MANAGEMENT
-            ================================== */}
 
             {activeTab === "accounts" && (
 
@@ -1262,6 +949,7 @@ export default function AdminDashboard() {
                       All Districts
                     </option>
 
+                    <option value="Unassigned">Unassigned</option>
                     {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                   </select>
@@ -1442,6 +1130,7 @@ export default function AdminDashboard() {
                       All Districts
                     </option>
 
+                    <option value="Unassigned">Unassigned</option>
                     {areas.map(d => <option key={d} value={d}>{d}</option>)}
 
                   </select>
@@ -1460,117 +1149,15 @@ export default function AdminDashboard() {
             ================================== */}
 
             {activeTab === "reports" && (
-
-              <section className="up-section">
-
-                <div className="up-section-heading">
-
-                  <div>
-
-                    <h2>District Reports</h2>
-
-                    <p>
-
-                      Current statistics from PostgreSQL.
-
-                    </p>
-
-                  </div>
-
-                </div>
-
-
-                <div className="bp-table-wrap">
-
-                  <table className="bp-table">
-
-                    <thead>
-
-                      <tr>
-                        <th>District</th>
-                        <th>Users</th>
-                        <th>Businesses</th>
-                        <th>Pending</th>
-                        <th>Approved</th>
-                        <th>Rejected</th>
-                      </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                      {areas.map((name) => {
-
-                        const records = businesses.filter(
-                          (item) => item.district === name
-                        );
-
-                        return (
-
-                          <tr key={name}>
-
-                            <td>
-
-                              <strong>{name}</strong>
-
-                            </td>
-
-                            <td>
-
-                              {users.filter(
-                                (item) =>
-                                  item.district === name
-                              ).length}
-
-                            </td>
-
-                            <td>{records.length}</td>
-
-                            {[
-
-                              "pending",
-                              "approved",
-                              "rejected",
-
-                            ].map((status) => (
-
-                              <td key={status}>
-
-                                {records.filter(
-                                  (item) =>
-                                    item.status === status
-                                ).length}
-
-                              </td>
-
-                            ))}
-
-                          </tr>
-
-                        );
-
-                      })}
-
-                    </tbody>
-
-                  </table>
-
-                </div>
-
-              </section>
-
+              <DistrictReports users={users} businesses={businesses} go={changeTab} />
             )}
-
-
-            {/* ==================================
-                         SETTINGS
-            ================================== */}
 
             {activeTab === "settings" && (
 
               <section className="up-section">
 
                 <h2>Administrator Settings</h2>
+                <Link className="up-secondary" to="/support?view=settings">Edit public support contacts</Link>
 
 
                 {/* ACCOUNT NAME */}
