@@ -9,6 +9,8 @@ import ListingResults from "../components/ListingResults.jsx";
 import { getBusinessStatus } from "../components/businessHours.mjs";
 import market from "../styles/market.svg";
 import "../styles/explore.css";
+import { directories, serviceOptions } from "./serviceDirectory.mjs";
+import { ServiceArt, ServiceTabs, ServiceFilters } from "../components/ServiceDirectory.jsx";
 
 export default function Explore({
   district,
@@ -23,6 +25,12 @@ export default function Explore({
 
   const { rows, loading, error, retry } = useDirectory(district);
   const query = search.trim();
+  const directory = Object.hasOwn(directories, slug) ? directories[slug] : null;
+  const [group, setGroup] = useState("");
+  const [town, setTown] = useState("");
+  const categoryRows = React.useMemo(() => matches(rows, "", category?.name), [rows, category?.name]);
+  const options = React.useMemo(() => directory && serviceOptions(directory, categoryRows),
+    [directory, categoryRows]);
   const [open, setOpen] = useState(false);
   const [rated, setRated] = useState(false);
   const [sort, setSort] = useState("default");
@@ -45,12 +53,16 @@ export default function Explore({
 
   function reset() {
     setSearch("");
+    setGroup("");
+    setTown("");
     setOpen(false);
     setRated(false);
     setSort("default");
   }
 
-  const results = matches(rows, query, category?.name).filter(row => {
+  const source = options?.groups.find(item => item.name === group)?.members || categoryRows;
+  const results = matches(source, query).filter(row => {
+    if (town && row.location?.trim() !== town) return false;
     if (rated && !(Number(row.average_rating) >= 4)) return false;
     if (!open) return true;
     const { type } = getBusinessStatus(row.opening_time, row.closing_time, now);
@@ -72,7 +84,7 @@ export default function Explore({
     );
   }
 
-  const title = category?.name || "Explore local";
+  const title = directory?.title || category?.name || "Explore local";
   const filters = (
     <div className="bd-filters" role="group" aria-label="Filter business listings">
       <button aria-pressed={open} onClick={() => { setNow(new Date()); setOpen(!open); }}>
@@ -86,21 +98,21 @@ export default function Explore({
         <option value="rating">Highest rated</option>
         <option value="name">Name A–Z</option>
       </select>
-      {(open || rated || sort !== "default" || query) && <button onClick={reset}>Reset</button>}
+      {(open || rated || sort !== "default" || query || group || town) && <button onClick={reset}>Reset</button>}
     </div>
   );
 
   return (
-    <main className="bd-page container">
+    <main className="bd-page container" data-service={directory ? slug : undefined}>
       <nav className="bd-trail" aria-label="Breadcrumb">
         <Link to="/">Home</Link><span aria-hidden="true">/</span>
         <Link to="/explore">Explore</Link>
         {category && <><span aria-hidden="true">/</span><strong>{title}</strong></>}
       </nav>
       <section className="bd-hero">
-        <img src={market} alt="" />
+        {directory ? <ServiceArt slug={slug}/> : <img src={market} alt="" />}
         <h1>{title} <span>in {place}</span></h1>
-        <p>Find local shops and services by name, category or town.</p>
+        <p>{directory?.intro || "Find local shops and services by name, category or town."}</p>
         <form role="search" onSubmit={e => {
           e.preventDefault();
           listings.current.focus({ preventScroll: true });
@@ -117,7 +129,7 @@ export default function Explore({
           <button type="submit">Search</button>
         </form>
       </section>
-      <nav className="bd-categories" aria-label="Browse categories">
+      {directory ? <ServiceTabs slug={slug}/> : <nav className="bd-categories" aria-label="Browse categories">
         {[{ name: "All categories", slug: "", icon: "▦" }, ...categories].map(item => {
           const selected = (slug || "") === item.slug;
           return (
@@ -127,14 +139,24 @@ export default function Explore({
             </Link>
           );
         })}
-      </nav>
+      </nav>}
+      {directory && !loading && !error && categoryRows.length > 0 &&
+        <ServiceFilters options={options} total={categoryRows.length} group={group}
+          setGroup={setGroup} town={town} setTown={setTown} />}
       <section ref={listings} tabIndex={-1} className="bd-results" aria-label="Search results">
         {loading ? <BusinessSkeleton count={6} /> : error ? (
           <div role="alert">Couldn’t load businesses in {place}.{" "}
             <button type="button" className="outline-button" onClick={retry}>Try again</button>
           </div>
         ) : (
-          <ListingResults results={results} heading={category ? title : "All listings"}
+          <ListingResults emptyContent={directory && !categoryRows.length ? (
+            <div className="sd-empty">
+              <h2>No {title.toLowerCase()} listings in {place} yet</h2>
+              <p>{district ? "Try another district or explore other local businesses." : "Explore other categories or add your business."}</p>
+              <Link to="/explore">Explore all categories</Link>
+              <Link to="/add-business">List a business →</Link>
+            </div>
+          ) : null} results={results} heading={category ? title : "All listings"}
             search={search} district={place} onResetSearch={reset} filters={filters} />
         )}
       </section>

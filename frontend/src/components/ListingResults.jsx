@@ -198,6 +198,7 @@ export default function ListingResults({
   district = "",
   onResetSearch,
   filters,
+  emptyContent,
 
 }) {
 
@@ -498,13 +499,13 @@ export default function ListingResults({
 
       {!viewingSaved && visibleListings.length === 0 && (
         <>
-        {filters}
-        <SearchEmpty
+        {!emptyContent && filters}
+        {emptyContent || <SearchEmpty
           search={search}
           district={district}
           onReset={onResetSearch}
           filtered={Boolean(filters)}
-        />
+        />}
         </>
       )}
 
