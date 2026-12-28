@@ -26,7 +26,7 @@ def upgrade(source):
 # Require the same commit on main and the successful CI pointer.
 verify_release() {
     local refs live passed
-    refs=$(git ls-remote --exit-code origin refs/heads/main refs/heads/ci-approved) || return 1
+    refs=$(git -C /var/www/localsetu ls-remote --exit-code origin refs/heads/main refs/heads/ci-approved) || return 1
     live=$(echo "$refs" | awk '$2=="refs/heads/main" {print $1}')
     passed=$(echo "$refs" | awk '$2=="refs/heads/ci-approved" {print $1}')
     [ -n "$TARGET" ] && [ "$live" = "$TARGET" ] && [ "$passed" = "$TARGET" ]
@@ -52,12 +52,21 @@ fi
 def install():
     os.umask(0o077)
     with (deploy / "deploy.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX)
         script = deploy / "deploy.sh"
         original = script.read_text()
-        if 'verify_release()' in original:
-            raise SystemExit("CI gate already installed.")
-        updated = upgrade(original)
+        repair = 'verify_release()' in original
+        if repair:
+            old = 'refs=$(git ls-remote --exit-code origin refs/heads/main refs/heads/ci-approved)'
+            fixed = old.replace('git ls-remote', 'git -C /var/www/localsetu ls-remote')
+            if fixed in original:
+                print("CI gate already fixed.")
+                return
+            if original.count(old) != 1:
+                raise SystemExit("Unexpected CI gate. No change.")
+            updated = original.replace(old, fixed)
+        else:
+            updated = upgrade(original)
         if git("branch", "--show-current") != "main":
             raise SystemExit("Expected main")
         head = git("rev-parse", "HEAD")
@@ -71,7 +80,8 @@ def install():
         if git("rev-parse", "FETCH_HEAD") != target:
             raise SystemExit("Main changed; retry")
         git("merge-base", "--is-ancestor", head, target)
-        git("diff", "--quiet", head, target, "--", "backend", "frontend")
+        if not repair:
+            git("diff", "--quiet", head, target, "--", "backend", "frontend")
         with tempfile.NamedTemporaryFile(dir=deploy, mode="w", delete=False) as f:
             f.write(updated)
         candidate = Path(f.name)
