@@ -10,7 +10,7 @@ import SearchPagination from "../components/SearchPagination.jsx";
 import ListingResults from "../components/ListingResults.jsx";
 import "../state/home.css";
 import HeroSearch from "../components/HeroSearch.jsx";
-import johar from "../state/johar.svg";
+import { districtHindi } from "../state/districtHindi.js";
 import districtApi, {
   districtImageUrl
 } from "../services/districtApi.js";
@@ -206,7 +206,10 @@ export default function Home({
           backgroundPosition: "center"
         } : undefined}
       >
-        <img className="jh-johar" src={johar} alt="जोहार झारखंड" lang="hi" />
+        <div className="jh-johar" lang="hi" aria-live="polite" aria-atomic="true">
+          जोहार{" "}
+          <span>{districtHindi[district] || "झारखंड"}</span>
+        </div>
         <h1>Discover<br/><span>{label}.</span></h1>
         <p>
           {districtProfile?.description ||

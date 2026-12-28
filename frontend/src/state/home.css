@@ -39,11 +39,18 @@
  .jh-body a:hover {transform:none;transition:none}
 }
 
-.jh-land .jh-johar {
-  position:absolute; top:7%; right:3%; width:clamp(160px,19vw,310px);
-  background:#09643e; border:1px solid #ffffff6b; border-radius:20px;
-  padding:8px 13px; box-shadow:0 6px 24px #082c2329;
+@font-face {
+  font-family: "Johar Eczar";
+  src: url("./johar.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
 }
+.jh-land .jh-johar {
+  position:absolute; top:9%; right:4%; width:27%; text-align:center;
+  color:#fff; font:700 clamp(32px,4.8vw,82px)/1.05 "Johar Eczar","Noto Serif Devanagari",serif;
+  text-shadow:0 2px 4px #002414,0 0 18px #002414,0 0 36px #002414;
+}
+.jh-johar span { display:block; font-size:.79em; line-height:1.18; }
 .jh-land p { max-width:72%; }
 .jh-find,.jh-picker { color:#143b30; font:500 16px/1.35 "Segoe UI",Arial,sans-serif; }
 .jh-find {
@@ -89,7 +96,7 @@
   .jh-find .jh-go { padding:0 15px; }
 }
 @media(max-width:620px){
-  .jh-land .jh-johar { position:static; display:block; width:142px; margin:0 0 12px auto; padding:4px 8px; border-radius:13px; }
+  .jh-land .jh-johar { position:static; width:fit-content; max-width:100%; margin:0 0 10px auto; font-size:clamp(36px,8vw,46px); }
   .jh-land p { max-width:100%; margin-bottom:18px; }
   .jh-keyword { padding:6px; gap:6px; }
   .jh-keyword svg,.jh-go span { display:none; }
