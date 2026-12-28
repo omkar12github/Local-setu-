@@ -67,6 +67,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.api_security.ApiResponseMiddleware",
 
     "corsheaders.middleware.CorsMiddleware",
 

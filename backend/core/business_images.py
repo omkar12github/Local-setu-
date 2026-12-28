@@ -53,7 +53,7 @@ def optimize_image(upload, slot):
             "image": "Please select an image."
         })
 
-    if upload.size > MAX_UPLOAD_SIZE:
+    if not upload.size or upload.size > MAX_UPLOAD_SIZE:
 
         raise ValidationError({
             "image": "Maximum image size is 5 MB."
@@ -63,7 +63,11 @@ def optimize_image(upload, slot):
 
         upload.seek(0)
 
-        with Image.open(upload) as original:
+        raw = upload.read(MAX_UPLOAD_SIZE + 1)
+        if len(raw) != upload.size:
+            raise ValidationError({"image": "Incomplete or oversized image."})
+
+        with Image.open(BytesIO(raw), formats=("JPEG", "PNG", "WEBP")) as original:
 
             if original.format not in ALLOWED_FORMATS:
 
@@ -83,7 +87,10 @@ def optimize_image(upload, slot):
                     "image": "Animated images are not supported."
                 })
 
-            image = ImageOps.exif_transpose(original)
+            original.verify()
+
+        with Image.open(BytesIO(raw), formats=("JPEG", "PNG", "WEBP")) as source:
+            image = ImageOps.exif_transpose(source)
 
             maximum_size = (
                 (600, 600)
@@ -139,6 +146,7 @@ def optimize_image(upload, slot):
     except (
         UnidentifiedImageError,
         Image.DecompressionBombError,
+        Image.DecompressionBombWarning,
         OSError,
         ValueError,
         SyntaxError,
