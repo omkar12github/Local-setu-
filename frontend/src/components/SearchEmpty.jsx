@@ -5,6 +5,7 @@ import "../styles/searchExperience.css";
 export default function SearchEmpty({
   search,
   district,
+  filtered = false,
   onReset
 }) {
 
@@ -18,7 +19,7 @@ export default function SearchEmpty({
       <h2>
         {search?.trim()
           ? "No matching businesses found"
-          : "No businesses available yet"}
+          : filtered ? "No listings match this selection" : "No businesses available yet"}
       </h2>
 
       <p>
@@ -31,8 +32,7 @@ export default function SearchEmpty({
           </>
         ) : (
           <>
-            No approved businesses are currently
-            available for this selection.
+            {filtered ? "Try clearing filters or choosing another category." : "No approved businesses are currently available for this selection."}
           </>
         )}
       </p>

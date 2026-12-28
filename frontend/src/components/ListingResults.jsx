@@ -197,6 +197,7 @@ export default function ListingResults({
   search = "",
   district = "",
   onResetSearch,
+  filters,
 
 }) {
 
@@ -303,7 +304,7 @@ export default function ListingResults({
 
           </h2>
 
-          <p>
+          <p aria-live="polite">
 
             {viewingSaved && loading
 
@@ -496,11 +497,15 @@ export default function ListingResults({
       =================================== */}
 
       {!viewingSaved && visibleListings.length === 0 && (
+        <>
+        {filters}
         <SearchEmpty
           search={search}
           district={district}
           onReset={onResetSearch}
+          filtered={Boolean(filters)}
         />
+        </>
       )}
 
       {viewingSaved && visibleListings.length === 0 &&
@@ -572,14 +577,14 @@ export default function ListingResults({
           {visibleListings.length > 0 && (
             <div className="ls-discovery-toolbar">
 
-              <div className="ls-discovery-title">
+              {!viewingSaved && filters ? filters : <div className="ls-discovery-title">
                 <span className="ls-discovery-dot" />
                 <strong>
                   {viewingSaved
                     ? "Saved businesses"
                     : "Discover local businesses"}
                 </strong>
-              </div>
+              </div>}
 
               <div
                 className="ls-view-switch"
