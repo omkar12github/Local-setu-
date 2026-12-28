@@ -36,6 +36,8 @@ const navigation = {
     const url="/district/"+d.toLowerCase().replaceAll(" ","-");
     return [url, [[d,url]]];
   })),
+  "/property": [["Property", "/property"]],
+  "/property/listings": [["Property", "/property"], ["Listings", "/property/listings"]],
   "/about": [
     ["About Us", "/about"]
   ]

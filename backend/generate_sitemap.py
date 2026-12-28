@@ -11,6 +11,7 @@ os.environ.setdefault(
 import django
 django.setup()
 
+from core.districts import JHARKHAND_DISTRICTS
 from core.public_business import public_businesses
 from core.shopping_permissions import public_shops, public_products
 from core.job_permissions import public_jobs, public_employers
@@ -30,8 +31,9 @@ STATIC_PAGES = [
     "/jobs",
     "/jobs/listings",
     "/about",
-    "/district/palamu",
-    "/district/garhwa",
+    "/property",
+    "/property/listings",
+    *("/district/" + name.lower().replace(" ", "-") for name in JHARKHAND_DISTRICTS),
 ]
 
 urls = [DOMAIN + path for path in STATIC_PAGES]
@@ -83,18 +85,17 @@ content = ET.tostring(
     xml_declaration=True
 )
 
-for directory in ["public", "dist"]:
-    target = FRONTEND / directory / "sitemap.xml"
+target = FRONTEND / "dist" / "sitemap.xml"
 
-    with tempfile.NamedTemporaryFile(
-        dir=target.parent,
-        delete=False
-    ) as temporary:
-        temp_path = Path(temporary.name)
-        temporary.write(content)
+with tempfile.NamedTemporaryFile(
+    dir=target.parent,
+    delete=False
+) as temporary:
+    temp_path = Path(temporary.name)
+    temporary.write(content)
 
-    temp_path.chmod(0o644)
-    os.replace(temp_path, target)
+temp_path.chmod(0o644)
+os.replace(temp_path, target)
 
 print(f"Total sitemap URLs: {len(urls)}")
 print("Sitemap generated successfully.")

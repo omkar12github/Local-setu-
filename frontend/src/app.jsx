@@ -1,8 +1,8 @@
 import Support, { SupportWidget } from "./components/Support.jsx";
-import PropertyForm from "./pages/property/PropertyForm.jsx";
-import PropertyAdmin from "./pages/property/PropertyAdmin.jsx";
 
-import PropertyDashboard from "./pages/property/PropertyDashboard.jsx";
+
+
+
 import PropertyDetails from "./pages/property/PropertyDetails.jsx";
 import PropertyListings from "./pages/property/PropertyListings.jsx";
 import PropertyHome from "./pages/property/PropertyHome.jsx";
@@ -63,10 +63,10 @@ import EmployerDetails from "./pages/jobs/EmployerDetails.jsx";
 // DASHBOARD PAGES
 // ==========================================
 
-import UserPortal from "./pages/user/UserPortal.jsx";
-import BusinessDashboard from "./pages/BusinessDashboard.jsx";
-import AdminDashboard from "./pages/AdminDashboard.jsx";
-import BusinessImages from "./pages/BusinessImages.jsx";
+
+
+
+
 
 
 // ==========================================
@@ -83,6 +83,14 @@ import { dashboardPath } from "./services/authHelpers.js";
 // ==========================================
 
 import "./styles/dashboard.css";
+
+const PropertyForm = React.lazy(() => import("./pages/property/PropertyForm.jsx"));
+const PropertyAdmin = React.lazy(() => import("./pages/property/PropertyAdmin.jsx"));
+const PropertyDashboard = React.lazy(() => import("./pages/property/PropertyDashboard.jsx"));
+const UserPortal = React.lazy(() => import("./pages/user/UserPortal.jsx"));
+const BusinessDashboard = React.lazy(() => import("./pages/BusinessDashboard.jsx"));
+const AdminDashboard = React.lazy(() => import("./pages/AdminDashboard.jsx"));
+const BusinessImages = React.lazy(() => import("./pages/BusinessImages.jsx"));
 
 
 // ==========================================
@@ -483,6 +491,7 @@ export default function App() {
                   WEBSITE ROUTES
       ================================== */}
 
+      <React.Suspense fallback={<main className="container section" role="status">Loading page…</main>}>
       <Routes>
         <Route path="/support" element={<Support />} />
 
@@ -984,6 +993,7 @@ export default function App() {
         />
 
       </Routes>
+      </React.Suspense>
 
 
       {/* ==================================
