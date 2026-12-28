@@ -1,3 +1,4 @@
+import { OwnerOverview } from "../components/AccountOverview.jsx";
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import {districts as areas} from "../state/districts.js";
 import { useState, useEffect } from "react";
@@ -197,6 +198,7 @@ export default function BusinessDashboard() {
       .catch((err) => {
 
         if (active) {
+          setLoaded(false);
           setError(getAuthError(err));
         }
 
@@ -672,7 +674,7 @@ export default function BusinessDashboard() {
 
   return (
 
-    <main className="up-layout">
+    <main className="up-layout ao-layout">
 
 
       {/* ==================================
@@ -852,153 +854,16 @@ export default function BusinessDashboard() {
         ================================== */}
 
         {activeTab === "overview" && (
-
-          <>
-
-            <section className="up-welcome">
-
-              <span>GROW YOUR LOCAL BUSINESS</span>
-
-              <h1>Welcome, {user.name}!</h1>
-
-              <p>
-                Manage your business listings,
-                reach local customers and grow
-                your presence with LocalSetu.
-              </p>
-
-              <button
-                type="button"
-                className="bp-gold-button"
-                onClick={() => changeTab("add")}
-              >
-                + Add Business
-              </button>
-
-            </section>
-
-
-            {/* BUSINESS STATISTICS */}
-
-            <div className="up-stats">
-
-              {[
-                {
-                  label: "Total Businesses",
-                  icon: "🏪",
-                  value: stats.total,
-                },
-                {
-                  label: "Approved",
-                  icon: "✓",
-                  value: stats.approved,
-                },
-                {
-                  label: "Pending",
-                  icon: "◷",
-                  value: stats.pending,
-                },
-                {
-                  label: "Rejected",
-                  icon: "×",
-                  value: stats.rejected,
-                },
-
-              ].map((item) => (
-
-                <article
-                  className="up-stat-card"
-                  key={item.label}
-                >
-
-                  <div className="up-stat-icon">
-                    {item.icon}
-                  </div>
-
-                  <p>{item.label}</p>
-
-                  <h2>
-                    {loaded ? item.value : "—"}
-                  </h2>
-
-                  <small>
-                    {loading
-                      ? "Loading..."
-                      : "Your listings"}
-                  </small>
-
-                </article>
-
-              ))}
-
-            </div>
-
-
-            {/* RECENT BUSINESSES */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-                  <h2>Recent Businesses</h2>
-                  <p>Manage your latest listings.</p>
-                </div>
-
-                <button
-                  type="button"
-                  className="up-secondary"
-                  onClick={() => changeTab("businesses")}
-                >
-                  View All
-                </button>
-
-              </div>
-
-              {renderBusinessTable(
-                businesses.slice(0, 5)
-              )}
-
-            </section>
-
-
-            {/* NEW JOBS QUICK ACCESS */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>Jobs & Employment</h2>
-
-                  <p>
-                    Manage employer profiles, listing drafts
-                    and recruitment records.
-                  </p>
-
-                </div>
-
-                <button
-                  type="button"
-                  className="up-primary"
-                  onClick={() => changeTab("jobs")}
-                >
-                  Manage Jobs →
-                </button>
-
-              </div>
-
-            </section>
-
-          </>
-
+          <OwnerOverview user={user} stats={stats} ready={loaded && !loading}
+            changeTab={changeTab}
+            showBusinesses={status => {
+              setSearch("");
+              setFilter(status);
+              changeTab("businesses");
+            }}>
+            {renderBusinessTable(businesses.slice(0, 5))}
+          </OwnerOverview>
         )}
-
-
-        {/* ==================================
-                  MY BUSINESSES
-        ================================== */}
 
         {activeTab === "businesses" && (
 

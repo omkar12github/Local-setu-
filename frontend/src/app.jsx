@@ -863,8 +863,8 @@ export default function App() {
             <ProtectedRoute roles={["user"]}>
 
               <UserPortal
+                key={user?.id}
                 categories={categories}
-                listings={listings}
                 district={district}
                 changeDistrict={changeDistrict}
               />
@@ -885,7 +885,7 @@ export default function App() {
 
             <ProtectedRoute roles={["business"]}>
 
-              <BusinessDashboard />
+              <BusinessDashboard key={user?.id} />
 
             </ProtectedRoute>
 

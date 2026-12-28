@@ -1,0 +1,340 @@
+.ao-layout {
+  max-width: 1700px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.ao-layout .up-sidebar {
+  top: 80px;
+  padding: 20px 14px;
+  max-height: calc(100dvh - 80px);
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 0 0 22px 0;
+}
+.ao-layout .up-brand {
+  display: none;
+}
+.ao-layout .up-sidebar-profile {
+  margin-bottom: 20px;
+}
+.ao-layout .up-menu {
+  gap: 4px;
+}
+.ao-layout .up-menu-item {
+  padding: 10px 12px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.ao-layout .up-menu-item.active {
+  color: #123d2f;
+  background: #ffda86;
+  box-shadow: none;
+}
+.ao-layout .up-sidebar-logout {
+  margin-top: 16px;
+}
+.ao-layout .up-topbar {
+  margin-bottom: 16px;
+}
+.ao-layout .up-topbar h2 {
+  margin-top: 0;
+}
+.ao-layout .up-content {
+  padding-bottom: 96px;
+}
+.ao-layout :focus-visible {
+  outline: 3px solid #d88a22;
+  outline-offset: 2px;
+}
+.ao-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.ao-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 30px 4%;
+  color: white;
+  background: linear-gradient(114deg, #063e32, #0a664e 63%, #309672);
+  border-radius: 22px;
+}
+.ao-hero img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 39%;
+  max-width: 420px;
+  z-index: -1;
+}
+.ao-hero small {
+  color: #ffdf93;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.ao-hero h1 {
+  color: white;
+  max-width: 66%;
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  margin: 7px 0;
+}
+.ao-hero p {
+  color: #def7eb;
+  max-width: 60%;
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+.ao-layout .ao-hero :is(button, a) {
+  display: inline-block;
+  padding: 12px 18px;
+  font:
+    700 15px/1.4 "Segoe UI",
+    sans-serif;
+  background: #ffce70;
+  border: none;
+  border-radius: 11px;
+  color: #113d30;
+}
+.ao-hero :is(button, a):hover {
+  background: #ffe398;
+}
+.ao-metrics,
+.ao-shortcuts,
+.ao-columns {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ao-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ao-layout .ao-metric,
+.ao-card,
+.ao-shortcuts > * {
+  background: white;
+  border: 1px solid #dce8e1;
+  border-radius: 16px;
+  text-align: left;
+  color: #103e31;
+}
+.ao-layout .ao-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 17px;
+  gap: 6px;
+}
+.ao-metric span {
+  color: #4f675e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ao-metric strong {
+  font-size: clamp(21px, 2vw, 28px);
+  line-height: 1.22;
+  max-width: 100%;
+}
+.ao-metric small {
+  margin-top: auto;
+  color: #106448;
+  font-weight: 600;
+}
+.ao-layout .ao-metric:nth-child(2) {
+  background: #e4f7eb;
+}
+.ao-layout .ao-metric:nth-child(3) {
+  background: #fff3d9;
+  border-color: #f1e0ba;
+}
+.ao-layout .ao-metric:nth-child(4) {
+  background: #efedfc;
+  border-color: #e1dcfa;
+}
+.ao-layout .ao-shortcuts > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+.ao-shortcuts span {
+  color: #147c59;
+}
+.ao-layout .ao-metric:hover,
+.ao-shortcuts > *:hover {
+  border-color: #258963;
+  box-shadow: 0 5px 14px #09492d10;
+}
+.ao-card {
+  padding: 20px;
+  min-width: 0;
+}
+.ao-card h2 {
+  font-size: 20px;
+  color: #103e31;
+  margin: 0;
+}
+.ao-card p {
+  color: #546b63;
+  margin: 14px 0;
+}
+.ao-card > a:not(.ao-place),
+.ao-card > button,
+.ao-row button,
+.ao-card p a {
+  display: inline-block;
+  padding: 9px 0;
+  background: none;
+  border: 0;
+  color: #106448;
+  font-weight: 600;
+}
+.ao-place,
+.ao-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.ao-place {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1ef;
+}
+.ao-place:hover strong,
+.ao-card > button:hover,
+.ao-row button:hover {
+  text-decoration: underline;
+}
+.ao-place > div {
+  flex: 1;
+  min-width: 0;
+}
+.ao-place > span:first-child {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #e1f4e9;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.ao-place small {
+  color: #53695f;
+  display: block;
+}
+.ao-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ao-tags > * {
+  font-size: 14px;
+  color: #194f3e;
+  background: #f0f7f3;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.ao-tags a:hover {
+  background: #daf1e3;
+}
+@media (max-width: 1120px) {
+  .ao-metrics,
+  .ao-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .ao-layout.up-layout {
+    display: block;
+  }
+  .ao-layout .up-sidebar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 0;
+  }
+  .ao-layout .up-sidebar-profile,
+  .ao-layout .up-menu-title {
+    display: none;
+  }
+  .ao-layout .up-menu {
+    display: flex;
+    flex-direction: row;
+    overflow: auto;
+    min-width: 0;
+    padding: 4px;
+  }
+  .ao-layout .up-menu-item {
+    width: auto;
+    flex: none;
+    gap: 6px;
+  }
+  .ao-layout .up-sidebar-logout {
+    flex: none;
+    width: auto;
+    margin: 0;
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 650px) {
+  .ao-layout .up-topbar {
+    flex-direction: row;
+    align-items: center;
+  }
+  .ao-layout .up-topbar h2 {
+    font-size: 22px;
+  }
+  .ao-layout .up-location {
+    max-width: 46%;
+    padding: 8px;
+  }
+  .ao-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ao-layout .ao-shortcuts > * {
+    font-size: 13px;
+    padding: 12px 9px;
+  }
+  .ao-hero {
+    padding: 20px 16px;
+  }
+  .ao-hero h1 {
+    max-width: 100%;
+  }
+  .ao-hero p {
+    max-width: 100%;
+    margin-bottom: 36px;
+    font-size: 14px;
+  }
+  .ao-hero img {
+    width: 44%;
+  }
+  .ao-layout .ao-hero :is(button, a) {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .ao-layout .ao-metric,
+  .ao-card {
+    padding: 13px;
+  }
+  .ao-stack {
+    gap: 14px;
+  }
+  .ao-metrics,
+  .ao-shortcuts {
+    gap: 8px;
+  }
+  .ao-row {
+    flex-wrap: wrap;
+  }
+}

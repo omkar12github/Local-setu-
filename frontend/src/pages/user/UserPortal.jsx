@@ -1,3 +1,4 @@
+import { CustomerOverview } from "../../components/AccountOverview.jsx";
 import {districts as areas} from "../../state/districts.js";
 import { useState } from "react";
 
@@ -32,18 +33,6 @@ import JobSeekerDashboard from "../../components/jobs/JobSeekerDashboard.jsx";
 // ==========================================
 
 import "../../styles/userDashboard.css";
-
-
-// ==========================================
-// LISTING KEY
-// ==========================================
-
-function listingKey(item) {
-  return (
-    item.id ??
-    `${item.district}/${item.category}/${item.name}`
-  );
-}
 
 
 // ==========================================
@@ -90,7 +79,6 @@ const menuItems = [
 
 export default function UserPortal({
   categories = [],
-  listings = [],
   district = "",
   changeDistrict,
 }) {
@@ -109,8 +97,6 @@ export default function UserPortal({
   const {
     savedCount,
     loaded: savedBusinessesLoaded,
-    loading: savedBusinessesLoading,
-    stats: savedBusinessStats,
   } = useSavedBusinesses();
 
 
@@ -156,15 +142,7 @@ export default function UserPortal({
 
 
   // ========================================
-  // LOCAL RECOMMENDATIONS
-  // ========================================
-
-  const localListings = listings.filter(
-    (item) => !district || item.district === district
-  );
-
-  const recommendations =
-    localListings.slice(0, 4);
+  // ACCOUNT AVATAR
 
   const initial =
     user.name?.charAt(0).toUpperCase() || "U";
@@ -183,23 +161,6 @@ export default function UserPortal({
     setSearchParams({ tab });
 
     window.scrollTo(0, 0);
-
-  }
-
-
-  // ========================================
-  // CATEGORY URL
-  // ========================================
-
-  function categoryUrl(categoryName) {
-
-    const category = categories.find(
-      (item) => item.name === categoryName
-    );
-
-    return category
-      ? `/explore/${category.slug}`
-      : "/explore";
 
   }
 
@@ -298,7 +259,7 @@ export default function UserPortal({
 
   return (
 
-    <main className="up-layout">
+    <main className="up-layout ao-layout">
 
 
       {/* ==================================
@@ -396,7 +357,8 @@ export default function UserPortal({
           ))}
 
 
-          {/* EXPLORE PAGE */}
+          <Link to="/property/saved" className="up-menu-item">Saved properties</Link>
+          <Link to="/support?view=inbox" className="up-menu-item">My support tickets</Link>
 
           <Link
             to="/explore"
@@ -522,512 +484,9 @@ export default function UserPortal({
         ================================== */}
 
         {activeTab === "overview" && (
-
-          <>
-
-
-            {/* WELCOME SECTION */}
-
-            <section className="up-welcome">
-
-              <span>
-                YOUR LOCAL COMMUNITY
-              </span>
-
-              <h1>
-
-                Welcome back, {user.name}!
-
-              </h1>
-
-              <p>
-
-                Discover local businesses,
-                services, jobs and opportunities
-                around your district.
-
-              </p>
-
-              <Link to="/explore">
-
-                Explore {district || "Jharkhand"} →
-
-              </Link>
-
-            </section>
-
-
-            {/* ==================================
-                       STATISTICS
-            ================================== */}
-
-            <div className="up-stats">
-
-
-              {/* SAVED BUSINESSES */}
-
-              <article className="up-stat-card">
-
-                <div className="up-stat-icon">
-                  ♥
-                </div>
-
-                <p>Saved Businesses</p>
-
-                <h2>
-
-                  {savedBusinessesLoaded
-                    ? savedCount
-                    : "—"}
-
-                </h2>
-
-                <small>
-
-                  {savedBusinessesLoading
-
-                    ? "Loading favourites..."
-
-                    : savedBusinessesLoaded
-
-                      ? "Saved in your account"
-
-                      : "Saved count unavailable"}
-
-                </small>
-
-              </article>
-
-
-              {/* USER DISTRICT */}
-
-              <article className="up-stat-card">
-
-                <div className="up-stat-icon">
-                  📍
-                </div>
-
-                <p>My District</p>
-
-                <h2>
-
-                  {user.district || "Not selected"}
-
-                </h2>
-
-                <small>Jharkhand, India</small>
-
-              </article>
-
-
-              {/* LOCAL LISTINGS */}
-
-              <article className="up-stat-card">
-
-                <div className="up-stat-icon">
-                  🏪
-                </div>
-
-                <p>Local Listings</p>
-
-                <h2>{localListings.length}</h2>
-
-                <small>In {district || "Jharkhand"}</small>
-
-              </article>
-
-
-              {/* ACCOUNT STATUS */}
-
-              <article className="up-stat-card">
-
-                <div className="up-stat-icon">
-                  👤
-                </div>
-
-                <p>Account Status</p>
-
-                <h2>Active</h2>
-
-                <small>
-
-                  {user.is_verified
-                    ? "Verified account"
-                    : "Verification pending"}
-
-                </small>
-
-              </article>
-
-            </div>
-
-
-            {/* ==================================
-                   DISTRICT SAVED BUSINESSES
-            ================================== */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>My Saved Businesses</h2>
-
-                  <p>
-
-                    Your favourite businesses
-                    across Jharkhand.
-
-                  </p>
-
-                </div>
-
-                <button
-
-                  type="button"
-
-                  className="up-secondary"
-
-                  onClick={() =>
-                    changeTab("saved")
-                  }
-
-                >
-
-                  View All →
-
-                </button>
-
-              </div>
-
-
-              <div className="up-stats">
-
-
-                {Object.entries(savedBusinessStats?.byDistrict || {}).map(([name,count]) =>
-                  <article key={name} className="up-stat-card"><p>{name} Favourites</p><h2>{count}</h2></article>)}
-              </div>
-              {savedBusinessesLoaded &&
-                savedCount === 0 && (
-
-                  <div className="up-empty">
-
-                    <div>♡</div>
-
-                    <h2>No favourites yet</h2>
-
-                    <p>
-
-                      Explore local businesses and
-                      save your favourite places.
-
-                    </p>
-
-                    <Link
-                      to="/explore"
-                      className="up-primary"
-                    >
-
-                      Explore Businesses
-
-                    </Link>
-
-                  </div>
-
-                )}
-
-            </section>
-
-
-            {/* ==================================
-                       MY SHOPPING
-            ================================== */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>My Shopping</h2>
-
-                  <p>
-
-                    Access your personal
-                    Shopping & Retail workspace.
-
-                  </p>
-
-                </div>
-
-                <button
-
-                  type="button"
-
-                  className="up-primary"
-
-                  onClick={() =>
-                    changeTab("shopping")
-                  }
-
-                >
-
-                  My Shopping →
-
-                </button>
-
-              </div>
-
-            </section>
-
-
-            {/* ==================================
-                       MY CAREERS
-                       STEP 23.20 - NEW
-            ================================== */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>My Careers</h2>
-
-                  <p>
-
-                    Manage your existing career profile,
-                    saved records, application history
-                    and privacy settings.
-
-                  </p>
-
-                </div>
-
-                <button
-
-                  type="button"
-
-                  className="up-primary"
-
-                  onClick={() =>
-                    changeTab("careers")
-                  }
-
-                >
-
-                  My Careers →
-
-                </button>
-
-              </div>
-
-            </section>
-
-
-            {/* ==================================
-                       QUICK ACCESS
-            ================================== */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>Quick Access</h2>
-
-                  <p>
-
-                    Find everything around you.
-
-                  </p>
-
-                </div>
-
-                <Link to="/explore">
-
-                  View all →
-
-                </Link>
-
-              </div>
-
-
-              <div className="up-category-grid">
-
-                {categories.map((category) => (
-
-                  <Link
-
-                    key={category.slug}
-
-                    to={`/explore/${category.slug}`}
-
-                    className="up-category-card"
-
-                  >
-
-                    <span>{category.icon}</span>
-
-                    <strong>
-                      {category.name}
-                    </strong>
-
-                    <small>Explore →</small>
-
-                  </Link>
-
-                ))}
-
-              </div>
-
-            </section>
-
-
-            {/* ==================================
-                     RECOMMENDATIONS
-            ================================== */}
-
-            <section className="up-section">
-
-              <div className="up-section-heading">
-
-                <div>
-
-                  <h2>
-
-                    Discover {district || "Jharkhand"}
-
-                  </h2>
-
-                  <p>
-
-                    Local recommendations from
-                    your selected district.
-
-                  </p>
-
-                </div>
-
-                <Link to="/explore">
-
-                  View all →
-
-                </Link>
-
-              </div>
-
-
-              {recommendations.length > 0 ? (
-
-                <div className="up-listing-grid">
-
-                  {recommendations.map((item) => {
-
-                    const isPublicBusiness =
-                      item.id != null &&
-                      item.isSample !== true;
-
-                    return (
-
-                      <article
-
-                        key={listingKey(item)}
-
-                        className="up-listing-card"
-
-                      >
-
-                        <span className="up-tag">
-
-                          {item.category}
-
-                        </span>
-
-                        <h3>{item.name}</h3>
-
-                        <small>
-
-                          📍 {item.location}
-
-                        </small>
-
-                        <p>{item.details}</p>
-
-                        <Link
-
-                          to={
-                            isPublicBusiness
-
-                              ? `/business/${item.id}`
-
-                              : categoryUrl(
-                                  item.category
-                                )
-                          }
-
-                        >
-
-                          {isPublicBusiness
-
-                            ? "View Details →"
-
-                            : "Explore Category →"}
-
-                        </Link>
-
-                      </article>
-
-                    );
-
-                  })}
-
-                </div>
-
-              ) : (
-
-                <div className="up-empty">
-
-                  <div>🏪</div>
-
-                  <h2>
-
-                    No local listings yet
-
-                  </h2>
-
-                  <p>
-
-                    More businesses will appear
-                    as they become available.
-
-                  </p>
-
-                  <Link
-                    to="/explore"
-                    className="up-primary"
-                  >
-
-                    Explore Local
-
-                  </Link>
-
-                </div>
-
-              )}
-
-            </section>
-
-          </>
-
+          <CustomerOverview user={user} district={district} categories={categories}
+            changeTab={changeTab} explore={() => navigate("/explore")} />
         )}
-
-
-        {/* ==================================
-                 SAVED BUSINESSES PAGE
-        ================================== */}
 
         {activeTab === "saved" && (
 
