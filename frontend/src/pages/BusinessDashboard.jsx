@@ -765,6 +765,7 @@ export default function BusinessDashboard() {
           ))}
 
 
+          <Link to="/support?view=inbox" className="up-menu-item">My support tickets</Link>
           <Link to="/" className="up-menu-item">
 
             <span>⌂</span>

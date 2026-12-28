@@ -42,6 +42,7 @@ export default function Login() {
     searchParams.get("next") === "add-business";
 
   function destination(role) {
+    if (searchParams.get("next") === "support") return "/support?view=inbox";
 
     if (fromAddBusiness && role === "business") {
       return "/add-business";

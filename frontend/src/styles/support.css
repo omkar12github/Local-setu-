@@ -1,0 +1,234 @@
+.su {
+  color: #123e31;
+  font:
+    16px/1.55 "Segoe UI",
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.su button,
+.su a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #cfe3da;
+  color: #12563f;
+  font:
+    600 15px/1.4 "Segoe UI",
+    Arial,
+    sans-serif;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  max-width: 100%;
+}
+.su button:hover,
+.su a:hover {
+  background: #e5f6ed;
+}
+.su button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.su :focus-visible {
+  outline: 3px solid #e99b29;
+  outline-offset: 2px;
+}
+.su .su-primary,
+.su .su-float,
+.su button[aria-pressed="true"] {
+  background: #086448;
+  color: white;
+  border-color: #086448;
+}
+.su .su-primary:hover,
+.su .su-float:hover {
+  background: #064532;
+}
+.su .su-float {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  right: 22px;
+  z-index: 90;
+  border: 2px solid white;
+  padding: 13px 20px;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px #07382940;
+}
+.su dialog {
+  padding: 0;
+  color: inherit;
+  border: none;
+  border-radius: 22px;
+  margin: auto 20px 24px auto;
+  width: min(380px, calc(100vw - 40px));
+  max-height: 85dvh;
+}
+.su dialog > div {
+  padding: 22px;
+}
+.su dialog::backdrop {
+  background: #04241d65;
+}
+.su .su-stack,
+.su-contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-content: start;
+}
+.su-contacts {
+  padding-top: 14px;
+  border-top: 1px solid #dceae2;
+}
+.su-contacts a {
+  background: #eff9f3;
+}
+.su-page {
+  padding: 26px 0 72px;
+  min-height: 65vh;
+}
+.su-page .su-hero {
+  background: linear-gradient(115deg, #06372c, #107655);
+  color: white;
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: 24px;
+}
+.su-hero div {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffdc91;
+}
+.su-hero h1 {
+  margin: 6px 0;
+  color: white;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.su-hero p {
+  color: #dcf6ec;
+}
+.su .su-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.su .su-line > * {
+  min-width: 0;
+}
+.su .su-line h2 {
+  margin-right: auto;
+}
+.su nav {
+  padding: 18px 0;
+}
+.su-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+}
+.su-card {
+  padding: clamp(16px, 3vw, 32px);
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #dceae2;
+}
+.su h2 {
+  font-size: 22px;
+  color: #123e31;
+  line-height: 1.25;
+}
+.su details {
+  padding: 17px 0;
+  border-bottom: 1px solid #dceae2;
+}
+.su summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.su details p,
+.su article p {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+.su small {
+  color: #526d62;
+  font-size: 14px;
+}
+.su label {
+  font-weight: 600;
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+.su input,
+.su select,
+.su textarea {
+  display: block;
+  min-width: 0;
+  border: 1px solid #c8ddd2;
+  padding: 11px;
+  width: 100%;
+  border-radius: 10px;
+  color: #153d31;
+  font:
+    400 16px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+  background: white;
+}
+.su .su-line input {
+  flex: 1;
+}
+.su .su-row {
+  display: grid;
+  justify-content: stretch;
+}
+.su .su-row strong {
+  font-size: 18px;
+}
+.su article,
+.su [role="status"],
+.su [role="alert"] {
+  padding: 16px;
+  background: #f3f7f6;
+  border-radius: 12px;
+}
+.su article.su-staff,
+.su [role="status"] {
+  background: #ddf6e9;
+}
+.su [role="alert"] {
+  background: #fff1ed;
+  color: #952819;
+}
+.su article img {
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+@media (max-width: 750px) {
+  .su-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .su .su-float {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    right: 12px;
+    padding: 12px;
+  }
+  .su-float span {
+    display: none;
+  }
+  .su .su-line label {
+    flex-basis: 100%;
+  }
+  .su nav a {
+    flex: auto;
+    padding: 10px;
+  }
+}

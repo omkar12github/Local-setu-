@@ -12,6 +12,7 @@ from .views import (
 
 
 urlpatterns = [
+    path("support/", include("core.support")),
 
     # ======================================
     # ADMIN PROPERTY MANAGEMENT

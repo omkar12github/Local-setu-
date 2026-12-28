@@ -40,6 +40,7 @@ export function AccountDashboard({
             </Link>
           ))}
 
+          <Link to="/support?view=inbox">My support tickets</Link>
           <a href="#my-profile">My Profile</a>
         </nav>
 

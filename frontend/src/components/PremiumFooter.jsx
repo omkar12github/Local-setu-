@@ -16,7 +16,8 @@ export default function PremiumFooter({ changeDistrict }) {
     ["Shopping", "/shopping"],
     ["Jobs", "/jobs"],
     ["Properties", "/explore/property"],
-    ["About Us", "/about"]
+    ["About Us", "/about"],
+    ["Help & support", "/support"]
   ];
 
   const services = [

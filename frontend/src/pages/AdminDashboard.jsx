@@ -639,6 +639,7 @@ export default function AdminDashboard() {
           ))}
 
 
+          <Link to="/support?view=inbox" className="up-menu-item">Support desk</Link>
           {/* WEBSITE HOME */}
 
           <Link

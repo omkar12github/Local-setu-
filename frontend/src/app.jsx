@@ -1,3 +1,4 @@
+import Support, { SupportWidget } from "./components/Support.jsx";
 import PropertyForm from "./pages/property/PropertyForm.jsx";
 import PropertyAdmin from "./pages/property/PropertyAdmin.jsx";
 
@@ -483,6 +484,7 @@ export default function App() {
       ================================== */}
 
       <Routes>
+        <Route path="/support" element={<Support />} />
 
         <Route
           path="/property/owner/add"
@@ -988,6 +990,7 @@ export default function App() {
                   WEBSITE FOOTER
       ================================== */}
 
+      <SupportWidget />
       <PremiumFooter changeDistrict={changeDistrict} />
 
     </>

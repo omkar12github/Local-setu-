@@ -1589,3 +1589,5 @@ from .property_models import (
     PropertyReport,
     PropertyModerationLog,
 )
+
+from .support_models import SupportContact, SupportTicket, SupportMessage
