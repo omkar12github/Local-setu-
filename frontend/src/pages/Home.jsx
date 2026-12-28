@@ -9,6 +9,8 @@ import SearchPagination from "../components/SearchPagination.jsx";
 
 import ListingResults from "../components/ListingResults.jsx";
 import "../state/home.css";
+import HeroSearch from "../components/HeroSearch.jsx";
+import johar from "../state/johar.svg";
 import districtApi, {
   districtImageUrl
 } from "../services/districtApi.js";
@@ -204,33 +206,19 @@ export default function Home({
           backgroundPosition: "center"
         } : undefined}
       >
-        <div className="jh-welcome"><span aria-hidden="true">🙏</span>JOHAR<br/>{label.toUpperCase()}</div>
+        <img className="jh-johar" src={johar} alt="जोहार झारखंड" lang="hi" />
         <h1>Discover<br/><span>{label}.</span></h1>
         <p>
           {districtProfile?.description ||
             `Find local shops, jobs, homes and services in ${label}.`}
         </p>
-        <form role="search" onSubmit={event => {
-          event.preventDefault();
-          saveSearch(search);
-          document.getElementById("listings")?.scrollIntoView();
-        }}>
-          <select aria-label="Search district" value={district}
-            onChange={event => changeDistrict(event.target.value)}>
-            <option value="">All districts</option>
-            {districts.map(d => <option key={d}>{d}</option>)}
-          </select>
-          <input type="search" list="business-suggestions" maxLength={150} aria-label={"Search businesses in " + label}
-            placeholder="Search businesses, towns or services" value={search}
-            onChange={event => setSearch(event.target.value)}/>
-          <datalist id="business-suggestions">
-            {suggestions.map(name => (
-              <option key={name} value={name} />
-            ))}
-          </datalist>
-
-          <button type="submit">Search</button>
-        </form>
+        <HeroSearch district={district} changeDistrict={changeDistrict}
+          search={search} setSearch={setSearch} suggestions={suggestions}
+          onSearch={() => {
+            saveSearch(search);
+            document.getElementById("listings")?.scrollIntoView();
+          }}
+        />
       </section>
       <div className="jh-body">
         <section id="categories">
