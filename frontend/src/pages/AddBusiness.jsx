@@ -1,5 +1,5 @@
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
-import {districts as areas} from "../state/districts.js";
+import BusinessLocationFields from "../components/BusinessLocationFields.jsx";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -37,6 +37,9 @@ export default function AddBusiness({ district }) {
       category: form.get("category"),
       district: form.get("district"),
       town: form.get("town").trim(),
+      locality: String(form.get("locality") || "").trim(),
+      street: String(form.get("street") || "").trim(),
+      landmark: String(form.get("landmark") || "").trim(),
       pincode: form.get("pincode").trim(),
       phone: form.get("phone").trim(),
 
@@ -332,43 +335,45 @@ export default function AddBusiness({ district }) {
 
                     {/* DISTRICT */}
 
-                    <div className="form-group">
-
-                      <label htmlFor="business-district">
-                        District *
-                      </label>
-
-                      <select
-                        id="business-district"
-                        name="district"
-                        defaultValue={district || ""}
-                        required
-                      >
-
-                        <option value="">Choose district</option>{areas.map(d => <option key={d} value={d}>{d}</option>)}
-
-                      </select>
-
-                    </div>
+                    <BusinessLocationFields
+        initial={{ district }}
+        prefix="registration"
+    />
 
 
                     {/* TOWN / LOCALITY */}
 
+
+
+
+
+
                     <div className="form-group">
-
-                      <label htmlFor="town">
-                        Town / Locality *
+                      <label htmlFor="street">
+                        Road / Street
                       </label>
-
                       <input
-                        id="town"
-                        name="town"
-                        placeholder="Enter town or locality"
-                        required
+                        id="street"
+                        name="street"
+                        maxLength={150}
+                        placeholder="Enter road or street name"
                       />
-
                     </div>
 
+                    <div className="form-group">
+                      <label htmlFor="landmark">
+                        Landmark
+                      </label>
+                      <input
+                        id="landmark"
+                        name="landmark"
+                        maxLength={150}
+                        placeholder="Nearby landmark"
+                      />
+                      <small>
+                        Searchable when your address is public.
+                      </small>
+                    </div>
 
                     {/* PINCODE */}
 

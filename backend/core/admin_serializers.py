@@ -1,4 +1,3 @@
-
 from rest_framework import serializers
 
 from .models import User, Business
@@ -58,6 +57,9 @@ class AdminBusinessSerializer(serializers.ModelSerializer):
             "category",
             "district",
             "town",
+            "locality",
+            "street",
+            "landmark",
             "pincode",
             "phone",
             "email",

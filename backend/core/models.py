@@ -175,6 +175,24 @@ class Business(models.Model):
 
     town = models.CharField(max_length=100)
 
+    locality = models.CharField(
+        max_length=150,
+        blank=True,
+        default=""
+    )
+
+    street = models.CharField(
+        max_length=150,
+        blank=True,
+        default=""
+    )
+
+    landmark = models.CharField(
+        max_length=150,
+        blank=True,
+        default=""
+    )
+
     pincode = models.CharField(
         max_length=6,
         validators=[
