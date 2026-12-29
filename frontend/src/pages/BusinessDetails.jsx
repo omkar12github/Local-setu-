@@ -562,6 +562,7 @@ export default function BusinessDetails({
         <BusinessContactActions
           key={business.id}
           business={business}
+          showDetails
         />
 
       </section>
@@ -991,6 +992,7 @@ export default function BusinessDetails({
         <BusinessContactActions
           key={business.id}
           business={business}
+          showDetails
         />
       </div>
 

@@ -50,7 +50,7 @@ function Icon({ type }) {
   );
 }
 
-export default function BusinessContactActions({ business }) {
+export default function BusinessContactActions({ business, showDetails = false }) {
   const [message, setMessage] = useState("");
   const [manualLink, setManualLink] = useState("");
 
@@ -60,6 +60,8 @@ export default function BusinessContactActions({ business }) {
   const address = String(
     business.contact_address || ""
   ).trim();
+
+  const demoAddress = address.startsWith("DEMO ONLY - ");
 
   const name = business.name || business.business_name;
 
@@ -119,9 +121,52 @@ export default function BusinessContactActions({ business }) {
   return (
     <div className="ls-business-contact">
 
+      {showDetails && (address || phone || whatsapp) && (
+        <dl className="ls-contact-details">
+
+          {demoAddress ? (
+            <>
+              <div>
+                <dt>Demo contact number</dt>
+                <dd>00000 00000 (Demo only)</dd>
+              </div>
+
+              <div>
+                <dt>Demo email</dt>
+                <dd>contact-{business.id}@example.invalid</dd>
+              </div>
+            </>
+          ) : (
+            <>
+              {phone && (
+                <div>
+                  <dt>Contact number</dt>
+                  <dd>+91 {phone}</dd>
+                </div>
+              )}
+
+              {whatsapp && (
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd>+91 {whatsapp}</dd>
+                </div>
+              )}
+            </>
+          )}
+
+          {address && (
+            <div className="ls-full-address">
+              <dt>Full business address</dt>
+              <dd>{address}</dd>
+            </div>
+          )}
+
+        </dl>
+      )}
+
       <div className="ls-contact-buttons">
 
-        {phone && (
+        {phone && !demoAddress && (
           <a
             className="ls-quick-action ls-action-call"
             href={`tel:+91${phone}`}
@@ -132,7 +177,7 @@ export default function BusinessContactActions({ business }) {
           </a>
         )}
 
-        {whatsapp && (
+        {whatsapp && !demoAddress && (
           <a
             className="ls-quick-action ls-action-whatsapp"
             href={whatsappUrl}
@@ -145,7 +190,7 @@ export default function BusinessContactActions({ business }) {
           </a>
         )}
 
-        {address && (
+        {address && !demoAddress && (
           <a
             className="ls-quick-action ls-action-directions"
             href={directions}
