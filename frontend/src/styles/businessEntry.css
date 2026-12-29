@@ -1,0 +1,399 @@
+.be-page {
+  min-height: 85vh;
+  padding: 55px 4%;
+  background:
+    radial-gradient(circle at 10% 15%,#e2f4e7,transparent 35%),
+    radial-gradient(circle at 95% 85%,#fff1d9,transparent 30%),
+    #f5f9f6;
+  color: #153b30;
+}
+
+.be-page * {
+  box-sizing: border-box;
+}
+
+.be-wrapper {
+  max-width: 1160px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  border-radius: 30px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #deebe2;
+  box-shadow: 0 24px 80px rgba(5,65,42,.12);
+}
+
+.be-promo {
+  padding: 50px 42px;
+  background:
+    radial-gradient(circle at 85% 70%,#21825c,transparent 48%),
+    linear-gradient(145deg,#062f27,#096044);
+  color: white;
+}
+
+.be-badge {
+  display: inline-flex;
+  padding: 9px 15px;
+  background: #ffffff15;
+  border: 1px solid #ffffff30;
+  border-radius: 50px;
+  color: #d7faab;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.be-promo h1 {
+  font-size: clamp(42px,4.5vw,65px);
+  color: white;
+  line-height: 1.07;
+  letter-spacing: -2px;
+  margin: 30px 0 18px;
+  font-weight: 900;
+}
+
+.be-promo h1 span {
+  color: #d8fc86;
+}
+
+.be-promo p {
+  color: #daeee3;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.be-store {
+  max-width: 270px;
+  margin: 24px auto;
+  filter: drop-shadow(0 18px 18px #002b2755);
+}
+
+.be-benefits {
+  display: grid;
+  gap: 13px;
+}
+
+.be-benefits > div {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.be-benefits span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #ffffff18;
+  color: #daff90;
+  font-weight: 800;
+}
+
+.be-form-panel {
+  padding: 46px;
+  min-width: 0;
+}
+
+.be-tabs {
+  display: flex;
+  background: #eff5f1;
+  border-radius: 15px;
+  padding: 5px;
+  gap: 5px;
+}
+
+.be-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 14px 8px;
+  border-radius: 11px;
+  color: #587268;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.be-tabs button.active {
+  color: #075a40;
+  background: white;
+  box-shadow: 0 3px 12px #153e2517;
+}
+
+.be-heading {
+  margin: 30px 0 25px;
+}
+
+.be-heading > span {
+  font-size: 11px;
+  color: #08794e;
+  letter-spacing: 1.8px;
+  font-weight: 800;
+}
+
+.be-heading h2 {
+  margin: 9px 0;
+  color: #123c2e;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.be-heading p {
+  font-size: 14px;
+  color: #65796e;
+}
+
+.be-form fieldset {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.be-form label {
+  display: block;
+  min-width: 0;
+  color: #244839;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.be-form input,
+.be-form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 13px 15px;
+  border: 1px solid #d5e3da;
+  border-radius: 12px;
+  background: #fbfdfb;
+  color: #1d392d;
+  font-size: 15px;
+  font-weight: 400;
+  transition: .2s;
+}
+
+.be-form input:focus,
+.be-form select:focus {
+  outline: none;
+  background: white;
+  border-color: #087448;
+  box-shadow: 0 0 0 4px #08744815;
+}
+
+.be-form input::placeholder {
+  color: #899a91;
+}
+
+.be-full {
+  grid-column: 1/-1;
+}
+
+.be-password {
+  position: relative;
+}
+
+.be-password input {
+  padding-right: 75px;
+}
+
+.be-password button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #08744a;
+  font-weight: 750;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.be-submit {
+  background: linear-gradient(135deg,#08734d,#064730);
+  border: none;
+  border-radius: 13px;
+  color: white;
+  padding: 17px;
+  min-height: 56px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #086b4125;
+  transition: .2s;
+}
+
+.be-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px #086b4135;
+}
+
+.be-page button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.be-form small {
+  color: #65796e;
+  line-height: 1.5;
+}
+
+.be-success,
+.be-error {
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.be-success {
+  background: #e9f9ec;
+  color: #09613d;
+  border: 1px solid #bde7ca;
+  margin-bottom: 20px;
+}
+
+.be-error {
+  background: #fff0ed;
+  color: #a02c20;
+  border: 1px solid #f5c8c3;
+}
+
+.be-footer {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 13px;
+  color: #60766a;
+}
+
+.be-footer p {
+  margin: 10px 0;
+}
+
+.be-footer a,
+.be-account-warning a {
+  color: #086944;
+  font-weight: 750;
+}
+
+.be-account-warning {
+  padding: 35px 10px;
+}
+
+.be-account-warning h2 {
+  color: #104332;
+  margin-bottom: 16px;
+}
+
+.be-account-warning p {
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+@media(max-width:900px) {
+
+  .be-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .be-promo {
+    padding: 30px;
+  }
+
+  .be-promo h1 {
+    font-size: 40px;
+    margin: 18px 0;
+  }
+
+  .be-promo h1 br {
+    display: none;
+  }
+
+  .be-promo h1 br::after {
+    content: " ";
+  }
+
+  .be-store {
+    max-width: 155px;
+    margin: 12px auto;
+  }
+
+  .be-benefits {
+    display: none;
+  }
+
+}
+
+@media(max-width:600px) {
+
+  .be-page {
+    padding: 16px 12px 35px;
+  }
+
+  .be-wrapper {
+    border-radius: 21px;
+  }
+
+  .be-form-panel {
+    padding: 22px 18px;
+  }
+
+  .be-promo {
+    padding: 24px 20px;
+  }
+
+  .be-promo h1 {
+    font-size: 33px;
+    letter-spacing: -1px;
+  }
+
+  .be-promo p {
+    font-size: 14px;
+  }
+
+  .be-form fieldset {
+    grid-template-columns: minmax(0,1fr);
+    gap: 15px;
+  }
+
+  .be-heading h2 {
+    font-size: 25px;
+  }
+
+  .be-heading {
+    margin: 22px 0;
+  }
+
+  .be-form input,
+  .be-form select {
+    font-size: 16px;
+  }
+
+  .be-tabs button {
+    font-size: 13px;
+  }
+
+  .be-store {
+    max-width: 120px;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .be-page * {
+    transition: none !important;
+  }
+}

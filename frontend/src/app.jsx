@@ -1,3 +1,4 @@
+import BusinessEntry from "./pages/BusinessEntry.jsx";
 import { Recovery, RouteBoundary } from "./components/LaunchTools.jsx";
 import Support, { SupportWidget } from "./components/Support.jsx";
 
@@ -810,66 +811,13 @@ export default function App() {
       <p className="ls-session-loading">
         Checking your account...
       </p>
-    ) : !user ? (
-      <section className="ls-business-auth">
-        <div className="ls-business-auth-card">
-
-          <BrandLogo variant="auth" />
-
-          <h1>Grow Your Business with LocalSetu</h1>
-
-          <p>
-            Register as a business owner or log in
-            to submit your business for approval.
-          </p>
-
-          <div className="ls-business-auth-actions">
-
-            <Link to="/login?next=add-business">
-              Login to Your Account
-            </Link>
-
-            <Link to="/register?role=business&next=add-business">
-              Register as Business Owner
-            </Link>
-
-          </div>
-
-          <small>
-            All business listings require admin approval
-            before publication.
-          </small>
-
-        </div>
-      </section>
-    ) : user.role === "business" ? (
+    ) : user?.role === "business" ? (
       <AddBusiness
-        key={district}
-        district={district}
+        key={user.id}
+        district={district || user.district}
       />
     ) : (
-      <section className="ls-business-auth">
-        <div className="ls-business-auth-card">
-
-          <BrandLogo variant="auth" />
-
-          <h1>Business Owner Account Required</h1>
-
-          <p>
-            You are currently signed in with a
-            non-business account. Please sign in
-            using an authorized business owner account.
-          </p>
-
-          <Link
-            to={dashboardPath(user.role)}
-            className="primary-button"
-          >
-            Go to My Dashboard
-          </Link>
-
-        </div>
-      </section>
+      <BusinessEntry district={district} user={user} />
     )
   }
 />
