@@ -271,8 +271,10 @@ class PublicBusinessListView(generics.ListAPIView):
 
         self.search_context = {
             key: intent[key]
-            for key in ("district", "city", "place", "ranked")
+            for key in ("district", "city", "place", "ranked", "statewide")
         }
+
+        self.search_context["keywords"] = intent["terms"]
 
         if town:
             queryset = queryset.filter(town__iexact=town)

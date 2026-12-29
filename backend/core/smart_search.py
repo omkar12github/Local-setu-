@@ -1,6 +1,7 @@
 import re
 from django.db.models import Q, F
 from .districts import JHARKHAND_DISTRICTS
+from .search_language import normalize_query, SERVICE_ALIASES
 
 CITY_ALIASES = (
     "daltonganj",
@@ -27,6 +28,12 @@ SYNONYMS = {
 }
 
 
+for keyword, aliases in SERVICE_ALIASES.items():
+    SYNONYMS[keyword] = tuple(dict.fromkeys(
+        (*SYNONYMS.get(keyword, (keyword,)), *aliases)
+    ))
+
+
 def remove_phrase(text, phrase):
     return re.sub(
         r"(?<!\w)" + re.escape(phrase) + r"(?!\w)",
@@ -37,7 +44,7 @@ def remove_phrase(text, phrase):
 
 def parse_search(query, selected_district=""):
 
-    query = " ".join(query.casefold().split())
+    query = normalize_query(query)
 
     rank = re.match(
         r"^(best|top rated|highest rated|top)\s+",
@@ -85,7 +92,15 @@ def parse_search(query, selected_district=""):
             if district == name:
                 source = updated
 
+    statewide = False
+
     if place:
+        without_state = remove_phrase(source, "jharkhand")
+
+        if without_state != source:
+            statewide = not bool(district)
+            source = without_state
+
         place = source
     else:
         terms = source
@@ -97,7 +112,8 @@ def parse_search(query, selected_district=""):
     )
 
     return {
-        "district": district or selected_district or "",
+        "district": district or ("" if statewide else selected_district) or "",
+        "statewide": statewide,
         "city": city,
         "place": " ".join(place.split()),
         "terms": terms.split(),

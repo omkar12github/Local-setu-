@@ -29,9 +29,9 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Test shared reads, reports and admin totals
+      - name: Test shared reads, reports, admin totals and smart search
         working-directory: frontend
-        run: node --test src/services/sharedRead.test.mjs src/components/reportPath.test.mjs src/pages/admin/reports.test.mjs
+        run: node --test src/services/sharedRead.test.mjs src/components/reportPath.test.mjs src/pages/admin/reports.test.mjs src/services/searchSuggestions.test.mjs src/services/searchRecovery.test.mjs
 
       - name: Build frontend
         working-directory: frontend

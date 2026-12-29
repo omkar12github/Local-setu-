@@ -143,6 +143,7 @@ export default function useBusinessSearch({
             rows,
             count: result.count,
             searchContext: result.search_context || {},
+            queryKey: filterKey,
             loading: false,
             error: ""
           });
@@ -180,6 +181,10 @@ export default function useBusinessSearch({
 
   return {
     ...data,
+    suggestionRows:
+      data.queryKey === filterKey && !data.loading && !data.error
+        ? data.rows
+        : [],
     filterOptions: filterOptions.district === district
       ? filterOptions
       : { towns: [], categories: [] },
