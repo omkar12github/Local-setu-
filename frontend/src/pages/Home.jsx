@@ -1,3 +1,5 @@
+import SearchEmpty from "../components/SearchEmpty.jsx";
+import { buildSearchRecovery } from "../services/searchRecovery.mjs";
 import BusinessSkeleton from "../components/BusinessSkeleton.jsx";
 import SearchHistory from "../components/SearchHistory.jsx";
 import AdvancedSearch from "../components/AdvancedSearch.jsx";
@@ -165,7 +167,8 @@ export default function Home({
     totalPages,
     setPage,
     filterOptions,
-    searchContext
+    searchContext,
+    suggestionRows
   } = useBusinessSearch({
     district,
     search,
@@ -178,23 +181,43 @@ export default function Home({
     searchContext?.place,
     searchContext?.city,
     searchContext?.district
-  ].filter(Boolean).join(", ") || label;
+  ].filter(Boolean).join(", ") || (searchContext?.statewide ? "Jharkhand" : label);
 
   const filteredResults = rows;
 
-  const suggestions = React.useMemo(() => {
+  const recovery = buildSearchRecovery({
+    search,
+    context: searchContext,
+    district,
+    town,
+    towns: filterOptions?.towns || [],
+    filtered: Boolean(category || town),
+  });
 
-    if (search.trim().length < 2) return [];
+  function resetSearch() {
+    setSearch("");
+    setTown("");
+    setCategory("");
+    setSort("newest");
+    setPage(1);
+  }
 
-    return [
-      ...new Set(
-        filteredResults
-          .map(item => item.name)
-          .filter(Boolean)
-      )
-    ].slice(0, 8);
+  function recoverSearch(item) {
+    setTown(item.town || "");
+    setCategory("");
+    setSort("newest");
+    setPage(1);
+    selectSearch(item.query);
+  }
 
-  }, [filteredResults, search]);
+  const quickSearches = [
+    "Hospital",
+    "Medical store",
+    "Restaurant",
+    "School",
+    "Electrician",
+  ];
+
   const ordered = [
     ...top.map(slug => categories.find(item => item.slug === slug)).filter(Boolean),
     ...categories.filter(item => !top.includes(item.slug))
@@ -223,12 +246,31 @@ export default function Home({
             `Find local shops, jobs, homes and services in ${label}.`}
         </p>
         <HeroSearch district={district} changeDistrict={changeDistrict}
-          search={search} setSearch={setSearch} suggestions={suggestions}
+          search={search} setSearch={setSearch}
+          history={history}
+          results={suggestionRows}
+          loading={loading}
+          onSelect={selectSearch}
           onSearch={() => {
             saveSearch(search);
             document.getElementById("listings")?.scrollIntoView();
           }}
         />
+        <div className="ls-quick-searches" aria-label="Suggested searches">
+          <span>Try:</span>
+          {quickSearches.map(keyword => (
+            <button
+              key={keyword}
+              type="button"
+              onClick={() => recoverSearch({
+                query: district ? keyword + " in " + district : keyword,
+                town: "",
+              })}
+            >
+              {keyword}
+            </button>
+          ))}
+        </div>
       </section>
       <div className="jh-body">
         <section id="categories">
@@ -322,13 +364,17 @@ export default function Home({
           error ? <div className="as-error" role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
           <ListingResults
             district={district}
-            onResetSearch={() => {
-              setSearch("");
-              setTown("");
-              setCategory("");
-              setSort("newest");
-              setPage(1);
-            }}
+            onResetSearch={resetSearch}
+            emptyContent={
+              <SearchEmpty
+                search={search}
+                district={searchPlace}
+                filtered={Boolean(town || category)}
+                onReset={resetSearch}
+                recovery={recovery}
+                onRecover={recoverSearch}
+              />
+            }
             results={filteredResults} search={search}
             heading={search.trim()
               ? (searchContext?.ranked

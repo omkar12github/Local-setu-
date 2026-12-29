@@ -119,3 +119,66 @@ class SmartSearchTests(TestCase):
     def test_pincode(self):
         data = self.search("hospital 822101")
         self.assertEqual(data["count"], 1)
+
+
+    def test_hindi_search(self):
+        data = self.search(
+            "\u0921\u093e\u0932\u094d\u091f\u0928\u0917\u0902\u091c \u092e\u0947\u0902 \u0905\u0938\u094d\u092a\u0924\u093e\u0932"
+        )
+        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["search_context"]["district"], "Palamu")
+
+    def test_hindi_ranked_search(self):
+        data = self.search(
+            "\u0921\u093e\u0932\u094d\u091f\u0928\u0917\u0902\u091c \u092e\u0947\u0902 \u0938\u092c\u0938\u0947 \u0905\u091a\u094d\u091b\u093e \u0905\u0938\u094d\u092a\u0924\u093e\u0932"
+        )
+        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["results"][0]["id"], self.second.id)
+
+    def test_common_spelling_correction(self):
+        data = self.search("hosptal in daltonganj")
+        self.assertEqual(data["count"], 2)
+
+    def test_mixed_language_locality(self):
+        data = self.search(
+            "Redma \u092e\u0947\u0902 hospital",
+            district="Palamu",
+        )
+        self.assertEqual(data["count"], 1)
+        self.assertEqual(data["results"][0]["id"], self.second.id)
+
+    def test_hindi_business_name(self):
+        self.second.business_name = (
+            "\u0909\u0926\u093e\u0939\u0930\u0923 \u0905\u0938\u094d\u092a\u0924\u093e\u0932"
+        )
+        self.second.save(update_fields=["business_name"])
+
+        data = self.search("hospital in Daltonganj")
+
+        self.assertIn(
+            self.second.id,
+            [item["id"] for item in data["results"]]
+        )
+
+    def test_hindi_search_privacy(self):
+        data = self.search(
+            "Private Test Road \u092e\u0947\u0902 \u0905\u0938\u094d\u092a\u0924\u093e\u0932"
+        )
+        self.assertEqual(data["count"], 0)
+
+    def test_explicit_statewide_search(self):
+        data = self.search(
+            "hospital in Jharkhand",
+            district="Palamu",
+        )
+
+        self.assertEqual(data["count"], 3)
+        self.assertTrue(data["search_context"]["statewide"])
+
+    def test_district_takes_priority_over_state(self):
+        data = self.search(
+            "hospital in Palamu Jharkhand",
+        )
+
+        self.assertEqual(data["count"], 2)
+        self.assertEqual(data["search_context"]["district"], "Palamu")

@@ -6,7 +6,9 @@ export default function SearchEmpty({
   search,
   district,
   filtered = false,
-  onReset
+  onReset,
+  recovery = [],
+  onRecover
 }) {
 
   return (
@@ -62,6 +64,25 @@ export default function SearchEmpty({
         </Link>
 
       </div>
+
+      {recovery.length > 0 && onRecover && (
+        <div className="sx-recovery">
+          <h3>Try a broader or related search</h3>
+
+          <div className="sx-recovery-grid">
+            {recovery.map(item => (
+              <button
+                key={item.query + ":" + item.town}
+                type="button"
+                onClick={() => onRecover(item)}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="sx-recommendations">
 

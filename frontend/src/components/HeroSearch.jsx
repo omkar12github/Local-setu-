@@ -1,3 +1,4 @@
+import SearchAutocomplete from "./SearchAutocomplete.jsx";
 import React, { useRef, useState } from "react";
 import { districts } from "../state/districts.js";
 
@@ -16,10 +17,9 @@ function Icon({ pin = false }) {
   );
 }
 
-export default function HeroSearch({ district, changeDistrict, search, setSearch, suggestions, onSearch }) {
+export default function HeroSearch({ district, changeDistrict, search, setSearch, history, results, loading, onSelect, onSearch }) {
   const picker = useRef(null);
   const filter = useRef(null);
-  const keyword = useRef(null);
   const [query, setQuery] = useState("");
   const selected = district || "";
   const options = ["", ...districts].filter(name =>
@@ -50,21 +50,17 @@ export default function HeroSearch({ district, changeDistrict, search, setSearch
             <path d="m3 6 5 5 5-5" stroke="currentColor" strokeWidth="2" fill="none"/>
           </svg>
         </button>
-        <div className="jh-keyword">
-          <Icon />
-          <label>
-            <small>What are you looking for?</small>
-            <input ref={keyword} type="search" list="business-suggestions" maxLength={150}
-              aria-label={"Search businesses in " + (district || "Jharkhand")}
-              placeholder="Businesses, towns or services" value={search}
-              onChange={e => setSearch(e.target.value)} />
-          </label>
-          {search && <button className="jh-cross" type="button" aria-label="Clear search"
-            onClick={() => { setSearch(""); keyword.current.focus(); }}>×</button>}
-        </div>
-        <datalist id="business-suggestions">
-          {suggestions.map(name => <option key={name} value={name} />)}
-        </datalist>
+
+        <SearchAutocomplete
+          district={district}
+          search={search}
+          setSearch={setSearch}
+          history={history}
+          results={results}
+          loading={loading}
+          onSelect={onSelect}
+          icon={<Icon />}
+        />
         <button className="jh-go" type="submit">Search <span aria-hidden="true">→</span></button>
       </form>
 
