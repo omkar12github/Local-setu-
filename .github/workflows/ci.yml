@@ -29,11 +29,18 @@ jobs:
         working-directory: frontend
         run: npm ci
 
+      - name: Test shared reads, reports and admin totals
+        working-directory: frontend
+        run: node --test src/services/sharedRead.test.mjs src/components/reportPath.test.mjs src/pages/admin/reports.test.mjs
+
       - name: Build frontend
         working-directory: frontend
         env:
           VITE_API_URL: /api
         run: npm run build
+      - name: Verify published routes and assets
+        working-directory: frontend
+        run: node --test scripts/verify-release.test.mjs
 
   backend-check:
     runs-on: ubuntu-latest
