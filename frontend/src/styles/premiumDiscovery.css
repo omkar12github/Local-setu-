@@ -368,3 +368,15 @@
     transform: none !important;
   }
 }
+
+@media (max-width: 768px) {
+  .ls-premium-grid .lr-card, .ls-premium-grid .lr-card-content, .lr-heading > * { min-width: 0; overflow-wrap: anywhere; }
+  .ls-premium-grid .lr-description summary { padding-block: 12px; cursor: pointer; }
+  .lr-section :is(.lr-view-button, .lr-save-button, .lr-saved-toggle, .ls-view-switch button),
+  .ls-premium-grid .lr-actions a, .lr-section .sx-empty :is(button,a),
+  .bd-results .bd-filters :is(button,select) { min-height: 44px; }
+  .lr-section .sx-empty { overflow-wrap: anywhere; padding: 20px 14px; }
+  .bd-page .bd-hero form input, .bd-results .bd-filters select { font-size: 16px; }
+  .bd-page .bd-hero form button { min-height: 44px; }
+  .bd-results .bd-filters > button:last-child:nth-child(4) { grid-column: 1 / -1; }
+}

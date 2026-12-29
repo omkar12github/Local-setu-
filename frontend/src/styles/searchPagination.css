@@ -92,3 +92,14 @@
     transform: none !important;
   }
 }
+.sp-jump { display: none; }
+@media (max-width: 600px) {
+  .sp-controls { display: grid; grid-template-columns: 1fr minmax(0,1.2fr) 1fr; width: 100%; }
+  .sp-controls > span, .sp-controls button:not(:first-child):not(:last-child),
+  .sp-controls button span { display: none; }
+  .sp-controls button, .sp-controls .sp-jump { min-height: 46px; padding: 6px 3px; }
+  .sp-controls .sp-jump {
+    display: block; width: 100%; font-size: 16px; font-weight: 700; color: #075e40;
+    background: #edf8f1; border-radius: 10px; border: 1px solid #c5e2d4; text-align: center;
+  }
+}

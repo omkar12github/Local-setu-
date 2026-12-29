@@ -338,3 +338,13 @@
     flex-wrap: wrap;
   }
 }
+
+@media (max-width: 650px) {
+  .ao-layout .ao-stack :is(.ao-row, .ao-card, .ao-metric, .ao-shortcuts > *) {
+    min-width: 0; overflow-wrap: anywhere;
+  }
+  .ao-layout .ao-stack :is(button, .ao-shortcuts a, .ao-row a, .ao-hero a),
+  .ao-layout .up-sidebar :is(button,a) { min-height: 44px; }
+  .ao-layout .ao-stack :is(select, input[type="search"]) { max-width: 100%; font-size: 16px; }
+  .ao-layout .ao-row { gap: 10px; }
+}

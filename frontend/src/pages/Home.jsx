@@ -286,7 +286,7 @@ export default function Home({
           </div>
         </section>
       </div>
-      <section className="container section" id="listings">
+      <section className="container section" id="listings" tabIndex={-1}>
 
         <SearchHistory
           history={history}
@@ -307,11 +307,12 @@ export default function Home({
             sort={sort}
             setSort={setSort}
             setSearch={setSearch}
+            loading={loading}
             resultCount={count}
           />
         )}
         {loading ? <BusinessSkeleton count={6} /> :
-          error ? <div role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
+          error ? <div className="as-error" role="alert">Directory unavailable. <button onClick={retry}>Try again</button></div> :
           <ListingResults
             district={district}
             onResetSearch={() => {
@@ -319,7 +320,6 @@ export default function Home({
               setTown("");
               setCategory("");
               setSort("newest");
-              changeDistrict("");
               setPage(1);
             }}
             results={filteredResults} search={search}

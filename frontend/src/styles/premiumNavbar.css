@@ -341,3 +341,16 @@
     transition: none !important;
   }
 }
+@media (max-width: 1350px) {
+  .pn-navigation.pn-open {
+    overscroll-behavior: contain;
+    max-height: calc(100dvh - 80px);
+    padding: 12px 5% calc(16px + env(safe-area-inset-bottom));
+    gap: 14px;
+  }
+  .pn-navigation .pn-links, .pn-navigation .pn-actions { flex: none; }
+  .pn-links > a, .pn-navigation button, .pn-category-grid a, .pn-actions a, .pn-header .pn-toggle { min-height: 44px; }
+  .pn-navigation .pn-district { min-height: 48px; font-size: 16px; }
+  .pn-navigation .pn-links > a.active { box-shadow: inset 3px 0 #09704a; }
+  .pn-navigation :focus-visible { outline: 2px solid #057355; outline-offset: 2px; }
+}

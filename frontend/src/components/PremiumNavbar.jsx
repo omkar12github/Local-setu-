@@ -15,6 +15,7 @@ export default function PremiumNavbar({
   const location = useLocation();
   const navigate = useNavigate();
   const header = useRef(null);
+  const toggle = useRef(null);
   const exploreButton = useRef(null);
 
   function closeMenus() {
@@ -35,8 +36,13 @@ export default function PremiumNavbar({
 
     function escape(event) {
       if (event.key === "Escape") {
-        if (explore) exploreButton.current?.focus();
-        closeMenus();
+        if (explore) {
+          setExplore(false);
+          exploreButton.current?.focus();
+        } else if (mobile) {
+          closeMenus();
+          toggle.current?.focus();
+        }
       }
     }
 
@@ -47,16 +53,19 @@ export default function PremiumNavbar({
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
-  }, [explore]);
+  }, [explore, mobile]);
 
   return (
-    <header className="pn-header" ref={header}>
+    <header className="pn-header" ref={header} onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus();
+    }}>
       <div className="pn-container">
 
         <BrandLogo variant="header" />
 
         <button
           type="button"
+          ref={toggle}
           className="pn-toggle"
           aria-label={mobile ? "Close navigation" : "Open navigation"}
           aria-expanded={mobile}

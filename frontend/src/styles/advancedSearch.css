@@ -107,3 +107,26 @@
     font-size: 22px;
   }
 }
+.as-mobile { display: none; }
+#listings { scroll-margin-top: 90px; }
+.as-error { padding: 18px; border-radius: 16px; background: #fff5eb; }
+.as-error button { padding: 12px; color: #075e40; font-weight: 700; }
+@media (max-width: 768px) {
+  .as-panel { display: grid; grid-template-columns: minmax(0,1fr) auto; padding: 12px; margin-bottom: 18px; border-radius: 16px; }
+  .as-mobile { display: block; grid-column: 1/-1; min-width: 0; }
+  .as-mobile button {
+    display: flex; align-items: center; gap: 9px; width: 100%; min-height: 48px;
+    padding: 8px 14px; background: #095e46; color: white;
+    font-weight: 700; font-size: 15px; border-radius: 12px;
+  }
+  .as-mobile button span { margin-left: auto; font-size: 21px; }
+  .as-mobile p { margin: 10px 3px 0; font-size: 14px; overflow-wrap: anywhere; }
+  .as-panel .as-heading > div, .as-grid[data-expanded="false"] { display: none; }
+  .as-panel .as-heading { margin: 0; grid-column: 2; grid-row: 2; }
+  .as-panel .as-clear { font-size: 14px; background: transparent; color: #096449; border: 0; padding: 0 5px; min-height: 44px; }
+  .as-panel .as-grid { grid-column: 1/-1; grid-row: 3; padding-top: 6px; }
+  .as-grid label { min-width: 0; }
+  .as-grid select { font-size: 16px; min-width: 0; }
+  .as-panel .as-result-count { grid-column: 1; grid-row: 2; align-self: center; margin: 0; padding: 12px 3px; background: transparent; line-height: 20px; }
+
+}

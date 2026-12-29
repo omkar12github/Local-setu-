@@ -10,9 +10,13 @@ export default function AdvancedSearch({
   sort,
   setSort,
   setSearch,
+  loading = false,
   resultCount
 }) {
 
+  const [expanded, setExpanded] = React.useState(false);
+  const panelId = React.useId();
+  const filters = [town, category, sort === "name" ? "Name A–Z" : sort === "oldest" ? "Oldest first" : ""].filter(Boolean);
   const towns = filterOptions?.towns || [];
 
   const categories = filterOptions?.categories || [];
@@ -27,6 +31,17 @@ export default function AdvancedSearch({
   return (
     <section className="as-panel">
 
+      <div className="as-mobile">
+        <button type="button" aria-controls={panelId} aria-expanded={expanded}
+          onClick={() => setExpanded(value => !value)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>
+          </svg>
+          Filters &amp; sort{filters.length ? " (" + filters.length + ")" : ""}
+          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
+        {filters.length > 0 && !expanded && <p>{filters.join(" · ")}</p>}
+      </div>
       <div className="as-heading">
         <div>
           <span className="as-label">
@@ -45,7 +60,7 @@ export default function AdvancedSearch({
         </button>
       </div>
 
-      <div className="as-grid">
+      <div id={panelId} className="as-grid" data-expanded={expanded}>
 
         <label>
           Town / Locality
@@ -97,9 +112,8 @@ export default function AdvancedSearch({
       </div>
 
       <div className="as-result-count" aria-live="polite">
-        {resultCount} matching {
-          resultCount === 1 ? "business" : "businesses"
-        }
+        {loading ? "Searching…" : resultCount + " matching " +
+          (resultCount === 1 ? "business" : "businesses")}
       </div>
 
     </section>

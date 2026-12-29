@@ -38,8 +38,9 @@ export default function SearchPagination({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    document.getElementById("listings")
-      ?.scrollIntoView({
+    const listings = document.getElementById("listings");
+    listings?.focus({ preventScroll: true });
+    listings?.scrollIntoView({
         behavior: reduced ? "auto" : "smooth"
       });
   }
@@ -65,8 +66,16 @@ export default function SearchPagination({
           disabled={page === 1}
           onClick={() => goToPage(page - 1)}
         >
-          &larr; Previous
+          <span aria-hidden="true">← </span>Previous
         </button>
+
+        <select className="sp-jump" aria-label="Go to results page"
+          value={page} onChange={event => goToPage(Number(event.target.value))}>
+          {Array.from({ length: Math.min(totalPages, 100) }, (_, i) => {
+            const number = Math.max(1, Math.min(page - 49, totalPages - 99)) + i;
+            return <option key={number} value={number}>Page {number}</option>;
+          })}
+        </select>
 
         {start > 1 && (
           <>
@@ -115,7 +124,7 @@ export default function SearchPagination({
           disabled={page === totalPages}
           onClick={() => goToPage(page + 1)}
         >
-          Next &rarr;
+          Next<span aria-hidden="true"> →</span>
         </button>
 
       </div>
