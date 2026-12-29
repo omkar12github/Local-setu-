@@ -9,6 +9,7 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from .models import Business
+from .smart_search import parse_search, apply_search, rank_results
 
 
 # ==========================================
@@ -22,6 +23,7 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
     contact_phone = serializers.SerializerMethodField()
     contact_whatsapp = serializers.SerializerMethodField()
     contact_address = serializers.SerializerMethodField()
+    locality = serializers.SerializerMethodField()
 
     average_rating = serializers.FloatField(
         read_only=True,
@@ -42,6 +44,7 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
             "category",
             "district",
             "town",
+            "locality",
             "description",
             "opening_time",
             "closing_time",
@@ -66,6 +69,11 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
             and business.whatsapp_number
         ):
             return business.whatsapp_number
+        return None
+
+    def get_locality(self, business):
+        if business.show_public_address:
+            return business.locality
         return None
 
     def get_contact_address(self, business):
@@ -151,10 +159,16 @@ class PublicBusinessListView(generics.ListAPIView):
 
         response = super().get_paginated_response(data)
 
+        response.data["search_context"] = getattr(
+            self, "search_context", {}
+        )
+
         if self.request.query_params.get("include_filters") != "1":
             return response
 
-        district = self.request.query_params.get("district")
+        district = getattr(
+            self, "search_context", {}
+        ).get("district")
 
         queryset = visible_businesses()
 
@@ -217,12 +231,6 @@ class PublicBusinessListView(generics.ListAPIView):
             "category"
         )
 
-        if district:
-
-            queryset = queryset.filter(
-                district=district
-            )
-
         if category:
 
             queryset = queryset.filter(
@@ -254,33 +262,29 @@ class PublicBusinessListView(generics.ListAPIView):
                 "town": "Maximum 100 characters allowed."
             })
 
+        if len(search.split()) > 10:
+            raise ValidationError({
+                "search": "Maximum 10 keywords allowed."
+            })
+
+        intent = parse_search(search, district)
+
+        self.search_context = {
+            key: intent[key]
+            for key in ("district", "city", "place", "ranked")
+        }
+
         if town:
-            queryset = queryset.filter(
-                town__iexact=town
-            )
+            queryset = queryset.filter(town__iexact=town)
 
-        if search:
-
-            keywords = list(dict.fromkeys(
-                search.lower().split()
-            ))
-
-            if len(keywords) > 10:
-                raise ValidationError({
-                    "search": "Maximum 10 keywords allowed."
-                })
-
-            for keyword in keywords:
-
-                queryset = queryset.filter(
-                    Q(business_name__icontains=keyword)
-                    | Q(category__icontains=keyword)
-                    | Q(district__icontains=keyword)
-                    | Q(town__icontains=keyword)
-                    | Q(description__icontains=keyword)
-                )
+        queryset = apply_search(queryset, intent)
 
         sort = params.get("sort", "newest")
+
+        if sort == "rating" or (
+            sort == "newest" and intent["ranked"]
+        ):
+            return rank_results(queryset)
 
         if sort == "name":
             return queryset.order_by(

@@ -164,7 +164,8 @@ export default function Home({
     pageSize,
     totalPages,
     setPage,
-    filterOptions
+    filterOptions,
+    searchContext
   } = useBusinessSearch({
     district,
     search,
@@ -172,6 +173,12 @@ export default function Home({
     category,
     sort
   });
+
+  const searchPlace = [
+    searchContext?.place,
+    searchContext?.city,
+    searchContext?.district
+  ].filter(Boolean).join(", ") || label;
 
   const filteredResults = rows;
 
@@ -323,7 +330,11 @@ export default function Home({
               setPage(1);
             }}
             results={filteredResults} search={search}
-            heading={(search.trim() ? "Search results in " : "Local businesses in ") + label}/>}
+            heading={search.trim()
+              ? (searchContext?.ranked
+                  ? "Top rated results in "
+                  : "Search results in ") + searchPlace
+              : "Local businesses in " + label}/>}
         {!loading && !error && (
           <SearchPagination
             page={page}

@@ -1,6 +1,6 @@
 import { OwnerOverview } from "../components/AccountOverview.jsx";
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
-import {districts as areas} from "../state/districts.js";
+import BusinessLocationFields from "../components/BusinessLocationFields.jsx";
 import { useState, useEffect } from "react";
 
 import {
@@ -334,6 +334,9 @@ export default function BusinessDashboard() {
       district: form.get("district"),
 
       town: form.get("town"),
+      locality: String(form.get("locality") || "").trim(),
+      street: String(form.get("street") || "").trim(),
+      landmark: String(form.get("landmark") || "").trim(),
 
       pincode: form.get("pincode"),
 
@@ -1037,57 +1040,48 @@ export default function BusinessDashboard() {
 
               {/* DISTRICT */}
 
-              <div className="up-form-field">
-
-                <label htmlFor="bp-district">
-                  District *
-                </label>
-
-                <select
-                  id="bp-district"
-                  name="district"
-
-                  defaultValue={
-                    editing?.district ||
-                    user.district ||
-                    ""
-                  }
-
-                  required
-                >
-
-                  <option value="">
-                    Select District
-                  </option>
-
-                  {areas.map(d => <option key={d} value={d}>{d}</option>)}
-
-                </select>
-
-              </div>
+              <BusinessLocationFields
+        key={editing?.id || "new"}
+        initial={{
+            district: editing?.district || user.district || "",
+            town: editing?.town || "",
+            locality: editing?.locality || "",
+        }}
+        prefix="bp"
+        groupClass="up-form-field"
+    />
 
 
               {/* TOWN / CITY */}
 
-              <div className="up-form-field">
-
-                <label htmlFor="bp-town">
-                  Town / City *
-                </label>
-
-                <input
-                  id="bp-town"
-                  name="town"
-                  placeholder="Enter town or city"
-                  defaultValue={editing?.town || ""}
-                  maxLength={100}
-                  required
-                />
-
-              </div>
 
 
-              {/* PINCODE */}
+
+
+    <div className="up-form-field">
+        <label htmlFor="bp-street">Street / Road</label>
+        <input
+            id="bp-street"
+            name="street"
+            defaultValue={editing?.street || ""}
+            placeholder="Enter street or road"
+            maxLength={100}
+        />
+    </div>
+
+    <div className="up-form-field">
+        <label htmlFor="bp-landmark">Nearby Landmark</label>
+        <input
+            id="bp-landmark"
+            name="landmark"
+            defaultValue={editing?.landmark || ""}
+            placeholder="Enter nearby landmark"
+            maxLength={100}
+        />
+    </div>
+
+    {/* PINCODE */}
+
 
               <div className="up-form-field">
 

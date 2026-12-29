@@ -74,7 +74,7 @@ export default function useBusinessSearch({
         });
 
         const cached = filterCache.current;
-        if (!cached || cached.district !== district || cached.until <= Date.now()) {
+        if (!cached || cached.district !== district || cached.search !== search.trim() || cached.until <= Date.now()) {
           params.set("include_filters", "1");
         }
 
@@ -118,7 +118,7 @@ export default function useBusinessSearch({
 
         if (!controller.signal.aborted && result.filters) {
 
-          filterCache.current = { district, until: Date.now() + 60_000 };
+          filterCache.current = { district, search: search.trim(), until: Date.now() + 60_000 };
           setFilterOptions({
             district,
             towns: Array.isArray(result.filters.towns)
@@ -134,7 +134,7 @@ export default function useBusinessSearch({
         const rows = result.results.map(item => ({
           ...item,
           name: item.business_name,
-          location: item.town,
+          location: [item.locality, item.town].filter(Boolean).join(", "),
           details: item.description
         }));
 
@@ -142,6 +142,7 @@ export default function useBusinessSearch({
           setData({
             rows,
             count: result.count,
+            searchContext: result.search_context || {},
             loading: false,
             error: ""
           });

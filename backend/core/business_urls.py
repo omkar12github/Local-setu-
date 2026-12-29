@@ -1,4 +1,3 @@
-
 from django.urls import path
 
 from .business_views import (
@@ -18,7 +17,15 @@ from .business_images import (
 )
 
 
+from .location_views import BusinessLocationSuggestionsView
+
 urlpatterns = [
+    path(
+        "public/locations/",
+        BusinessLocationSuggestionsView.as_view(),
+        name="public-business-locations",
+    ),
+
 
     # ======================================
     # PUBLIC BUSINESS DIRECTORY
