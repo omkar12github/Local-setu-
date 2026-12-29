@@ -3,7 +3,7 @@ import Support, { SupportWidget } from "./components/Support.jsx";
 
 
 
-import PropertyDetails from "./pages/property/PropertyDetails.jsx";
+
 import PropertyListings from "./pages/property/PropertyListings.jsx";
 import PropertyHome from "./pages/property/PropertyHome.jsx";
 import PremiumFooter from "./components/PremiumFooter.jsx";
@@ -32,7 +32,7 @@ import Explore from "./pages/Explore.jsx";
 import About from "./pages/About.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
-import AddBusiness from "./pages/AddBusiness.jsx";
+
 import BusinessDetails from "./pages/BusinessDetails.jsx";
 
 
@@ -41,8 +41,8 @@ import BusinessDetails from "./pages/BusinessDetails.jsx";
 // ==========================================
 
 import ShoppingHome from "./pages/shopping/ShoppingHome.jsx";
-import ProductDetails from "./pages/shopping/ProductDetails.jsx";
-import ShopDetails from "./pages/shopping/ShopDetails.jsx";
+
+
 import ShopListings from "./pages/shopping/ShopListings.jsx";
 
 
@@ -51,12 +51,12 @@ import ShopListings from "./pages/shopping/ShopListings.jsx";
 // ==========================================
 
 import JobsLayout from "./pages/jobs/JobsLayout.jsx";
-import MyApplicationsPage from "./pages/jobs/MyApplicationsPage.jsx";
-import SavedJobsPage from "./pages/jobs/SavedJobsPage.jsx";
+
+
 import JobsHome from "./pages/jobs/JobsHome.jsx";
 import JobListings from "./pages/jobs/JobListings.jsx";
-import JobDetails from "./pages/jobs/JobDetails.jsx";
-import EmployerDetails from "./pages/jobs/EmployerDetails.jsx";
+
+
 
 
 // ==========================================
@@ -84,6 +84,14 @@ import { dashboardPath } from "./services/authHelpers.js";
 
 import "./styles/dashboard.css";
 
+const PropertyDetails = React.lazy(() => import("./pages/property/PropertyDetails.jsx"));
+const AddBusiness = React.lazy(() => import("./pages/AddBusiness.jsx"));
+const ProductDetails = React.lazy(() => import("./pages/shopping/ProductDetails.jsx"));
+const ShopDetails = React.lazy(() => import("./pages/shopping/ShopDetails.jsx"));
+const MyApplicationsPage = React.lazy(() => import("./pages/jobs/MyApplicationsPage.jsx"));
+const SavedJobsPage = React.lazy(() => import("./pages/jobs/SavedJobsPage.jsx"));
+const JobDetails = React.lazy(() => import("./pages/jobs/JobDetails.jsx"));
+const EmployerDetails = React.lazy(() => import("./pages/jobs/EmployerDetails.jsx"));
 const PropertyForm = React.lazy(() => import("./pages/property/PropertyForm.jsx"));
 const PropertyAdmin = React.lazy(() => import("./pages/property/PropertyAdmin.jsx"));
 const PropertyDashboard = React.lazy(() => import("./pages/property/PropertyDashboard.jsx"));

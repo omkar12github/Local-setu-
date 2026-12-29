@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const API = (
   import.meta.env.VITE_API_URL ||
@@ -23,6 +23,7 @@ export default function useBusinessSearch({
     error: ""
   });
 
+  const filterCache = useRef(null);
   const pageSize = 12;
 
   const [filterOptions, setFilterOptions] = useState({
@@ -68,9 +69,14 @@ export default function useBusinessSearch({
         const params = new URLSearchParams({
           page: String(currentPage),
           page_size: String(pageSize),
-          include_filters: "1",
+
           sort: sort || "newest"
         });
+
+        const cached = filterCache.current;
+        if (!cached || cached.district !== district || cached.until <= Date.now()) {
+          params.set("include_filters", "1");
+        }
 
         if (district) {
           params.set("district", district);
@@ -112,6 +118,7 @@ export default function useBusinessSearch({
 
         if (!controller.signal.aborted && result.filters) {
 
+          filterCache.current = { district, until: Date.now() + 60_000 };
           setFilterOptions({
             district,
             towns: Array.isArray(result.filters.towns)
@@ -153,7 +160,7 @@ export default function useBusinessSearch({
 
       }
 
-    }, 350);
+    }, search.trim() ? 350 : 0);
 
     return () => {
       clearTimeout(timer);
@@ -179,6 +186,9 @@ export default function useBusinessSearch({
     pageSize,
     totalPages: Math.ceil(data.count / pageSize),
     setPage,
-    retry: () => setAttempt(value => value + 1)
+    retry: () => {
+      filterCache.current = null;
+      setAttempt(value => value + 1);
+    }
   };
 }

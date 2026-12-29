@@ -262,3 +262,17 @@ class AdvancedSearchTests(TestCase):
         )
 
         self.assertEqual(data["count"], 60)
+
+    def test_filter_options_do_not_join_reviews(self):
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        from .models import BusinessReview
+
+        with CaptureQueriesContext(connection) as queries:
+            data = self.get_results(district="Ranchi", include_filters="1")
+        self.assertEqual(data["filters"]["categories"], ["Food", "Healthcare"])
+        self.assertEqual(data["filters"]["towns"], ["Ranchi"])
+        options = [q["sql"] for q in queries if "SELECT DISTINCT " in q["sql"].upper()]
+        self.assertEqual(len(options), 2)
+        for sql in options:
+            self.assertNotIn(BusinessReview._meta.db_table, sql)

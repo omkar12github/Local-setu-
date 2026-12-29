@@ -91,12 +91,16 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
 # APPROVED PUBLIC BUSINESSES
 # ==========================================
 
-def public_businesses():
+def visible_businesses():
 
     return Business.objects.filter(
         status="approved",
         owner__is_active=True
-    ).annotate(
+    )
+
+
+def public_businesses():
+    return visible_businesses().annotate(
         average_rating=Avg(
             "reviews__rating",
             filter=Q(
@@ -152,7 +156,7 @@ class PublicBusinessListView(generics.ListAPIView):
 
         district = self.request.query_params.get("district")
 
-        queryset = public_businesses().prefetch_related(None)
+        queryset = visible_businesses()
 
         if district:
             queryset = queryset.filter(district=district)

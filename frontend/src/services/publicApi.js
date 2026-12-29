@@ -1,3 +1,4 @@
+import { sharedRead } from "./sharedRead.mjs";
 
 const API_URL = (
   import.meta.env.VITE_API_URL ||
@@ -86,9 +87,11 @@ export async function getPublicBusinesses({
 // GET INDIVIDUAL BUSINESS DETAILS
 // ==========================================
 
+const readBusiness = sharedRead(publicRequest);
+
 export async function getPublicBusiness(id, signal) {
 
-  const data = await publicRequest(
+  const data = await readBusiness(
     `businesses/public/${encodeURIComponent(id)}/`,
     signal
   );

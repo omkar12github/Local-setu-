@@ -1,3 +1,4 @@
+import { sharedRead } from "./sharedRead.mjs";
 import { authenticatedRequest } from "./api.js";
 
 const API = (
@@ -30,10 +31,17 @@ async function publicRequest(endpoint, signal) {
   return response.json();
 }
 
+const readDistricts = sharedRead(publicRequest, 60_000);
+
+function invalidateDistricts(result) {
+  readDistricts.clear();
+  return result;
+}
+
 export const districtApi = {
 
   getAll(signal) {
-    return publicRequest("districts/", signal);
+    return readDistricts("districts/", signal);
   },
 
   getDistrict(slug, signal) {
@@ -50,7 +58,7 @@ export const districtApi = {
         method: "PATCH",
         body: formData
       }
-    );
+    ).then(invalidateDistricts);
   },
 
   removeImage(slug) {
@@ -59,7 +67,7 @@ export const districtApi = {
       {
         method: "DELETE"
       }
-    );
+    ).then(invalidateDistricts);
   }
 
 };
