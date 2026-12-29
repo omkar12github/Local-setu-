@@ -38,6 +38,10 @@ const navigation = {
   })),
   "/property": [["Property", "/property"]],
   "/property/listings": [["Property", "/property"], ["Listings", "/property/listings"]],
+  "/privacy": [["Privacy Policy", "/privacy"]],
+  "/terms": [["Terms of Use", "/terms"]],
+  "/disclaimer": [["Disclaimer", "/disclaimer"]],
+  "/support": [["Contact & Help Centre", "/support"]],
   "/about": [
     ["About Us", "/about"]
   ]

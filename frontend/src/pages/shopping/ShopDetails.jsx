@@ -1,3 +1,4 @@
+import { ReportListing } from "../../components/LaunchTools.jsx";
 import { useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -478,6 +479,7 @@ function ShopProfile({ shopId }) {
           Administrative approval is not a guarantee of retailer quality.
         </p>
       </div>
+      <ReportListing />
     </main>
   );
 }

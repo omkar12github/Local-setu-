@@ -1,3 +1,4 @@
+import { ticketDestination } from "../components/reportPath.mjs";
 import { useState } from "react";
 
 import {
@@ -42,7 +43,7 @@ export default function Login() {
     searchParams.get("next") === "add-business";
 
   function destination(role) {
-    if (searchParams.get("next") === "support") return "/support?view=inbox";
+    if (searchParams.get("next") === "support") return ticketDestination(searchParams);
 
     if (fromAddBusiness && role === "business") {
       return "/add-business";

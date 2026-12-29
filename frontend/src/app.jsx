@@ -1,3 +1,4 @@
+import { Recovery, RouteBoundary } from "./components/LaunchTools.jsx";
 import Support, { SupportWidget } from "./components/Support.jsx";
 
 
@@ -92,6 +93,7 @@ const MyApplicationsPage = React.lazy(() => import("./pages/jobs/MyApplicationsP
 const SavedJobsPage = React.lazy(() => import("./pages/jobs/SavedJobsPage.jsx"));
 const JobDetails = React.lazy(() => import("./pages/jobs/JobDetails.jsx"));
 const EmployerDetails = React.lazy(() => import("./pages/jobs/EmployerDetails.jsx"));
+const PolicyPage = React.lazy(() => import("./pages/PolicyPage.jsx"));
 const PropertyForm = React.lazy(() => import("./pages/property/PropertyForm.jsx"));
 const PropertyAdmin = React.lazy(() => import("./pages/property/PropertyAdmin.jsx"));
 const PropertyDashboard = React.lazy(() => import("./pages/property/PropertyDashboard.jsx"));
@@ -499,8 +501,12 @@ export default function App() {
                   WEBSITE ROUTES
       ================================== */}
 
+      <RouteBoundary key={location.pathname}>
       <React.Suspense fallback={<main className="container section" role="status">Loading page…</main>}>
       <Routes>
+        {["privacy", "terms", "disclaimer"].map(page =>
+          <Route key={page} path={"/" + page} element={<PolicyPage page={page} />} />
+        )}
         <Route path="/support" element={<Support />} />
 
         <Route
@@ -967,41 +973,11 @@ export default function App() {
                      404 PAGE
         ================================== */}
 
-        <Route
-          path="*"
-          element={
-
-            <main className="container section directory-page">
-
-              <div className="empty-state">
-
-                <div>🔎</div>
-
-                <h1>
-                  404 - Page not found
-                </h1>
-
-                <p>
-                  The page you are looking for
-                  does not exist.
-                </p>
-
-                <Link
-                  to="/"
-                  className="primary-button"
-                >
-                  Return Home
-                </Link>
-
-              </div>
-
-            </main>
-
-          }
-        />
+        <Route path="*" element={<Recovery />} />
 
       </Routes>
       </React.Suspense>
+      </RouteBoundary>
 
 
       {/* ==================================

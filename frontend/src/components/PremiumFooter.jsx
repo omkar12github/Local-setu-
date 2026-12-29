@@ -17,7 +17,7 @@ export default function PremiumFooter({ changeDistrict }) {
     ["Jobs", "/jobs"],
     ["Properties", "/explore/property"],
     ["About Us", "/about"],
-    ["Help & support", "/support"]
+    ["Contact & help centre", "/support"]
   ];
 
   const services = [
@@ -189,6 +189,11 @@ export default function PremiumFooter({ changeDistrict }) {
 
         </section>
 
+        <nav aria-label="Policies" className="launch-policies">
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/terms">Terms of Use</Link>
+          <Link to="/disclaimer">Disclaimer</Link>
+        </nav>
         <div className="pf-bottom">
 
           <p>

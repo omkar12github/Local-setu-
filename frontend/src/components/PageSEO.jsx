@@ -22,11 +22,12 @@ function setMeta(attribute, key, content) {
 }
 
 export default function PageSEO() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const supportView = /^\/support\/?$/.test(pathname) && Boolean(search);
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, "") || "/";
-    const page = Object.hasOwn(pages, path) ? pages[path] : null;
+    const page = !supportView && Object.hasOwn(pages, path) ? pages[path] : null;
 
     clearBreadcrumbSEO();
 
@@ -186,7 +187,7 @@ export default function PageSEO() {
       };
 
     }
-  }, [pathname]);
+  }, [pathname, supportView]);
 
   return null;
 }

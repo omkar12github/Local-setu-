@@ -1,3 +1,4 @@
+import { reportPath } from "./reportPath.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -21,7 +22,7 @@ const faq = [
   ],
   [
     "How do I report a suspicious listing?",
-    "Choose Fraud or fake listing when raising a ticket. Include the listing link and a redacted screenshot. Never share an OTP, password or banking PIN.",
+    "Choose Fraud or fake listing when raising a ticket. Include the listing link. You can attach a screenshot with personal details hidden. Never share an OTP, password or banking PIN.",
   ],
   [
     "I cannot sign in. How can I get help?",
@@ -172,7 +173,7 @@ function Attachment({ path }) {
   );
 }
 
-function Compose({ topics, send, busy }) {
+function Compose({ topics, send, busy, listing }) {
   return (
     <form
       className="su-stack"
@@ -187,7 +188,7 @@ function Compose({ topics, send, busy }) {
         <>
           <label>
             Topic
-            <select name="topic" required>
+            <select name="topic" required defaultValue={listing ? "Fraud or fake listing" : undefined}>
               {topics.map((t) => (
                 <option key={t}>{t}</option>
               ))}
@@ -197,6 +198,7 @@ function Compose({ topics, send, busy }) {
             Subject
             <input
               name="subject"
+              defaultValue={listing ? "Listing report · " + listing : ""}
               required
               maxLength={120}
               placeholder="What do you need help with?"
@@ -286,6 +288,7 @@ function SupportPage({ user, loading }) {
   const [params, navigate] = useSearchParams();
   const id = params.get("id");
   const view = params.get("view");
+  const listing = view === "new" ? reportPath(params.get("listing")) : "";
   const [contacts, setContacts, retry] = useContacts(true);
   const [list, setList] = useState(null);
   const [ticket, setTicket] = useState(null);
@@ -346,8 +349,8 @@ function SupportPage({ user, loading }) {
   }
   const closed = ["Resolved", "Closed"].includes(ticket?.status);
   const login = (
-    <Link className="su-primary" to="/login?next=support">
-      Sign in to manage tickets →
+    <Link className="su-primary" to={listing ? "/login?next=support&listing=" + encodeURIComponent(listing) : "/login?next=support"}>
+      {listing ? "Sign in to report this listing →" : "Sign in to manage tickets →"}
     </Link>
   );
 
@@ -457,8 +460,11 @@ function SupportPage({ user, loading }) {
             </form>
           ) : (
             <>
-              <h2>Raise a ticket</h2>
+              <h2>{listing ? "Report this listing" : "Raise a ticket"}</h2>
+              {listing && <p>Reporting <Link to={listing}>{listing}</Link>. Choose the relevant topic and describe what you noticed. Use Other for incorrect details.</p>}
               <Compose
+                key={listing}
+                listing={listing}
                 topics={contacts.topics}
                 busy={busy}
                 send={(body) =>

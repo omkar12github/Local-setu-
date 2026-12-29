@@ -1,3 +1,4 @@
+import { ReportListing } from "../../components/LaunchTools.jsx";
 import ProductWhatsApp from "../../components/shopping/ProductWhatsApp.jsx";
 import "../../styles/premiumProductEnquiry.css";
 import { useCallback } from "react";
@@ -335,6 +336,7 @@ function ProductProfile({ productId }) {
           the retailer's enquiry form.
         </p>
       </div>
+      <ReportListing />
     </main>
   );
 }

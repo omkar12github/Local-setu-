@@ -1,3 +1,4 @@
+import { ReportListing } from "../components/LaunchTools.jsx";
 import RelatedBusinessCard from "../components/RelatedBusinessCard.jsx";
 import BusinessReviews from "../components/reviews/BusinessReviews.jsx";
 import { useEffect, useState } from "react";
@@ -993,6 +994,7 @@ export default function BusinessDetails({
         />
       </div>
 
+      <ReportListing />
     </main>
 
   );

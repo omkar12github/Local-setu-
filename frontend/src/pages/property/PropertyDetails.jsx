@@ -1,3 +1,4 @@
+import { ReportListing } from "../../components/LaunchTools.jsx";
 import PropertyCustomerActions from "../../components/property/customer/PropertyCustomerActions.jsx";
 import React, { useCallback, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -435,6 +436,7 @@ function PropertyRecord({ id }) {
 
       </div>
 
+      <ReportListing />
     </main>
   );
 }
