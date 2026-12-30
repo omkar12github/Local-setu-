@@ -19,7 +19,16 @@ from .business_images import (
 
 from .location_views import BusinessLocationSuggestionsView
 
+from .business_category_views import PublicBusinessCategoryView
+
+
 urlpatterns = [
+    path(
+        "public/categories/",
+        PublicBusinessCategoryView.as_view(),
+        name="public-business-categories",
+    ),
+
     path(
         "public/locations/",
         BusinessLocationSuggestionsView.as_view(),

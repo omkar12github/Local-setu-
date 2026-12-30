@@ -1,3 +1,4 @@
+import BusinessSubcategoryBadges from "./BusinessSubcategoryBadges.jsx";
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -62,6 +63,11 @@ export default function RelatedBusinessCard({
             {business.business_name}
           </Link>
         </h3>
+
+        <BusinessSubcategoryBadges
+          items={business.subcategories}
+          limit={2}
+        />
 
         {business.review_count != null && (
           <BusinessRating

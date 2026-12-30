@@ -1,5 +1,5 @@
 import re
-from django.db.models import Q, F
+from django.db.models import Q, F, Exists, OuterRef
 from .districts import JHARKHAND_DISTRICTS
 from .search_language import normalize_query, SERVICE_ALIASES
 
@@ -24,7 +24,24 @@ SYNONYMS = {
     ),
     "chemist": ("chemist", "medical store", "pharmacy"),
     "restaurant": ("restaurant",),
+    "restro": ("restro", "restaurant"),
     "restaurants": ("restaurant",),
+    "cafes": ("cafe",),
+    "cafe": ("cafe", "coffee shop"),
+    "dhabas": ("dhaba",),
+    "bakeries": ("bakery",),
+    "hotels": ("hotel",),
+    "hostels": ("hostel",),
+    "gyms": ("gym",),
+    "salons": ("salon",),
+    "plumbers": ("plumber",),
+    "electricians": ("electrician",),
+    "dentists": ("dentist", "dental"),
+    "diagnostics": ("diagnostic",),
+    "garages": ("garage", "car repair"),
+    "kirana": ("kirana", "grocery"),
+    "grocery": ("grocery", "kirana"),
+
 }
 
 
@@ -138,6 +155,53 @@ def location_match(token):
     )
 
 
+def taxonomy_match(values):
+
+    from .models import (
+        BusinessCategory,
+        BusinessSubcategory,
+    )
+
+    category_terms = Q()
+
+    subcategory_terms = Q()
+
+    for value in values:
+
+        category_terms |= Q(
+            display_name__icontains=value
+        )
+
+        subcategory_terms |= Q(
+            name__icontains=value
+        )
+
+    active_categories = (
+        BusinessCategory.objects
+        .filter(
+            code=OuterRef("category"),
+            is_active=True
+        )
+        .filter(category_terms)
+    )
+
+    selected_subcategories = (
+        BusinessSubcategory.objects
+        .filter(
+            businesses__pk=OuterRef("pk"),
+            category__code=OuterRef("category"),
+            category__is_active=True,
+            is_active=True
+        )
+        .filter(subcategory_terms)
+    )
+
+    return (
+        Q(Exists(active_categories))
+        | Q(Exists(selected_subcategories))
+    )
+
+
 def apply_search(queryset, intent):
 
     if intent["district"]:
@@ -162,9 +226,13 @@ def apply_search(queryset, intent):
 
     for token in dict.fromkeys(intent["terms"]):
 
+        values = SYNONYMS.get(token, (token,))
+
         match = location_match(token)
 
-        for value in SYNONYMS.get(token, (token,)):
+        match |= taxonomy_match(values)
+
+        for value in values:
 
             match |= (
                 Q(business_name__icontains=value)

@@ -47,7 +47,7 @@
 
 .as-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 20px;
 }
 
@@ -129,4 +129,61 @@
   .as-grid select { font-size: 16px; min-width: 0; }
   .as-panel .as-result-count { grid-column: 1; grid-row: 2; align-self: center; margin: 0; padding: 12px 3px; background: transparent; line-height: 20px; }
 
+}
+
+/* PHASE 23 CATEGORY FILTERS */
+
+.as-grid label {
+  min-width: 0;
+}
+
+.as-grid select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.as-grid select:hover:not(:disabled) {
+  border-color: #087443;
+  background: #f1faf5;
+}
+
+.as-grid select:disabled {
+  background: #f1f4f2;
+  color: #687970;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.as-category-warning {
+  grid-column: 1 / -1;
+  padding: 12px 16px;
+  margin-top: 14px;
+  border-radius: 12px;
+  color: #854d0e;
+  background: #fff8e8;
+  font-size: 14px;
+}
+
+.as-category-warning button {
+  margin-left: 10px;
+  color: #086342;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .as-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .as-panel .as-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .as-panel .as-grid select {
+    min-height: 50px;
+    border-radius: 12px;
+  }
 }

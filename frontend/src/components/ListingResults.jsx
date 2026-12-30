@@ -1,3 +1,4 @@
+import BusinessSubcategoryBadges from "./BusinessSubcategoryBadges.jsx";
 import BusinessSkeleton from "./BusinessSkeleton.jsx";
 import SearchHighlight from "./SearchHighlight.jsx";
 import SearchEmpty from "./SearchEmpty.jsx";
@@ -157,6 +158,7 @@ function formatSavedBusiness(record) {
     name: business.business_name,
 
     category: business.category,
+    subcategories: business.subcategories || [],
 
     district: business.district,
 
@@ -792,6 +794,11 @@ export default function ListingResults({
 
                   </h3>
 
+
+                  <BusinessSubcategoryBadges
+                    items={listing.subcategories}
+                    limit={3}
+                  />
 
                   {/* LOCATION */}
 

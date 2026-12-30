@@ -8,7 +8,8 @@ from rest_framework import serializers, generics
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .models import Business
+from django.db.models import Prefetch
+from .models import Business, BusinessSubcategory
 from .smart_search import parse_search, apply_search, rank_results
 
 
@@ -19,6 +20,8 @@ from .smart_search import parse_search, apply_search, rank_results
 class PublicBusinessSerializer(serializers.ModelSerializer):
 
     images = serializers.SerializerMethodField()
+
+    subcategories = serializers.SerializerMethodField()
 
     contact_phone = serializers.SerializerMethodField()
     contact_whatsapp = serializers.SerializerMethodField()
@@ -42,6 +45,7 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
             "id",
             "business_name",
             "category",
+            "subcategories",
             "district",
             "town",
             "locality",
@@ -57,6 +61,18 @@ class PublicBusinessSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = fields
+
+    def get_subcategories(self, business):
+        return [
+            {
+                "id": item.pk,
+                "name": item.name,
+            }
+            for item in getattr(
+                business, "public_subcategories", ()
+            )
+            if item.category.code == business.category
+        ]
 
     def get_contact_phone(self, business):
         if business.show_public_phone:
@@ -126,7 +142,19 @@ def public_businesses():
             ),
             distinct=True,
         ),
-    ).prefetch_related("images")
+    ).prefetch_related(
+        "images",
+        Prefetch(
+            "subcategories",
+            queryset=BusinessSubcategory.objects.filter(
+                is_active=True,
+                category__is_active=True,
+            ).select_related("category").order_by(
+                "name", "pk"
+            ),
+            to_attr="public_subcategories",
+        ),
+    )
 
 
 # ==========================================
@@ -243,6 +271,28 @@ class PublicBusinessListView(generics.ListAPIView):
         from rest_framework.exceptions import ValidationError
 
         params = self.request.query_params
+
+        # PHASE 23 PUBLIC SUBCATEGORY FILTER
+
+        subcategory = params.get("subcategory", "").strip()
+
+        if subcategory:
+            if (
+                not subcategory.isascii()
+                or not subcategory.isdigit()
+                or len(subcategory) > 18
+                or int(subcategory) < 1
+            ):
+                raise ValidationError({
+                    "subcategory": "Invalid subcategory ID."
+                })
+
+            queryset = queryset.filter(
+                subcategories__pk=int(subcategory),
+                subcategories__is_active=True,
+                subcategories__category__is_active=True,
+                subcategories__category__code=F("category"),
+            )
 
         search = (
             params.get("search")

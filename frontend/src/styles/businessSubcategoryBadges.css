@@ -1,0 +1,74 @@
+/* LocalSetu business subcategory badges */
+
+.ls-subcategory-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 9px 0 12px;
+  min-width: 0;
+}
+
+.ls-subcategory-badges .ls-subcategory-pill,
+.ls-subcategory-badges .ls-subcategory-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  border: 1px solid #cdebdc;
+  background: #edf9f2;
+  color: #075c40;
+}
+
+.ls-subcategory-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #119565;
+}
+
+.ls-subcategory-badges .ls-subcategory-more {
+  background: #f0f4f3;
+  border-color: #dce5e0;
+  color: #405b50;
+}
+
+.ls-subcategory-detailed {
+  gap: 9px;
+  margin: 16px 0 20px;
+}
+
+.ls-subcategory-detailed .ls-subcategory-pill {
+  padding: 8px 15px;
+  font-size: 13px;
+  background: #e8f8ee;
+  border-color: #b8e1ca;
+  color: #075438;
+}
+
+@media (max-width: 640px) {
+  .ls-subcategory-badges {
+    gap: 6px;
+  }
+
+  .ls-subcategory-badges .ls-subcategory-pill,
+  .ls-subcategory-badges .ls-subcategory-more {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .ls-subcategory-detailed .ls-subcategory-pill {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}

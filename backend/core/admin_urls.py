@@ -1,5 +1,9 @@
 from django.urls import path
 
+from .business_category_admin import (
+    router as business_category_router,
+)
+
 from .admin_views import (
     AdminUserListView,
     AdminBusinessListView,
@@ -28,3 +32,6 @@ urlpatterns = [
     ),
 
 ]
+
+
+urlpatterns += business_category_router.urls

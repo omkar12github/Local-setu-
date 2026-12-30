@@ -1,3 +1,4 @@
+import BusinessCategoryFields from "../components/BusinessCategoryFields.jsx";
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import BusinessLocationFields from "../components/BusinessLocationFields.jsx";
 import { useRef, useState } from "react";
@@ -35,6 +36,9 @@ export default function AddBusiness({ district }) {
     const payload = {
       business_name: form.get("businessName").trim(),
       category: form.get("category"),
+      subcategory_ids: form
+        .getAll("subcategory_ids")
+        .map(Number),
       district: form.get("district"),
       town: form.get("town").trim(),
       locality: String(form.get("locality") || "").trim(),
@@ -64,6 +68,35 @@ export default function AddBusiness({ district }) {
 
     setMessage("");
     setError("");
+
+
+    // VALIDATE BUSINESS CATEGORY
+
+    if (!payload.category) {
+
+      setError("Please select a business category.");
+
+      event.currentTarget
+        .querySelector("[data-category-trigger]")
+        ?.focus();
+
+      return;
+
+    }
+
+    if (!payload.subcategory_ids.length) {
+
+      setError(
+        "Please select at least one business subcategory."
+      );
+
+      event.currentTarget
+        .querySelector(".ls-subcategory-item input")
+        ?.focus();
+
+      return;
+
+    }
 
 
     // VALIDATE REQUIRED TEXT FIELDS
@@ -304,34 +337,7 @@ export default function AddBusiness({ district }) {
 
                     {/* BUSINESS CATEGORY */}
 
-                    <div className="form-group">
-
-                      <label htmlFor="business-category">
-                        Category *
-                      </label>
-
-                      <select
-                        id="business-category"
-                        name="category"
-                        required
-                      >
-
-                        <option value="">
-                          Select category
-                        </option>
-
-                        <option>Businesses</option>
-                        <option>Food</option>
-                        <option>Local Services</option>
-                        <option>Healthcare</option>
-                        <option>Education</option>
-                        <option>Transport</option>
-                        <option>Property</option>
-
-                      </select>
-
-                    </div>
-
+                    <BusinessCategoryFields />
 
                     {/* DISTRICT */}
 

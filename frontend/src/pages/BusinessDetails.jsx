@@ -1,3 +1,4 @@
+import BusinessSubcategoryBadges from "../components/BusinessSubcategoryBadges.jsx";
 import { ReportListing } from "../components/LaunchTools.jsx";
 import RelatedBusinessCard from "../components/RelatedBusinessCard.jsx";
 import BusinessReviews from "../components/reviews/BusinessReviews.jsx";
@@ -459,6 +460,11 @@ export default function BusinessDetails({
 
             </p>
 
+
+            <BusinessSubcategoryBadges
+              items={business.subcategories}
+              detailed
+            />
 
             <div className="ls-profile-highlights">
 
