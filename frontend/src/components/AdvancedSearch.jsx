@@ -1,4 +1,5 @@
 import React from "react";
+import { publicRequest } from "../services/publicApi.js";
 import "../styles/advancedSearch.css";
 
 export default function AdvancedSearch({
@@ -7,6 +8,8 @@ export default function AdvancedSearch({
   setTown,
   category,
   setCategory,
+  subcategory,
+  setSubcategory,
   sort,
   setSort,
   setSearch,
@@ -16,10 +19,67 @@ export default function AdvancedSearch({
 
   const [expanded, setExpanded] = React.useState(false);
   const panelId = React.useId();
-  const filters = [town, category, sort === "name" ? "Name A–Z" : sort === "oldest" ? "Oldest first" : ""].filter(Boolean);
+  const [catalogue, setCatalogue] = React.useState(null);
+  const [categoryError, setCategoryError] = React.useState(false);
+  const [categoryAttempt, setCategoryAttempt] = React.useState(0);
+
+  React.useEffect(() => {
+    const controller = new AbortController();
+
+    setCategoryError(false);
+
+    publicRequest(
+      "businesses/public/categories/",
+      controller.signal
+    )
+      .then(data => {
+        if (controller.signal.aborted) return;
+
+        if (!Array.isArray(data.categories)) {
+          throw new Error("Invalid category catalogue.");
+        }
+
+        setCatalogue(data.categories);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setCategoryError(true);
+        }
+      });
+
+    return () => controller.abort();
+  }, [categoryAttempt]);
+
   const towns = filterOptions?.towns || [];
 
-  const categories = filterOptions?.categories || [];
+  const categories = catalogue ?? (
+    filterOptions?.categories || []
+  ).map(code => ({
+    code,
+    display_name: code,
+    subcategories: []
+  }));
+
+  const selectedCategory = categories.find(
+    item => item.code === category
+  );
+
+  const subcategories = selectedCategory?.subcategories || [];
+
+  const selectedSubcategory = subcategories.find(
+    item => String(item.id) === String(subcategory)
+  );
+
+  const filters = [
+    town,
+    selectedCategory?.display_name || category,
+    selectedSubcategory?.name,
+    sort === "name"
+      ? "Name A-Z"
+      : sort === "oldest"
+        ? "Oldest first"
+        : ""
+  ].filter(Boolean);
 
   function clearFilters() {
     setTown("");
@@ -89,8 +149,40 @@ export default function AdvancedSearch({
             <option value="">All categories</option>
 
             {categories.map(item => (
-              <option key={item} value={item}>
-                {item}
+              <option key={item.code} value={item.code}>
+                {item.display_name || item.code}
+              </option>
+            ))}
+
+            {category && !selectedCategory && (
+              <option value={category}>{category}</option>
+            )}
+          </select>
+        </label>
+
+        <label>
+          Subcategory
+
+          <select
+            value={subcategory}
+            disabled={!category || !subcategories.length}
+            onChange={e => setSubcategory(e.target.value)}
+          >
+            <option value="">
+              {!category
+                ? "Select category first"
+                : categoryError
+                  ? "Unavailable"
+                  : catalogue === null
+                    ? "Loading..."
+                    : subcategories.length
+                      ? "All subcategories"
+                      : "No subcategories"}
+            </option>
+
+            {subcategories.map(item => (
+              <option key={item.id} value={String(item.id)}>
+                {item.name}
               </option>
             ))}
           </select>
@@ -110,6 +202,18 @@ export default function AdvancedSearch({
         </label>
 
       </div>
+
+      {categoryError && (
+        <div className="as-category-warning" role="alert">
+          Subcategories could not be loaded.
+          <button
+            type="button"
+            onClick={() => setCategoryAttempt(value => value + 1)}
+          >
+            Retry
+          </button>
+        </div>
+      )}
 
       <div className="as-result-count" aria-live="polite">
         {loading ? "Searching…" : resultCount + " matching " +

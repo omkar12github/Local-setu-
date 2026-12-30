@@ -2,7 +2,7 @@ from django.test import TestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from .models import User
+from .models import User, BusinessSubcategory
 
 
 class LaunchTests(TestCase):
@@ -21,8 +21,22 @@ class LaunchTests(TestCase):
         }, format="json")
         self.assertEqual(login.status_code, 200)
         client.credentials(HTTP_AUTHORIZATION="Bearer " + login.data["access"])
+        # PHASE 23 REGISTRATION TEST
+
+        subcategory = BusinessSubcategory.objects.filter(
+            category__code="Businesses",
+            category__is_active=True,
+            is_active=True,
+        ).order_by("pk").first()
+
+        self.assertIsNotNone(
+            subcategory,
+            "Businesses category requires an active subcategory.",
+        )
+
         created = client.post(reverse("business-list-create"), {
             "business_name": "Launch Store", "category": "Businesses",
+            "subcategory_ids": [subcategory.pk],
             "district": "Palamu", "town": "Demo Town", "pincode": "822101",
             "phone": "9678900123", "address": "Demo Road",
             "description": "Automated launch test listing.", "status": "approved",
@@ -41,7 +55,13 @@ class LaunchTests(TestCase):
         staff = APIClient()
         staff.force_authenticate(user=admin)
         self.assertEqual(staff.patch(review, decision, format="json").status_code, 200)
-        self.assertEqual(visitor.get(detail).data["business"]["id"], pk)
+        published = visitor.get(detail)
+        self.assertEqual(published.status_code, 200)
+        self.assertEqual(published.data["business"]["id"], pk)
+        self.assertEqual(
+            published.data["business"]["subcategories"],
+            [{"id": subcategory.pk, "name": subcategory.name}],
+        )
 
     def test_public_catalogues(self):
         for path, field in [

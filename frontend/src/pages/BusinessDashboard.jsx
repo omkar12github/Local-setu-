@@ -1,3 +1,4 @@
+import BusinessCategoryFields from "../components/BusinessCategoryFields.jsx";
 import { OwnerOverview } from "../components/AccountOverview.jsx";
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import BusinessLocationFields from "../components/BusinessLocationFields.jsx";
@@ -33,20 +34,7 @@ import "../styles/userDashboard.css";
 import "../styles/businessDashboard.css";
 
 
-// ==========================================
-// BUSINESS CATEGORIES
-// ==========================================
 
-const categories = [
-  "Shopping & Retail",
-  "Businesses",
-  "Food",
-  "Local Services",
-  "Healthcare",
-  "Education",
-  "Transport",
-  "Property",
-];
 
 
 // ==========================================
@@ -251,8 +239,15 @@ export default function BusinessDashboard() {
     const matchesSearch = [
       item.business_name,
       item.category,
+      item.category === "Food"
+        ? "Food & Dining"
+        : "",
+      ...(item.subcategories || []).map(
+        subcategory => subcategory.name
+      ),
       item.district,
       item.town,
+      item.locality || "",
     ]
       .join(" ")
       .toLowerCase()
@@ -331,6 +326,10 @@ export default function BusinessDashboard() {
 
       category: form.get("category"),
 
+      subcategory_ids: form
+        .getAll("subcategory_ids")
+        .map(Number),
+
       district: form.get("district"),
 
       town: form.get("town"),
@@ -369,9 +368,78 @@ export default function BusinessDashboard() {
 
     };
 
-    setSaving(true);
     setMessage("");
     setError("");
+
+    if (!data.category) {
+
+      setError(
+        "Please select a business category."
+      );
+
+      event.currentTarget
+        .querySelector("[data-category-trigger]")
+        ?.focus();
+
+      return;
+
+    }
+
+    if (!data.subcategory_ids.length) {
+
+      setError(
+        "Please select at least one subcategory."
+      );
+
+      event.currentTarget
+        .querySelector(".ls-subcategory-item input")
+        ?.focus();
+
+      return;
+
+    }
+
+    if (
+      data.subcategory_ids.some(
+        id => !Number.isSafeInteger(id) || id <= 0
+      )
+    ) {
+
+      setError("Invalid subcategory selection.");
+
+      return;
+
+    }
+
+    if (editing) {
+
+      const previous = editing.subcategories || [];
+
+      const removed = previous.filter(
+        item => !data.subcategory_ids.includes(
+          Number(item.id)
+        )
+      );
+
+      if (removed.length > 0) {
+
+        const names = removed
+          .map(item => item.name)
+          .join(", ");
+
+        const confirmed = window.confirm(
+          "These subcategories will be removed: " +
+          names +
+          ". Continue with the update?"
+        );
+
+        if (!confirmed) return;
+
+      }
+
+    }
+
+    setSaving(true);
 
     try {
 
@@ -620,7 +688,31 @@ export default function BusinessDashboard() {
                   <small>{item.town}</small>
                 </td>
 
-                <td>{item.category}</td>
+                <td>
+
+                  <strong>
+                    {item.category === "Food"
+                      ? "Food & Dining"
+                      : item.category}
+                  </strong>
+
+                  {item.subcategories?.length > 0 ? (
+
+                    <small>
+                      {item.subcategories
+                        .map(sub => sub.name)
+                        .join(", ")}
+                    </small>
+
+                  ) : (
+
+                    <small>
+                      Add subcategories
+                    </small>
+
+                  )}
+
+                </td>
 
                 <td>{item.district}</td>
 
@@ -896,7 +988,7 @@ export default function BusinessDashboard() {
 
               <input
                 type="search"
-                placeholder="Search businesses..."
+                placeholder="Search business, category or service..."
                 aria-label="Search businesses"
                 value={search}
                 onChange={(event) =>
@@ -1003,39 +1095,17 @@ export default function BusinessDashboard() {
               </div>
 
 
-              {/* CATEGORY */}
+              {/* BUSINESS CATEGORY */}
 
-              <div className="up-form-field">
-
-                <label htmlFor="bp-category">
-                  Category *
-                </label>
-
-                <select
-                  id="bp-category"
-                  name="category"
-                  defaultValue={editing?.category || ""}
-                  required
-                >
-
-                  <option value="">
-                    Select Category
-                  </option>
-
-                  {categories.map((category) => (
-
-                    <option
-                      key={category}
-                      value={category}
-                    >
-                      {category}
-                    </option>
-
-                  ))}
-
-                </select>
-
-              </div>
+              <BusinessCategoryFields
+                key={editing?.id || "new"}
+                initialCategory={
+                  editing?.category || ""
+                }
+                initialSubcategories={
+                  editing?.subcategories || []
+                }
+              />
 
 
               {/* DISTRICT */}

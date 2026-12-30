@@ -24,7 +24,7 @@ class BusinessListCreateView(
 
         return Business.objects.filter(
             owner=self.request.user
-        )
+        ).prefetch_related("subcategories")
 
     def perform_create(self, serializer):
 
@@ -50,7 +50,7 @@ class BusinessDetailView(
 
         return Business.objects.filter(
             owner=self.request.user
-        )
+        ).prefetch_related("subcategories")
 
     def perform_update(self, serializer):
 

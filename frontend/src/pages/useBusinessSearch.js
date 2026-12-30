@@ -10,6 +10,7 @@ export default function useBusinessSearch({
   search,
   town,
   category,
+  subcategory,
   sort
 }) {
 
@@ -37,6 +38,7 @@ export default function useBusinessSearch({
     search.trim(),
     town,
     category,
+    subcategory,
     sort
   ]);
 
@@ -92,6 +94,10 @@ export default function useBusinessSearch({
 
         if (category) {
           params.set("category", category);
+        }
+
+        if (category && subcategory) {
+          params.set("subcategory", subcategory);
         }
 
         const response = await fetch(
@@ -174,6 +180,7 @@ export default function useBusinessSearch({
     search,
     town,
     category,
+    subcategory,
     sort,
     currentPage,
     attempt

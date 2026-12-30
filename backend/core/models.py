@@ -134,6 +134,123 @@ class User(AbstractUser):
 # BUSINESS MODEL
 # ==========================================
 
+
+# ==========================================
+# BUSINESS CATEGORY MANAGEMENT
+# ==========================================
+
+class BusinessCategory(models.Model):
+
+    code = models.CharField(
+        max_length=100,
+        unique=True
+    )
+
+    display_name = models.CharField(
+        max_length=100
+    )
+
+    description = models.TextField(
+        blank=True,
+        default=""
+    )
+
+    icon = models.CharField(
+        max_length=100,
+        blank=True,
+        default=""
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True
+    )
+
+    display_order = models.PositiveIntegerField(
+        default=0
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+        db_table = "business_categories"
+        ordering = ["display_order", "display_name"]
+        verbose_name_plural = "Business Categories"
+
+    def __str__(self):
+        return self.display_name
+
+
+# ==========================================
+# BUSINESS SUBCATEGORY MANAGEMENT
+# ==========================================
+
+class BusinessSubcategory(models.Model):
+
+    category = models.ForeignKey(
+        BusinessCategory,
+        on_delete=models.PROTECT,
+        related_name="subcategories"
+    )
+
+    name = models.CharField(
+        max_length=120
+    )
+
+    description = models.TextField(
+        blank=True,
+        default=""
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        db_index=True
+    )
+
+    display_order = models.PositiveIntegerField(
+        default=0
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    class Meta:
+
+        db_table = "business_subcategories"
+
+        ordering = ["display_order", "name"]
+
+        verbose_name_plural = "Business Subcategories"
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["category", "name"],
+                name="unique_business_subcategory"
+            )
+        ]
+
+        indexes = [
+            models.Index(
+                fields=["category", "is_active"],
+                name="biz_subcat_active_idx"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.category.display_name} - {self.name}"
+
+
 class Business(models.Model):
 
     CATEGORY_CHOICES = [
@@ -159,6 +276,13 @@ class Business(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="businesses"
+    )
+
+    subcategories = models.ManyToManyField(
+        BusinessSubcategory,
+        related_name="businesses",
+        blank=True,
+        db_table="business_selected_subcategories"
     )
 
     business_name = models.CharField(max_length=200)

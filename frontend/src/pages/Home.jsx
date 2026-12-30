@@ -148,7 +148,13 @@ export default function Home({
   const label = district || "Jharkhand";
 
   const [town, setTown] = useState("");
-  const [category, setCategory] = useState("");
+  const [category, setCategoryCode] = useState("");
+  const [subcategory, setSubcategory] = useState("");
+
+  function setCategory(value) {
+    setCategoryCode(value);
+    setSubcategory("");
+  }
   const [sort, setSort] = useState("newest");
 
   React.useEffect(() => {
@@ -174,6 +180,7 @@ export default function Home({
     search,
     town,
     category,
+    subcategory,
     sort
   });
 
@@ -353,6 +360,8 @@ export default function Home({
             setTown={setTown}
             category={category}
             setCategory={setCategory}
+            subcategory={subcategory}
+            setSubcategory={setSubcategory}
             sort={sort}
             setSort={setSort}
             setSearch={setSearch}
