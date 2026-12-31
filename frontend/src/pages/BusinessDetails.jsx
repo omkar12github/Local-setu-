@@ -1,3 +1,4 @@
+import { SupportWidget } from "../components/Support.jsx";
 import BusinessSubcategoryBadges from "../components/BusinessSubcategoryBadges.jsx";
 import { ReportListing } from "../components/LaunchTools.jsx";
 import RelatedBusinessCard from "../components/RelatedBusinessCard.jsx";
@@ -559,6 +560,10 @@ export default function BusinessDetails({
             </p>
           </div>
 
+          <div className="ls-inline-support">
+            <SupportWidget />
+          </div>
+
           <div className="ls-contact-brand">
             LocalSetu
           </div>
@@ -998,7 +1003,6 @@ export default function BusinessDetails({
         <BusinessContactActions
           key={business.id}
           business={business}
-          showDetails
         />
       </div>
 
