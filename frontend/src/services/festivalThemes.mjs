@@ -1,0 +1,16 @@
+export const artworks = {
+  classic: ["\u2728", "#07583f", "#11855b"],
+  new_year: ["\uD83C\uDF86", "#171039", "#6631a8"],
+  diwali: ["\uD83E\uDE94", "#671a08", "#ca5508"],
+  holi: ["\uD83C\uDFA8", "#a01160", "#6536bb"],
+  chhath: ["\uD83C\uDF05", "#84350a", "#c26a13"],
+  sarhul: ["\uD83C\uDF38", "#07543a", "#427c33"],
+  karma: ["\uD83C\uDF3F", "#154628", "#498431"],
+  eid: ["\uD83C\uDF19", "#083854", "#08786d"],
+  christmas: ["\uD83C\uDF84", "#0a4836", "#a51f32"],
+  independence: ["\uD83C\uDDEE\uD83C\uDDF3", "#b34b09", "#087447"],
+  durga_puja: ["\uD83C\uDF3A", "#700d25", "#b63212"],
+  republic_day: ["\uD83C\uDDEE\uD83C\uDDF3", "#a84209", "#126a49"],
+  jharkhand: ["\uD83C\uDF33", "#064a2c", "#328540"],
+  announcement: ["\uD83D\uDCE2", "#123a69", "#245899"],
+};
