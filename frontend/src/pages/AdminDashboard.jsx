@@ -1,3 +1,4 @@
+import AdminCampaigns from "../components/AdminCampaigns.jsx";
 import AdminBusinessCategories from "../components/AdminBusinessCategories.jsx";
 import { AdminOverview, DistrictReports } from "./admin/AdminOverview.jsx";
 import AdminDistricts from "../components/AdminDistricts.jsx";
@@ -54,6 +55,7 @@ const menu = [
   { id: "rejected", icon: "×", label: "Rejected" },
   { id: "reviews", icon: "★", label: "Ratings & Reviews" },
   { id: "districts", icon: "\uD83D\uDCCD", label: "District Management" },
+  { id: "campaigns", icon: "\uD83C\uDF89", label: "Festival & Announcements" },
   { id: "categories", icon: "\u2637", label: "Category Management" },
   { id: "shopping", icon: "🛒", label: "Shopping & Retail" },
   { id: "jobs", icon: "💼", label: "Jobs & Employment" },
@@ -88,6 +90,7 @@ export default function AdminDashboard() {
   // ========================================
 
   const independentWorkspace = [
+    "campaigns",
     "categories",
     "districts",
     "reviews",
@@ -281,7 +284,7 @@ export default function AdminDashboard() {
     }
 
     if (
-      ["accounts", "shopping", "jobs", "districts", "categories"].includes(activeTab) &&
+      ["accounts", "shopping", "jobs", "districts", "categories", "campaigns"].includes(activeTab) &&
       tab !== activeTab
     ) {
       setRevision((value) => value + 1);
@@ -769,7 +772,11 @@ export default function AdminDashboard() {
                   SHOPPING & RETAIL
         ================================== */}
 
-        {activeTab === "categories" ? (
+        {activeTab === "campaigns" ? (
+
+          <AdminCampaigns key={user.id} />
+
+        ) : activeTab === "categories" ? (
 
           <AdminBusinessCategories key={user.id} />
 

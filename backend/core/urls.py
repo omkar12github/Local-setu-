@@ -12,6 +12,9 @@ from .views import (
 
 
 urlpatterns = [
+    # PHASE 25 FESTIVAL CAMPAIGNS
+    path("", include("core.campaign_urls")),
+
     path("support/", include("core.support")),
 
     # ======================================

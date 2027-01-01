@@ -1,0 +1,631 @@
+/* Phase 25 - LocalSetu festival experience */
+
+.fest-center,
+.fest-center *,
+.fest-dialog,
+.fest-dialog * {
+  box-sizing: border-box;
+}
+
+.fest-center {
+  position: relative;
+  font-family: inherit;
+  min-width: 0;
+}
+
+.fest-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eef8f2;
+  color: #075a42;
+  border-bottom: 1px solid #dcebe1;
+}
+
+.fest-strip.fest-has-banner,
+.fest-strip.fest-has-theme {
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 80% 0%,
+      #ffffff14,
+      transparent 42%
+    ),
+    linear-gradient(
+      115deg,
+      var(--festival-start),
+      var(--festival-end)
+    );
+  border-bottom: 0;
+}
+
+.fest-inner {
+  position: relative;
+  z-index: 2;
+  width: 94%;
+  max-width: 1580px;
+  margin: auto;
+  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.fest-has-banner .fest-inner {
+  padding: 18px 0;
+}
+
+.fest-banner-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  font-size: 42px;
+  background: #ffffff15;
+  border: 1px solid #ffffff32;
+  border-radius: 20px;
+}
+
+.fest-banner-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fest-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  color: #fff0b0;
+  text-transform: uppercase;
+}
+
+.fest-banner-content h2 {
+  margin: 5px 0;
+  font-size: clamp(20px,2.1vw,32px);
+  color: #fff;
+  line-height: 1.28;
+  letter-spacing: -.4px;
+}
+
+.fest-banner-content p {
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.fest-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 13px 20px;
+  background: #ffec9b;
+  color: #153c2a;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 8px 22px #29190020;
+  transition: transform .2s ease;
+}
+
+.fest-register:hover {
+  transform: translateY(-2px);
+  background: #fff4c7;
+}
+
+.fest-center button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.fest-bell,
+.fest-dismiss {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid #cfe4d7;
+  background: white;
+  color: #075a42;
+}
+
+.fest-dismiss {
+  font-size: 26px;
+  background: #ffffff12;
+  border-color: #ffffff32;
+  color: white;
+}
+
+.fest-bell > span {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  place-items: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 4px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  color: white;
+  background: #d42c36;
+  border: 2px solid white;
+}
+
+.fest-update-label,
+.fest-theme-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fest-theme-label span {
+  font-size: 26px;
+}
+
+.fest-theme-label strong {
+  color: #fff;
+}
+
+/* Festival decorations */
+
+.fest-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fest-decor span {
+  position: absolute;
+  top: 100%;
+  opacity: 0;
+  color: #ffeba5;
+  animation: festRise 7s ease-in-out infinite;
+}
+
+@keyframes festRise {
+  0% {
+    transform: translate3d(0,20px,0) rotate(0);
+    opacity: 0;
+  }
+  25% {
+    opacity: .38;
+  }
+  80% {
+    opacity: .2;
+  }
+  100% {
+    transform: translate3d(26px,-330px,0) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+.fest-effect-christmas span,
+.fest-effect-sarhul span,
+.fest-effect-karma span,
+.fest-effect-holi span {
+  top: 0;
+  animation-name: festFall;
+}
+
+@keyframes festFall {
+  from {
+    transform: translate3d(0,-20px,0);
+    opacity: 0;
+  }
+  30% {
+    opacity: .4;
+  }
+  to {
+    transform: translate3d(35px,320px,0) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+.fest-effect-diwali span,
+.fest-effect-chhath span,
+.fest-effect-eid span,
+.fest-effect-durga_puja span {
+  top: 23%;
+  animation-name: festGlow;
+}
+
+.fest-effect-diwali span:nth-child(even),
+.fest-effect-eid span:nth-child(even),
+.fest-effect-chhath span:nth-child(even),
+.fest-effect-durga_puja span:nth-child(even) {
+  top: 68%;
+}
+
+@keyframes festGlow {
+  0%,100% {
+    opacity: .08;
+    transform: scale(.75);
+  }
+  50% {
+    opacity: .45;
+    transform: scale(1.2);
+  }
+}
+
+.fest-effect-new_year span {
+  top: 45%;
+  animation-name: festSpark;
+}
+
+@keyframes festSpark {
+  0%,100% {
+    opacity: 0;
+    transform: scale(.15) rotate(0);
+  }
+  35% {
+    opacity: .55;
+    transform: scale(1.35) rotate(40deg);
+  }
+  75% {
+    opacity: .12;
+    transform: translateY(-30px) scale(.8);
+  }
+}
+
+/* Greeting popup */
+
+.fest-dialog {
+  width: min(480px,calc(100vw - 30px));
+  max-width: 100%;
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: white;
+  overflow: auto;
+  box-shadow: 0 24px 95px #001c2060;
+  overscroll-behavior: contain;
+}
+
+.fest-dialog[open] {
+  animation: festEnter .32s ease both;
+}
+
+.fest-dialog::backdrop {
+  background: #021b17a6;
+  backdrop-filter: blur(5px);
+}
+
+@keyframes festEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fest-dialog-body {
+  position: relative;
+  min-width: 0;
+}
+
+.fest-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dfeae5;
+  background: #ffffffef;
+  color: #103e31;
+  border-radius: 50%;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fest-greeting {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 48px 30px 32px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #ffffff22,
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      var(--festival-start),
+      var(--festival-end)
+    );
+}
+
+.fest-greeting::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ffe7a64d;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.fest-greeting-content {
+  position: relative;
+  z-index: 2;
+  overflow-wrap: anywhere;
+}
+
+.fest-large-art {
+  font-size: 75px;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.fest-greeting-content small {
+  color: #ffecae;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.fest-greeting-content h2 {
+  color: white;
+  margin: 15px 0;
+  font-size: clamp(27px,6vw,39px);
+  line-height: 1.3;
+  letter-spacing: -.6px;
+}
+
+.fest-greeting-content p {
+  white-space: pre-wrap;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 12px 0;
+}
+
+.fest-location {
+  margin: 18px 0;
+  color: #fff2c0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.fest-continue {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid #ffffff59;
+  border-radius: 13px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Notification inbox */
+
+.fest-inbox {
+  padding: 29px 24px;
+  background: #fff;
+  color: #14392d;
+}
+
+.fest-inbox > small {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #087850;
+  font-weight: 800;
+}
+
+.fest-inbox h2 {
+  margin: 7px 45px 8px 0;
+  color: #103d30;
+  font-size: 26px;
+}
+
+.fest-inbox > p {
+  color: #60746b;
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+
+.fest-inbox-list {
+  display: grid;
+  gap: 13px;
+}
+
+.fest-inbox article {
+  display: flex;
+  gap: 13px;
+  border: 1px solid #dce9e1;
+  border-radius: 17px;
+  padding: 15px;
+  background: #f8fcf9;
+  overflow-wrap: anywhere;
+}
+
+.fest-inbox article > div:last-child {
+  min-width: 0;
+}
+
+.fest-inbox h3 {
+  margin: 0 0 7px;
+  font-size: 17px;
+  color: #123d30;
+}
+
+.fest-inbox article p {
+  color: #4f675b;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0 0 8px;
+  white-space: pre-line;
+}
+
+.fest-inbox article small {
+  display: block;
+  color: #08734e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.fest-inbox .fest-register {
+  margin-top: 12px;
+  font-size: 13px;
+  min-height: 42px;
+  padding: 10px 14px;
+  background: #075b41;
+  color: white;
+}
+
+.fest-notice-icon {
+  font-size: 30px;
+  flex-shrink: 0;
+}
+
+/* Keyboard accessibility */
+
+.fest-center button:focus-visible,
+.fest-center a:focus-visible {
+  outline: 3px solid #ffca55;
+  outline-offset: 3px;
+}
+
+/* Mobile design */
+
+@media (max-width: 760px) {
+  .fest-inner {
+    width: calc(100% - 28px);
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .fest-has-banner .fest-inner {
+    padding: 16px 0;
+    display: grid;
+    grid-template-columns: 42px minmax(0,1fr) auto;
+    align-items: start;
+    gap: 10px;
+  }
+
+  .fest-banner-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+    border-radius: 12px;
+  }
+
+  .fest-banner-content {
+    grid-column: 2;
+  }
+
+  .fest-banner-content h2 {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .fest-banner-content p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .fest-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .fest-has-banner .fest-register {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .fest-has-banner .fest-dismiss {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .fest-has-banner .fest-bell {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .fest-greeting {
+    padding: 49px 23px 29px;
+  }
+
+  .fest-large-art {
+    font-size: 59px;
+  }
+
+  .fest-greeting-content h2 {
+    font-size: 27px;
+  }
+
+  .fest-greeting-content p {
+    font-size: 15px;
+  }
+
+  .fest-inbox {
+    padding: 23px 16px;
+  }
+
+  .fest-inbox article {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  .fest-notice-icon {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fest-decor {
+    display: none;
+  }
+
+  .fest-dialog[open],
+  .fest-decor span {
+    animation: none;
+  }
+
+  .fest-register {
+    transition: none;
+  }
+}

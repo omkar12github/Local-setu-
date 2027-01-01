@@ -1,3 +1,4 @@
+import FestivalCenter from "./components/FestivalCenter.jsx";
 import BusinessEntry from "./pages/BusinessEntry.jsx";
 import { Recovery, RouteBoundary } from "./components/LaunchTools.jsx";
 import Support, { SupportWidget } from "./components/Support.jsx";
@@ -496,6 +497,9 @@ export default function App() {
       >
         <AccountActions />
       </PremiumNavbar>
+
+      <FestivalCenter district={district} />
+
 
 
       {/* ==================================

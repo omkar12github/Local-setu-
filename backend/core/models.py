@@ -1733,3 +1733,9 @@ from .property_models import (
 )
 
 from .support_models import SupportContact, SupportTicket, SupportMessage
+
+# ==========================================
+# PHASE 25 FESTIVAL CAMPAIGNS
+# ==========================================
+
+from .campaign_models import FestivalCampaign
