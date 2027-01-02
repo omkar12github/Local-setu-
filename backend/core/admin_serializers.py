@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from .models import User, Business
+from .models import User, Business, BusinessPlanInterest
 
 
 # ==========================================
@@ -35,6 +35,47 @@ class AdminUserSerializer(serializers.ModelSerializer):
 
 class AdminBusinessSerializer(serializers.ModelSerializer):
 
+    registration_pricing = serializers.SerializerMethodField()
+
+    def get_registration_pricing(self, business):
+
+        field = BusinessPlanInterest._meta.get_field(
+            "business"
+        )
+
+        row = getattr(
+            business,
+            field.remote_field.get_accessor_name(),
+            None
+        )
+
+        if row is None:
+            return None
+
+        saved = row.offer_snapshot
+
+        offer = None
+
+        if isinstance(saved, dict) and saved:
+
+            offer = {
+                key: saved.get(key)
+                for key in (
+                    "festival",
+                    "headline",
+                    "percentage",
+                    "final_price",
+                    "savings",
+                )
+            }
+
+        return {
+            "plan_name": row.plan_name,
+            "original_price": str(row.registration_price),
+            "selected_at": row.selected_at.isoformat(),
+            "offer": offer,
+        }
+
     owner_name = serializers.CharField(
         source="owner.name",
         read_only=True
@@ -54,6 +95,7 @@ class AdminBusinessSerializer(serializers.ModelSerializer):
             "business_name",
             "owner_name",
             "owner_email",
+            "registration_pricing",
             "category",
             "district",
             "town",

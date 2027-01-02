@@ -1,0 +1,370 @@
+/* LocalSetu registration pricing and festival offers */
+
+.rgo-section {
+  min-width: 0;
+  width: 100%;
+}
+
+.rgo-section *,
+.rgo-section *::before,
+.rgo-section *::after {
+  box-sizing: border-box;
+}
+
+.rgo-section .rp-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rgo-section .rp-heading h3 {
+  color: #103d30;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.rgo-section .rp-heading a {
+  font-size: 14px;
+  font-weight: 700;
+  color: #076548;
+}
+
+.rgo-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.rgo-section .rgo-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 13px;
+  margin: 0;
+  padding: 19px;
+  background: #fff;
+  border: 2px solid #dce8e1;
+  border-radius: 19px;
+  cursor: pointer;
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.rgo-section .rgo-card:hover {
+  border-color: #15805f;
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(5, 75, 51, .09);
+}
+
+.rgo-section .rgo-card:focus-within {
+  outline: 3px solid #14835c;
+  outline-offset: 3px;
+}
+
+.rgo-section .rgo-festival {
+  background: linear-gradient(
+    145deg,
+    #fffdf4,
+    #fff8e7
+  );
+  border-color: #eed28a;
+}
+
+.rgo-section .rgo-selected {
+  border-color: #087553;
+  background: #f0fbf4;
+  box-shadow: 0 0 0 3px rgba(8, 117, 83, .09);
+}
+
+.rgo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.rgo-section .rgo-row input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  flex: 0 0 20px;
+  margin: 0;
+  padding: 0;
+  accent-color: #087553;
+  cursor: pointer;
+}
+
+.rgo-title {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.rgo-title strong {
+  color: #123e30;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.rgo-title small,
+.rgo-renewal {
+  font-size: 12px;
+  font-weight: 600;
+  color: #50675b;
+}
+
+.rgo-recommended {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 99px;
+  background: #dcf9e6;
+  color: #075638;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.rgo-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 15px;
+  border-radius: 15px;
+  background: linear-gradient(
+    135deg,
+    #073c30,
+    #0d6c4d
+  );
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.rgo-offer .rgo-discount {
+  display: inline-flex;
+  padding: 6px 12px;
+  background: #ffe594;
+  color: #573500;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.rgo-offer strong {
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.rgo-offer small {
+  color: #e5f9ec;
+  font-size: 13px;
+}
+
+.rgo-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.rgo-price del {
+  color: #6c706a;
+  font-size: 15px;
+}
+
+.rgo-price strong {
+  color: #075c3a;
+  font-size: 29px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.rgo-savings {
+  align-self: flex-start;
+  border-radius: 9px;
+  background: #dbf9df;
+  color: #07572e;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 7px 11px;
+}
+
+.rgo-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  background: #fff0df;
+  border: 1px solid #f4d7ae;
+  border-radius: 12px;
+  color: #8b380b;
+}
+
+.rgo-countdown span {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.rgo-countdown b {
+  font-size: 17px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.rgo-basic p {
+  color: #536b60;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rgo-summary {
+  margin: 18px 0;
+  padding: 21px;
+  background: #f1faf5;
+  border: 1px solid #cde8d8;
+  border-radius: 17px;
+}
+
+.rgo-summary h4 {
+  margin: 0 0 16px;
+  color: #103f2d;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rgo-summary > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: #294b3b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.rgo-summary .rgo-summary-saving {
+  color: #087046;
+}
+
+.rgo-summary .rgo-total {
+  margin: 8px 0;
+  padding: 14px 0;
+  border-top: 1px dashed #a5cbb5;
+  border-bottom: 1px dashed #a5cbb5;
+  font-size: 17px;
+  font-weight: 800;
+  color: #075439;
+}
+
+.rgo-total strong {
+  font-size: 22px;
+}
+
+.rgo-section .rgo-info,
+.rgo-section .rgo-warning {
+  margin: 13px 0;
+  padding: 13px 15px;
+  border-radius: 12px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.rgo-section .rgo-info {
+  color: #365d4b;
+  background: #f1f7f4;
+}
+
+.rgo-section .rgo-warning {
+  color: #86400b;
+  background: #fff4df;
+  border: 1px solid #f3d29e;
+}
+
+.rgo-section .rgo-refresh {
+  width: auto;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid #167458;
+  background: white;
+  border-radius: 12px;
+  color: #086343;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.rgo-section .rgo-refresh:hover {
+  background: #eaf8ef;
+}
+
+.rgo-section .rgo-refresh:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .rgo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .rgo-section .rgo-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .rgo-section .rp-heading h3 {
+    font-size: 19px;
+  }
+
+  .rgo-title strong {
+    font-size: 16px;
+  }
+
+  .rgo-price strong {
+    font-size: 27px;
+  }
+
+  .rgo-summary {
+    padding: 16px;
+  }
+
+  .rgo-summary > div {
+    font-size: 13px;
+  }
+
+  .rgo-summary .rgo-total {
+    font-size: 15px;
+  }
+
+  .rgo-total strong {
+    font-size: 20px;
+  }
+
+  .rgo-section .rgo-refresh {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgo-section .rgo-card {
+    transition: none;
+  }
+
+  .rgo-section .rgo-card:hover {
+    transform: none;
+  }
+}

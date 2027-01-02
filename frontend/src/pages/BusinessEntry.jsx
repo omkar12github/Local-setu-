@@ -1,5 +1,7 @@
+import FestivalMegaOffer from "../components/pricing/FestivalMegaOffer.jsx";
 import React, { useState, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import "../styles/pricing/publicPricing.css";
 import { useAuth } from "../context/AuthContext.jsx";
 import { districts } from "../state/districts.js";
 import { getAuthError } from "../services/authHelpers.js";
@@ -8,6 +10,14 @@ import "../styles/businessEntry.css";
 export default function BusinessEntry({ district, user }) {
 
   const { register, login } = useAuth();
+
+  const [planParams] = useSearchParams();
+
+  const requestedDistrict = planParams.get("planDistrict");
+
+  const registrationDistrict = districts.includes(
+    requestedDistrict
+  ) ? requestedDistrict : district;
 
   const [mode, setMode] = useState("register");
   const [busy, setBusy] = useState(false);
@@ -147,6 +157,12 @@ export default function BusinessEntry({ district, user }) {
   return (
 
     <main className="be-page">
+
+      <FestivalMegaOffer
+        district={registrationDistrict || ""}
+        category={planParams.get("planCategory") || ""}
+        placement="entry"
+      />
 
       <div className="be-wrapper">
 
@@ -310,6 +326,26 @@ export default function BusinessEntry({ district, user }) {
 
             <>
 
+              <div className="pp-entry-banner">
+
+                <div>
+
+                  <strong>Explore business plans</strong>
+
+                  <p>
+                    {planParams.get("plan")
+                      ? "Review your selected plan after signing in."
+                      : "Compare registration plans and premium features."}
+                  </p>
+
+                </div>
+
+                <Link to="/business-plans">
+                  View plans &rarr;
+                </Link>
+
+              </div>
+
               <div className="be-tabs">
 
                 <button
@@ -423,8 +459,8 @@ export default function BusinessEntry({ district, user }) {
                         <select
                           name="district"
                           defaultValue={
-                            districts.includes(district)
-                              ? district
+                            districts.includes(registrationDistrict)
+                              ? registrationDistrict
                               : ""
                           }
                           required

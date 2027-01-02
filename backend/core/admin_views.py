@@ -6,7 +6,7 @@ from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from .models import User, Business
+from .models import User, Business, BusinessPlanInterest
 from .permissions import IsAdmin
 
 from .admin_serializers import (
@@ -46,7 +46,8 @@ class AdminBusinessListView(generics.ListAPIView):
     def get_queryset(self):
 
         return Business.objects.select_related(
-            "owner"
+            "owner",
+            BusinessPlanInterest._meta.get_field("business").related_query_name(),
         ).order_by("-created_at")
 
 

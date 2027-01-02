@@ -15,6 +15,9 @@ urlpatterns = [
     # PHASE 25 FESTIVAL CAMPAIGNS
     path("", include("core.campaign_urls")),
 
+    # PHASE 26 BUSINESS PRICING
+    path("", include("core.pricing_urls")),
+
     path("support/", include("core.support")),
 
     # ======================================

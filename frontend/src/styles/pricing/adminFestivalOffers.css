@@ -1,0 +1,858 @@
+/* ==========================================
+   LOCALSETU FESTIVAL OFFER ADMIN
+========================================== */
+
+.fo-admin {
+  --fo-green: #07694c;
+  --fo-dark: #103e31;
+  --fo-border: #dce9e2;
+  --fo-muted: #587066;
+  --fo-gold: #f6cd72;
+  --fo-purple: #652b91;
+
+  width: 100%;
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--fo-dark);
+  font-family: inherit;
+  overflow-wrap: anywhere;
+}
+
+.fo-admin *,
+.fo-admin *::before,
+.fo-admin *::after {
+  box-sizing: border-box;
+}
+
+.fo-admin h2,
+.fo-admin h3,
+.fo-admin h4,
+.fo-admin p {
+  margin: 0;
+}
+
+.fo-admin p {
+  font-size: 14px;
+  color: var(--fo-muted);
+  line-height: 1.7;
+}
+
+.fo-admin button,
+.fo-admin .fo-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 45px;
+  background: white;
+  border: 1px solid var(--fo-border);
+  color: var(--fo-dark);
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.fo-admin button:hover:not(:disabled),
+.fo-admin .fo-actions a:hover {
+  background: #edf8f1;
+  transform: translateY(-1px);
+}
+
+.fo-admin button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.fo-admin button.fo-primary {
+  color: white;
+  background: var(--fo-green);
+  border-color: var(--fo-green);
+}
+
+.fo-admin button.fo-primary:hover:not(:disabled) {
+  background: #044d37;
+  box-shadow: 0 7px 18px #07694c25;
+}
+
+.fo-admin :focus-visible {
+  outline: 3px solid #32ae7d;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   PREMIUM HEADER
+========================================== */
+
+.fo-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 36px;
+  margin-bottom: 24px;
+  border-radius: 25px;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 95% 15%,
+      #24875e,
+      transparent 45%
+    ),
+    linear-gradient(135deg, #032d23, #07533d);
+  box-shadow: 0 16px 38px #073d2d19;
+}
+
+.fo-hero::before {
+  content: "";
+  position: absolute;
+  right: -65px;
+  top: -140px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px #ffffff08,
+    0 0 0 70px #ffffff04;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fo-hero > div {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.fo-hero small {
+  color: #e2ff9c;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.fo-hero h2 {
+  color: white;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 850;
+  line-height: 1.2;
+  letter-spacing: -.9px;
+  margin: 12px 0;
+}
+
+.fo-hero p {
+  max-width: 530px;
+  color: #d8eee3;
+  font-size: 15px;
+}
+
+.fo-admin .fo-hero button {
+  min-height: 53px;
+  background: #e2ff9c;
+  color: #103e31;
+  border: 1px solid #e2ff9c;
+  padding: 15px 25px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #0002;
+}
+
+.fo-admin .fo-hero button:hover:not(:disabled) {
+  background: #f3ffcf;
+}
+
+
+/* ==========================================
+   OFFER STATISTICS
+========================================== */
+
+.fo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.fo-stats article {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--fo-border);
+  border-radius: 18px;
+  padding: 23px;
+  box-shadow: 0 6px 18px #103e3106;
+}
+
+.fo-stats article:nth-child(2) {
+  background: #e7f9ee;
+  border-color: #bfe8cf;
+}
+
+.fo-stats article:nth-child(3) {
+  background: #f1ecff;
+  border-color: #dfd0fa;
+}
+
+.fo-stats article:nth-child(4) {
+  background: #fff4e8;
+  border-color: #f2dbbf;
+}
+
+.fo-stats span {
+  display: block;
+  color: #50665d;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.fo-stats strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 850;
+  margin-top: 8px;
+  line-height: 1.2;
+}
+
+
+/* ==========================================
+   SEARCH AND FILTERS
+========================================== */
+
+.fo-toolbar {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 190px auto;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border: 1px solid var(--fo-border);
+  border-radius: 18px;
+  background: white;
+}
+
+.fo-admin input:not([type="checkbox"]),
+.fo-admin select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 15px;
+  background: #f7fbf8;
+  color: var(--fo-dark);
+  border: 1px solid #d5e3db;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.fo-admin input:focus,
+.fo-admin select:focus {
+  border-color: #138659;
+  box-shadow: 0 0 0 3px #13865914;
+}
+
+.fo-admin select {
+  cursor: pointer;
+}
+
+
+/* ==========================================
+   OFFER CARDS
+========================================== */
+
+.fo-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.fo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background:
+    linear-gradient(155deg, #fffaf0, white 45%);
+  border: 1px solid #eadfc2;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 8px 25px #103e3108;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.fo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px #103e3115;
+}
+
+.fo-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.fo-status {
+  display: inline-flex;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #edeff3;
+  color: #525f70;
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.fo-status.fo-live {
+  background: #daf8e5;
+  color: #08623c;
+}
+
+.fo-card-top > strong {
+  display: inline-flex;
+  background: #ffedbe;
+  color: #795000;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.fo-card h3 {
+  font-size: 23px;
+  color: var(--fo-dark);
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.fo-card p {
+  margin: 3px 0;
+}
+
+.fo-card-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 17px 0;
+  margin: 15px 0;
+  border-top: 1px dashed #d7e2db;
+  border-bottom: 1px dashed #d7e2db;
+}
+
+.fo-card-price del {
+  color: #758278;
+  font-size: 17px;
+}
+
+.fo-card-price strong {
+  font-size: 31px;
+  font-weight: 850;
+  color: #08744e;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.fo-card .fo-actions {
+  margin-top: auto;
+}
+
+
+/* ==========================================
+   EDITOR LAYOUT
+========================================== */
+
+.fo-editor {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.fo-panel {
+  min-width: 0;
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--fo-border);
+  border-radius: 22px;
+  box-shadow: 0 8px 24px #103e3107;
+}
+
+.fo-panel h3 {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--fo-dark);
+  margin-bottom: 22px;
+}
+
+.fo-panel fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+.fo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+
+.fo-field > span {
+  font-size: 14px;
+  font-weight: 700;
+  color: #254b3b;
+}
+
+
+/* ==========================================
+   QUICK DISCOUNT SELECTION
+========================================== */
+
+.fo-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 25px;
+}
+
+.fo-admin .fo-quick button {
+  padding: 12px 6px;
+  background: #faf7ff;
+  border: 1px solid #e4d8f4;
+  color: #632c8c;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.fo-admin .fo-quick button:hover:not(:disabled) {
+  background: #f0e5ff;
+  border-color: #b792de;
+}
+
+.fo-admin .fo-quick button.fo-selected {
+  background: linear-gradient(135deg, #7532a2, #512078);
+  border-color: #642391;
+  color: white;
+  box-shadow: 0 6px 14px #69269a24;
+}
+
+
+/* ==========================================
+   CAMPAIGN SCHEDULE
+========================================== */
+
+.fo-schedule {
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #f0f8ff;
+  border: 1px solid #d5e6f8;
+  border-radius: 16px;
+}
+
+.fo-schedule strong {
+  display: block;
+  font-size: 15px;
+  color: #174572;
+  margin-bottom: 10px;
+}
+
+.fo-schedule p {
+  color: #3d5d79;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+
+/* ==========================================
+   FEATURE TOGGLE SWITCHES
+========================================== */
+
+.fo-switches {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.fo-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  border-radius: 13px;
+  border: 1px solid var(--fo-border);
+  background: #f8fbf9;
+  cursor: pointer;
+}
+
+.fo-switch:has(input:checked) {
+  background: #edfaf2;
+  border-color: #addcbf;
+}
+
+.fo-switch span {
+  color: var(--fo-dark);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.fo-switch input[type="checkbox"] {
+  appearance: none;
+  width: 46px;
+  height: 26px;
+  flex: 0 0 46px;
+  position: relative;
+  background: #b5c7bd;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.fo-switch input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 3px;
+  left: 3px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px #0003;
+  transition: transform .2s ease;
+}
+
+.fo-switch input[type="checkbox"]:checked {
+  background: #078559;
+}
+
+.fo-switch input[type="checkbox"]:checked::after {
+  transform: translateX(20px);
+}
+
+
+/* ==========================================
+   FESTIVAL MEGA OFFER PREVIEW
+========================================== */
+
+.fo-preview {
+  position: sticky;
+  top: 100px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 35px 26px;
+  min-width: 0;
+  text-align: center;
+  border: 2px solid #dab568;
+  border-radius: 26px;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 18% 15%,
+      #a350ba,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 95% 85%,
+      #772498,
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #592081,
+      #260b44
+    );
+  box-shadow: 0 20px 45px #4c176927;
+}
+
+.fo-preview::before,
+.fo-preview::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #ffffff22;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fo-preview::before {
+  top: -135px;
+  right: -90px;
+}
+
+.fo-preview::after {
+  bottom: -150px;
+  left: -90px;
+}
+
+.fo-preview-label {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #ffdf83;
+  font-weight: 850;
+  padding: 8px 13px;
+  border: 1px solid #ffffff30;
+  background: #ffffff12;
+  border-radius: 999px;
+}
+
+.fo-preview h2 {
+  color: white;
+  font-size: clamp(23px, 3vw, 31px);
+  font-weight: 850;
+  line-height: 1.3;
+  margin: 23px 0 15px;
+}
+
+.fo-percent {
+  font-size: clamp(40px, 5vw, 65px);
+  font-weight: 900;
+  color: #ffdf78;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin: 20px 0;
+  text-shadow: 0 5px 15px #21033440;
+}
+
+.fo-preview h3 {
+  color: white;
+  font-size: 19px;
+  font-weight: 750;
+  margin-bottom: 18px;
+}
+
+.fo-preview del {
+  display: block;
+  color: #e8d8f6;
+  font-size: 22px;
+}
+
+.fo-final-price {
+  display: block;
+  color: white;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 8px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fo-savings {
+  display: inline-flex;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #e1ffa2;
+  color: #163d26;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.fo-expiry {
+  margin: 24px 0;
+  background: #ffffff12;
+  border: 1px solid #ffffff25;
+  border-radius: 15px;
+  color: #fff8e0;
+  padding: 16px;
+  line-height: 1.65;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.fo-preview-cta {
+  background: linear-gradient(135deg, #ffe8a1, #efbf5e);
+  color: #422600;
+  border-radius: 14px;
+  padding: 16px 15px;
+  margin-top: 22px;
+  font-weight: 850;
+  font-size: 16px;
+  box-shadow: 0 7px 19px #1e072635;
+}
+
+.fo-preview p {
+  color: #ecddfa;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+
+/* ==========================================
+   ACTIONS AND MESSAGES
+========================================== */
+
+.fo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+  padding-top: 22px;
+  margin-top: 22px;
+}
+
+.fo-error,
+.fo-success {
+  padding: 16px;
+  margin: 18px 0;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.fo-error {
+  color: #a12929;
+  background: #fff0ef;
+  border: 1px solid #f4cdca;
+}
+
+.fo-success {
+  color: #14613d;
+  background: #e9f9ee;
+  border: 1px solid #c1e8cf;
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@container (max-width: 900px) {
+
+  .fo-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fo-preview {
+    position: static;
+  }
+
+}
+
+@container (max-width: 720px) {
+
+  .fo-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .fo-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .fo-toolbar input {
+    grid-column: 1 / -1;
+  }
+
+  .fo-hero {
+    padding: 26px;
+  }
+
+}
+
+@container (max-width: 520px) {
+
+  .fo-hero {
+    padding: 23px 18px;
+    border-radius: 19px;
+  }
+
+  .fo-admin .fo-hero button {
+    width: 100%;
+  }
+
+  .fo-stats article {
+    padding: 17px;
+  }
+
+  .fo-stats strong {
+    font-size: 28px;
+  }
+
+  .fo-panel,
+  .fo-card {
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .fo-preview {
+    padding: 28px 18px;
+    border-radius: 20px;
+  }
+
+  .fo-panel h3 {
+    font-size: 21px;
+  }
+
+  .fo-quick {
+    gap: 8px;
+  }
+
+  .fo-admin .fo-quick button {
+    font-size: 14px;
+    padding: 11px 5px;
+  }
+
+  .fo-toolbar {
+    padding: 12px;
+  }
+
+  .fo-admin input:not([type="checkbox"]),
+  .fo-admin select {
+    font-size: 16px;
+  }
+
+  .fo-switch {
+    padding: 14px;
+  }
+
+  .fo-actions button,
+  .fo-actions a {
+    flex: 1 1 130px;
+  }
+
+  .fo-percent {
+    font-size: 46px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .fo-admin *,
+  .fo-admin *::before,
+  .fo-admin *::after {
+    transition: none !important;
+  }
+
+  .fo-card:hover,
+  .fo-admin button:hover:not(:disabled) {
+    transform: none;
+  }
+
+}

@@ -2,7 +2,9 @@ import BusinessCategoryFields from "../components/BusinessCategoryFields.jsx";
 import BusinessContactSettings from "../components/BusinessContactSettings.jsx";
 import BusinessLocationFields from "../components/BusinessLocationFields.jsx";
 import { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import RegistrationPlans from "../components/pricing/RegistrationPlans.jsx";
+import { districts } from "../state/districts.js";
 
 import { authenticatedRequest } from "../services/api";
 
@@ -20,6 +22,27 @@ export default function AddBusiness({ district }) {
 
   const submitLock = useRef(false);
 
+  const [planParams] = useSearchParams();
+
+  const requestedDistrict = planParams.get("planDistrict");
+
+  const initialPlanDistrict = districts.includes(
+    requestedDistrict
+  ) ? requestedDistrict : (district || "");
+
+  const initialPlanCategory =
+    (planParams.get("planCategory") || "").slice(0, 100);
+
+  const [planDistrict, setPlanDistrict] = useState(
+    initialPlanDistrict
+  );
+
+  const [planCategory, setPlanCategory] = useState(
+    initialPlanCategory
+  );
+
+  const [scopeChanged, setScopeChanged] = useState(false);
+
 
   // ==========================================
   // SUBMIT BUSINESS FOR ADMIN APPROVAL
@@ -33,7 +56,23 @@ export default function AddBusiness({ district }) {
 
     const form = new FormData(event.currentTarget);
 
+    if (form.get("plan_loading") === "yes") {
+      setError("Please wait while your plan is verified.");
+      return;
+    }
+
+    const selectedPlanCode = form.get("plan_code");
+    const selectedPlanVersion = form.get("plan_version");
+
     const payload = {
+
+      ...(selectedPlanCode && selectedPlanVersion
+        ? {
+            plan_code: selectedPlanCode,
+            plan_version: selectedPlanVersion,
+            ...(form.get("offer_version") ? { offer_version: form.get("offer_version") } : {}),
+          }
+        : {}),
       business_name: form.get("businessName").trim(),
       category: form.get("category"),
       subcategory_ids: form
@@ -337,12 +376,22 @@ export default function AddBusiness({ district }) {
 
                     {/* BUSINESS CATEGORY */}
 
-                    <BusinessCategoryFields />
+                    <BusinessCategoryFields
+                      initialCategory={initialPlanCategory}
+                      onCategoryChange={value => {
+                        setPlanCategory(value);
+                        setScopeChanged(true);
+                      }}
+                    />
 
                     {/* DISTRICT */}
 
                     <BusinessLocationFields
-        initial={{ district }}
+        initial={{ district: initialPlanDistrict }}
+        onDistrictChange={value => {
+          setPlanDistrict(value);
+          setScopeChanged(true);
+        }}
         prefix="registration"
     />
 
@@ -517,6 +566,26 @@ export default function AddBusiness({ district }) {
 
                   </div>
 
+
+                  <RegistrationPlans
+                    key={JSON.stringify([planDistrict, planCategory])}
+                    district={planDistrict}
+                    category={planCategory}
+                    requestedCode={
+                      scopeChanged ? "" : planParams.get("plan")
+                    }
+                    requestedVersion={
+                      scopeChanged ? "" : planParams.get("version")
+                    }
+                    requestedOfferVersion={scopeChanged ? "" : planParams.get("offerVersion")}
+                  />
+
+                  {scopeChanged && (
+                    <p className="demo-note">
+                      Review available plans for the selected
+                      district and business category.
+                    </p>
+                  )}
 
                   {/* PRIVACY NOTICE */}
 
