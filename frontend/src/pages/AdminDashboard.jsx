@@ -1,9 +1,10 @@
+import AdminRegistrationPrice from "../components/pricing/AdminRegistrationPrice.jsx";
 import AdminCampaigns from "../components/AdminCampaigns.jsx";
 import AdminBusinessCategories from "../components/AdminBusinessCategories.jsx";
 import { AdminOverview, DistrictReports } from "./admin/AdminOverview.jsx";
 import AdminDistricts from "../components/AdminDistricts.jsx";
 import {districts as areas} from "../state/districts.js";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 
 import {
   Link,
@@ -45,6 +46,14 @@ import "../styles/adminDashboard.css";
 // ADMIN SIDEBAR MENU
 // ==========================================
 
+const AdminFestivalOffers = lazy(
+  () => import("../components/pricing/AdminFestivalOffers.jsx")
+);
+
+const AdminPricing = lazy(
+  () => import("../components/pricing/AdminPricing.jsx")
+);
+
 const menu = [
   { id: "overview", icon: "▦", label: "Overview" },
   { id: "users", icon: "👥", label: "All Users" },
@@ -55,6 +64,8 @@ const menu = [
   { id: "rejected", icon: "×", label: "Rejected" },
   { id: "reviews", icon: "★", label: "Ratings & Reviews" },
   { id: "districts", icon: "\uD83D\uDCCD", label: "District Management" },
+  { id: "pricing", icon: "\u20B9", label: "Business Plans" },
+  { id: "festival-offers", icon: "\uD83C\uDF81", label: "Festival Offers" },
   { id: "campaigns", icon: "\uD83C\uDF89", label: "Festival & Announcements" },
   { id: "categories", icon: "\u2637", label: "Category Management" },
   { id: "shopping", icon: "🛒", label: "Shopping & Retail" },
@@ -90,6 +101,8 @@ export default function AdminDashboard() {
   // ========================================
 
   const independentWorkspace = [
+    "festival-offers",
+    "pricing",
     "campaigns",
     "categories",
     "districts",
@@ -249,6 +262,9 @@ export default function AdminDashboard() {
       item.owner_name,
       item.category,
       item.town,
+      item.registration_pricing?.plan_name,
+      item.registration_pricing?.offer?.festival,
+      item.registration_pricing?.offer?.headline,
     ]
       .join(" ")
       .toLowerCase()
@@ -284,7 +300,7 @@ export default function AdminDashboard() {
     }
 
     if (
-      ["accounts", "shopping", "jobs", "districts", "categories", "campaigns"].includes(activeTab) &&
+      ["accounts", "shopping", "jobs", "districts", "categories", "campaigns", "pricing", "festival-offers"].includes(activeTab) &&
       tab !== activeTab
     ) {
       setRevision((value) => value + 1);
@@ -512,6 +528,19 @@ export default function AdminDashboard() {
                 <td>
                   <strong>{item.business_name}</strong>
                   <small>{item.category}</small>
+
+                  {item.registration_pricing && (
+                    <small className="arp-label">
+
+                      {item.registration_pricing.plan_name}
+
+                      {item.registration_pricing.offer &&
+                        " / " +
+                        item.registration_pricing.offer.percentage +
+                        "% off"}
+
+                    </small>
+                  )}
                 </td>
 
                 <td>{item.owner_name}</td>
@@ -772,7 +801,29 @@ export default function AdminDashboard() {
                   SHOPPING & RETAIL
         ================================== */}
 
-        {activeTab === "campaigns" ? (
+        {activeTab === "festival-offers" ? (
+
+          <Suspense fallback={
+            <div className="up-section" role="status">
+              Loading festival offers...
+            </div>
+          }>
+
+            <AdminFestivalOffers key={user.id} />
+
+          </Suspense>
+
+        ) : activeTab === "pricing" ? (
+
+          <Suspense fallback={
+            <div className="up-section" role="status">
+              Loading business plans...
+            </div>
+          }>
+            <AdminPricing key={user.id} />
+          </Suspense>
+
+        ) : activeTab === "campaigns" ? (
 
           <AdminCampaigns key={user.id} />
 
@@ -1528,6 +1579,10 @@ export default function AdminDashboard() {
 
             </div>
 
+
+            <AdminRegistrationPrice
+              business={selected}
+            />
 
             {/* BUSINESS DESCRIPTION */}
 

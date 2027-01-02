@@ -88,6 +88,10 @@ import { dashboardPath } from "./services/authHelpers.js";
 import "./styles/dashboard.css";
 
 const PropertyDetails = React.lazy(() => import("./pages/property/PropertyDetails.jsx"));
+const BusinessPricing = React.lazy(
+  () => import("./pages/BusinessPricing.jsx")
+);
+
 const AddBusiness = React.lazy(() => import("./pages/AddBusiness.jsx"));
 const ProductDetails = React.lazy(() => import("./pages/shopping/ProductDetails.jsx"));
 const ShopDetails = React.lazy(() => import("./pages/shopping/ShopDetails.jsx"));
@@ -509,6 +513,16 @@ export default function App() {
       <RouteBoundary key={location.pathname}>
       <React.Suspense fallback={<main className="container section" role="status">Loading page…</main>}>
       <Routes>
+
+        <Route
+          path="/business-plans"
+          element={
+            <BusinessPricing
+              key={district}
+              district={district}
+            />
+          }
+        />
         {["privacy", "terms", "disclaimer"].map(page =>
           <Route key={page} path={"/" + page} element={<PolicyPage page={page} />} />
         )}

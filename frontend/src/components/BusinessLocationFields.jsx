@@ -8,6 +8,7 @@ const API_URL = (
 
 export default function BusinessLocationFields({
     initial = {},
+    onDistrictChange,
     prefix = "business",
     groupClass = "form-group",
 }) {
@@ -72,6 +73,7 @@ export default function BusinessLocationFields({
                     value={district}
                     onChange={event => {
                         setDistrict(event.target.value);
+                        onDistrictChange?.(event.target.value);
                         setTown("");
                         setLocality("");
                         setTowns([]);

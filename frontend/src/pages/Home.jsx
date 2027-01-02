@@ -1,3 +1,4 @@
+import FestivalMegaOffer from "../components/pricing/FestivalMegaOffer.jsx";
 import SearchEmpty from "../components/SearchEmpty.jsx";
 import { buildSearchRecovery } from "../services/searchRecovery.mjs";
 import BusinessSkeleton from "../components/BusinessSkeleton.jsx";
@@ -280,6 +281,11 @@ export default function Home({
         </div>
       </section>
       <div className="jh-body">
+        <FestivalMegaOffer
+          district={district || ""}
+          placement="home"
+        />
+
         <section id="categories">
           <div className="jh-bar">
             <h2>Browse categories</h2>

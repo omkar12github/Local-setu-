@@ -1,3 +1,4 @@
+from .public_pricing import BusinessRegistrationSerializer
 
 from rest_framework import generics
 
@@ -19,6 +20,13 @@ class BusinessListCreateView(
     permission_classes = [IsBusinessOwner]
 
     pagination_class = None
+
+    def get_serializer_class(self):
+
+        if self.request.method == "POST":
+            return BusinessRegistrationSerializer
+
+        return BusinessSerializer
 
     def get_queryset(self):
 

@@ -12,6 +12,7 @@ import "../styles/businessCategoryFields.css";
 
 export default function BusinessCategoryFields({
   initialCategory = "",
+  onCategoryChange,
   initialSubcategories = [],
 }) {
 
@@ -159,6 +160,10 @@ export default function BusinessCategoryFields({
     }
 
     setCategory(item.code);
+
+    if (category !== item.code) {
+      onCategoryChange?.(item.code);
+    }
 
     setQuery("");
 
